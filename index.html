@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FastAIContext — The Curated Business Context Space for AI Agents</title>
+<link rel="icon" type="image/svg+xml" href="fastaicontext-favicon-light.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=Space+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',sans-serif;background:#f8f9fb;color:#4a4a5a;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+:root{
+  --accent-indigo:#6b51e0;
+  --accent-teal:#0d9488;
+  --accent-cyan:#0088aa;
+  --accent-violet:#7c3aed;
+  --accent-orange:#ea580c;
+  --accent-green:#059669;
+  --accent-rose:#dc2626;
+  --surface:#ffffff;
+  --surface-raised:#f1f3f7;
+  --surface-hover:#e8eaef;
+  --border:#e0e2e8;
+  --border-light:#ccd0d8;
+  --text-primary:#111827;
+  --text-secondary:#4b5563;
+  --text-muted:#9ca3af;
+  --mono:'Space Mono',monospace;
+  --display:'Playfair Display',serif;
+  --body:'DM Sans',sans-serif;
+  --max-w:1200px;
+}
+
+.container{max-width:var(--max-w);margin:0 auto;padding:0 32px}
+.mono{font-family:var(--mono);letter-spacing:1.5px;text-transform:uppercase;font-size:11px}
+.gradient-text-context{background:linear-gradient(135deg,var(--accent-indigo),var(--accent-teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.015'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:.3}
+
+.topbar{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 32px;
+  background:rgba(255,255,255,.82);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.topbar-inner{max-width:var(--max-w);margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+.topbar-logo{display:flex;align-items:center;gap:10px}
+.topbar-logo svg{width:28px;height:28px}
+.topbar-logo span{font-weight:700;font-size:17px;color:var(--text-primary);letter-spacing:-.3px}
+.topbar-logo .foundry{font-weight:400;color:var(--text-muted);font-size:12px;margin-left:2px}
+.topbar-nav{display:flex;gap:32px;align-items:center}
+.topbar-nav a{font-size:13px;color:var(--text-secondary);transition:color .2s}
+.topbar-nav a:hover{color:var(--text-primary)}
+.topbar-cta{font-size:12px;font-family:var(--mono);letter-spacing:1.5px;text-transform:uppercase;
+  padding:8px 20px;border:1px solid var(--accent-indigo);color:var(--accent-indigo);border-radius:6px;transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+.topbar-cta:hover{background:var(--accent-indigo);color:#fff}
+.topbar-cta svg{width:14px;height:14px}
+
+.hero{padding:180px 0 120px;position:relative;text-align:center;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);
+  width:800px;height:800px;background:radial-gradient(circle,rgba(107,81,224,.06) 0%,rgba(13,148,136,.03) 40%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--border),transparent)}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px 6px 8px;
+  background:var(--surface);border:1px solid var(--border);border-radius:100px;margin-bottom:32px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);box-shadow:0 0 8px var(--accent-indigo);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero-badge span{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--text-secondary);text-transform:uppercase}
+.hero h1{font-family:var(--display);font-size:clamp(42px,6vw,72px);font-weight:800;color:var(--text-primary);line-height:1.1;margin-bottom:24px;letter-spacing:-1px}
+.hero h1 em{font-style:italic;background:linear-gradient(135deg,var(--accent-indigo),var(--accent-teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;padding:4px 0;display:inline-block;line-height:1.2}
+.hero-sub{font-size:18px;color:var(--text-secondary);max-width:680px;margin:0 auto 48px;line-height:1.8;font-weight:300}
+.hero-stats{display:flex;justify-content:center;gap:48px;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat .val{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--text-primary)}
+.hero-stat .label{font-size:12px;color:var(--text-muted);margin-top:4px}
+
+section{padding:100px 0;position:relative}
+section::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+.sec-label{font-family:var(--mono);font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.sec-label::before{content:'';width:24px;height:1px}
+.sec-label.indigo{color:var(--accent-indigo)}.sec-label.indigo::before{background:var(--accent-indigo)}
+.sec-label.teal{color:var(--accent-teal)}.sec-label.teal::before{background:var(--accent-teal)}
+.sec-label.cyan{color:var(--accent-cyan)}.sec-label.cyan::before{background:var(--accent-cyan)}
+.sec-label.violet{color:var(--accent-violet)}.sec-label.violet::before{background:var(--accent-violet)}
+.sec-label.orange{color:var(--accent-orange)}.sec-label.orange::before{background:var(--accent-orange)}
+.sec-label.rose{color:var(--accent-rose)}.sec-label.rose::before{background:var(--accent-rose)}
+.sec-title{font-family:var(--display);font-size:clamp(28px,4vw,42px);font-weight:800;color:var(--text-primary);line-height:1.2;margin-bottom:16px;letter-spacing:-.5px}
+.sec-desc{font-size:16px;color:var(--text-secondary);max-width:560px;line-height:1.8;margin-bottom:48px;font-weight:300}
+
+.card-grid{display:grid;gap:16px}
+.card-grid.cols-2{grid-template-columns:repeat(2,1fr)}
+.card-grid.cols-3{grid-template-columns:repeat(3,1fr)}
+.card-grid.cols-4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.card-grid.cols-2,.card-grid.cols-3,.card-grid.cols-4{grid-template-columns:1fr}}
+
+.fcard{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:32px;position:relative;overflow:hidden;transition:border-color .3s,transform .2s,box-shadow .3s;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.fcard:hover{border-color:var(--border-light);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.fcard-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:20px}
+.fcard-icon.indigo{background:rgba(107,81,224,.06);border:1px solid rgba(107,81,224,.12)}
+.fcard-icon.teal{background:rgba(13,148,136,.06);border:1px solid rgba(13,148,136,.12)}
+.fcard-icon.cyan{background:rgba(0,136,170,.06);border:1px solid rgba(0,136,170,.12)}
+.fcard-icon.violet{background:rgba(124,58,237,.06);border:1px solid rgba(124,58,237,.12)}
+.fcard-icon.orange{background:rgba(234,88,12,.06);border:1px solid rgba(234,88,12,.12)}
+.fcard-icon.rose{background:rgba(220,38,38,.06);border:1px solid rgba(220,38,38,.12)}
+.fcard h3{font-size:16px;font-weight:700;color:var(--text-primary);margin-bottom:8px}
+.fcard p{font-size:13.5px;color:var(--text-secondary);line-height:1.7}
+.fcard .tag{font-family:var(--mono);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-top:16px;display:inline-block}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.split.reverse{direction:rtl}.split.reverse>*{direction:ltr}
+@media(max-width:900px){.split{grid-template-columns:1fr;gap:40px}.split.reverse{direction:ltr}}
+
+.metrics-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin:48px 0}
+.metric{background:var(--surface);padding:32px;text-align:center}
+.metric .val{font-family:var(--display);font-size:32px;font-weight:800;color:var(--text-primary);margin-bottom:4px}
+.metric .lbl{font-size:12px;color:var(--text-muted)}
+@media(max-width:700px){.metrics-bar{grid-template-columns:repeat(2,1fr)}}
+
+.features-list{list-style:none;margin-top:28px}
+.features-list li{padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;color:var(--text-secondary);display:flex;align-items:flex-start;gap:12px}
+.features-list li:last-child{border-bottom:none}
+.features-list .check{width:18px;height:18px;border-radius:50%;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.check.indigo{background:rgba(107,81,224,.08);color:var(--accent-indigo);border:1px solid rgba(107,81,224,.15)}
+.check.teal{background:rgba(13,148,136,.08);color:var(--accent-teal);border:1px solid rgba(13,148,136,.15)}
+.check.cyan{background:rgba(0,136,170,.08);color:var(--accent-cyan);border:1px solid rgba(0,136,170,.15)}
+.check.violet{background:rgba(124,58,237,.08);color:var(--accent-violet);border:1px solid rgba(124,58,237,.15)}
+
+.arch-diagram{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:48px;margin-top:48px;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.arch-diagram::before{content:'';position:absolute;top:0;right:0;width:300px;height:300px;background:radial-gradient(circle,rgba(107,81,224,.04),transparent);pointer-events:none}
+.arch-layers{display:flex;flex-direction:column;gap:12px}
+.arch-layer{display:flex;align-items:stretch;gap:12px}
+.arch-block{flex:1;padding:20px 24px;border-radius:12px;border:1px solid;position:relative}
+.arch-block .block-label{font-family:var(--mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.arch-block .block-title{font-size:14px;font-weight:700;color:var(--text-primary)}
+.arch-block .block-items{font-size:11.5px;color:var(--text-secondary);margin-top:6px;line-height:1.6}
+.arch-block.indigo{border-color:rgba(107,81,224,.2);background:rgba(107,81,224,.03)}.arch-block.indigo .block-label{color:var(--accent-indigo)}
+.arch-block.teal{border-color:rgba(13,148,136,.2);background:rgba(13,148,136,.03)}.arch-block.teal .block-label{color:var(--accent-teal)}
+.arch-block.cyan{border-color:rgba(0,136,170,.2);background:rgba(0,136,170,.03)}.arch-block.cyan .block-label{color:var(--accent-cyan)}
+.arch-block.violet{border-color:rgba(124,58,237,.2);background:rgba(124,58,237,.03)}.arch-block.violet .block-label{color:var(--accent-violet)}
+.arch-block.orange{border-color:rgba(234,88,12,.2);background:rgba(234,88,12,.03)}.arch-block.orange .block-label{color:var(--accent-orange)}
+.arch-block.neutral{border-color:var(--border);background:var(--surface-raised)}.arch-block.neutral .block-label{color:var(--text-muted)}
+.arch-connector{text-align:center;padding:8px 0;color:var(--text-muted);font-size:18px;letter-spacing:4px}
+
+.mcp-tool-item{padding:16px 20px;background:var(--surface);border:1px solid var(--border);border-radius:10px;display:flex;align-items:flex-start;gap:14px;transition:all .3s}
+.mcp-tool-item:hover{border-color:var(--border-light);transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.mcp-num{width:32px;height:32px;border-radius:8px;background:rgba(107,81,224,.06);border:1px solid rgba(107,81,224,.12);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent-indigo);flex-shrink:0}
+.mcp-tool-name{font-family:var(--mono);font-size:13px;color:var(--accent-indigo);font-weight:700;margin-bottom:4px;letter-spacing:.5px}
+.mcp-tool-desc{font-size:12.5px;color:var(--text-secondary);line-height:1.6}
+
+.code-block{background:#1e1e2e;border:1px solid #313244;border-radius:12px;overflow:hidden;margin-top:24px}
+.code-header{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#181825;border-bottom:1px solid #313244}
+.code-dot{width:10px;height:10px;border-radius:50%}
+.code-dot.r{background:#f38ba8}.code-dot.y{background:#f9e2af}.code-dot.g{background:#a6e3a1}
+.code-header span{margin-left:8px;font-family:var(--mono);font-size:11px;color:#6c7086}
+.code-body{padding:20px;font-family:var(--mono);font-size:12.5px;line-height:1.9;color:#cdd6f4;overflow-x:auto}
+.code-body .kw{color:#cba6f7}
+.code-body .str{color:#a6e3a1}
+.code-body .cm{color:#6c7086}
+
+.lifecycle{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;margin:32px 0}
+.lc-step{padding:10px 20px;border-radius:8px;font-size:12px;font-weight:600;text-align:center;color:var(--text-primary);border:1px solid;min-width:90px}
+.lc-arrow{color:var(--text-muted);font-size:16px}
+.lc-step.s1{background:rgba(107,81,224,.06);border-color:rgba(107,81,224,.15)}
+.lc-step.s2{background:rgba(13,148,136,.06);border-color:rgba(13,148,136,.15)}
+.lc-step.s3{background:rgba(0,136,170,.06);border-color:rgba(0,136,170,.15)}
+.lc-step.s4{background:rgba(124,58,237,.06);border-color:rgba(124,58,237,.15)}
+
+.sec-alt{background:linear-gradient(180deg,var(--surface-raised) 0%,#f8f9fb 100%)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.animate{animation:fadeUp .6s ease-out both}
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}
+
+.footer{padding:64px 0;text-align:center;background:var(--surface)}
+.footer-brand{font-family:var(--display);font-size:24px;font-weight:800;color:var(--text-primary);margin-bottom:8px}
+.footer-sub{font-size:13px;color:var(--text-muted);margin-bottom:32px}
+.footer-links{display:flex;justify-content:center;gap:32px;margin-bottom:24px}
+.footer-links a{font-size:13px;color:var(--text-secondary);transition:color .2s}
+.footer-links a:hover{color:var(--text-primary)}
+.footer-copy{font-size:11px;color:var(--text-muted)}
+
+.topbar-toggle{display:none;background:none;border:none;cursor:pointer;padding:4px;color:var(--text-primary)}
+.topbar-toggle svg{width:24px;height:24px}
+
+@media(max-width:900px){
+  .container{padding:0 20px}
+  .topbar{padding:0 20px}
+  .topbar-nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--surface);
+    border-bottom:1px solid var(--border);flex-direction:column;padding:20px 24px;gap:16px;
+    box-shadow:0 8px 24px rgba(0,0,0,.08)}
+  .topbar-nav.open{display:flex}
+  .topbar-toggle{display:block}
+  .topbar-cta{align-self:flex-start}
+  .hero{padding:120px 0 80px}
+  .hero-sub{font-size:16px;margin-bottom:36px}
+  .hero-stats{gap:24px}
+  .hero-stat .val{font-size:22px}
+  section{padding:64px 0}
+  .sec-title{font-size:28px}
+  .sec-desc{font-size:15px;margin-bottom:32px}
+  .arch-diagram{padding:24px;margin-top:32px;overflow-x:auto}
+  .arch-layer{flex-direction:column;gap:10px}
+  .arch-block{padding:16px}
+  .lifecycle{gap:3px}
+  .lc-step{padding:8px 12px;font-size:11px;min-width:auto}
+  .metrics-bar{grid-template-columns:repeat(2,1fr)}
+  .metric{padding:20px 16px}
+  .metric .val{font-size:24px}
+  .fcard{padding:24px}
+  .topbar-logo span{font-size:15px}
+  .topbar-logo .foundry{font-size:10px}
+  .topbar-logo svg{width:24px;height:24px}
+  .topbar-inner{height:56px}
+  .footer-links{flex-wrap:wrap;gap:16px 24px;justify-content:center}
+  .footer-brand{font-size:20px}
+}
+
+@media(max-width:600px){
+  .container{padding:0 16px}
+  .topbar{padding:0 16px}
+  .hero{padding:100px 0 60px}
+  .hero h1{font-size:32px;letter-spacing:-.5px}
+  .hero-sub{font-size:15px;line-height:1.7;margin-bottom:28px}
+  .hero-stats{flex-direction:column;gap:16px}
+  .hero-stat .val{font-size:20px}
+  .hero-badge span{font-size:9px;letter-spacing:1.5px}
+  section{padding:48px 0}
+  .sec-label{font-size:10px;letter-spacing:2px}
+  .sec-title{font-size:24px}
+  .sec-desc{font-size:14px;margin-bottom:24px}
+  .card-grid{gap:12px}
+  .fcard{padding:20px;border-radius:12px}
+  .fcard h3{font-size:15px}
+  .fcard p{font-size:13px}
+  .fcard-icon{width:38px;height:38px;font-size:17px;margin-bottom:14px}
+  .split{gap:32px}
+  .features-list li{font-size:13px;gap:8px;padding:8px 0}
+  .check{width:16px;height:16px;font-size:9px}
+  .arch-diagram{padding:16px;border-radius:12px}
+  .arch-block .block-title{font-size:13px}
+  .arch-block .block-items{font-size:10.5px}
+  .arch-block .block-label{font-size:8px}
+  .lifecycle{flex-wrap:wrap;gap:6px}
+  .lc-step{flex:1;min-width:70px;padding:8px 10px;font-size:10px}
+  .lc-arrow{display:none}
+  .metrics-bar{grid-template-columns:1fr 1fr;border-radius:12px}
+  .metric{padding:16px 12px}
+  .metric .val{font-size:20px}
+  .metric .lbl{font-size:10px}
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-logo">
+      <svg width="28" height="28" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="120" height="120" rx="28" fill="#eee8f8"/>
+        <path d="M20 52L60 30L100 52L60 74Z" fill="#dcd0ee" stroke="#6b51e0" stroke-width="4" stroke-opacity="0.3"/>
+        <path d="M20 66L60 44L100 66L60 88Z" fill="#d6c8ea" stroke="#6b51e0" stroke-width="5" stroke-opacity="0.6"/>
+        <circle cx="60" cy="66" r="14" fill="#f0ecf8" stroke="#6b51e0" stroke-width="5"/>
+        <path d="M54 62L60 56L66 62L60 68Z" stroke="#4a38b0" stroke-width="4.5" fill="none"/>
+      </svg>
+      <span>FastAIContext<span class="foundry"> by FastAIFoundry</span></span>
+    </div>
+    <button class="topbar-toggle" onclick="document.querySelector('.topbar-nav').classList.toggle('open')" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <div class="topbar-nav">
+      <a href="#problem">Problem</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#mcp-tools">MCP Tools</a>
+      <a href="#integrations">Integrations</a>
+      <a href="#connectors">Connectors</a>
+      <a href="#tech-stack">Platform</a>
+      <a href="https://app.fastaicontext.com/" class="topbar-cta">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-badge animate"><div class="dot"></div><span>Business Context Layer for AI Agents</span></div>
+    <h1 class="animate d1">The Curated Context Space<br>Your <em>AI Agents</em> Need</h1>
+    <p class="hero-sub animate d2">Built once. Assembled dynamically. Governed by policies. Enriched by every interaction. FastAIContext gives agents structured, governed business context — entities, relationships, policies, and situational state — through a single MCP call.</p>
+    <div class="hero-stats animate d3">
+      <div class="hero-stat"><div class="val">4 Layers</div><div class="label">Semantic → Graph → Engine → MCP</div></div>
+      <div class="hero-stat"><div class="val">5 Tools</div><div class="label">MCP Agent Interface</div></div>
+      <div class="hero-stat"><div class="val">29+</div><div class="label">Pre-Built Connectors</div></div>
+      <div class="hero-stat"><div class="val">Self-Hosted</div><div class="label">Full Data Sovereignty</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ THE PROBLEM ============ -->
+<section id="problem">
+  <div class="container">
+    <div class="sec-label rose">The Problem</div>
+    <div class="sec-title">Agents without context are flying blind.</div>
+    <div class="sec-desc">They don't know which account is at risk of churning. They can't see the renewal history, the key contacts, or the open issues. They have no idea what policies govern their actions. Every agent call starts from zero — no memory, no structure, no governance.</div>
+
+    <div class="card-grid cols-2">
+      <div class="fcard" style="grid-row:span 2">
+        <div class="fcard-icon rose">🧠</div>
+        <h3>The Context Gap</h3>
+        <p style="margin-bottom:20px">Every agent team builds the same bespoke context plumbing — ungoverned, unauditable, inconsistent across business units.</p>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;padding:14px 16px;background:rgba(220,38,38,.04);border:1px solid rgba(220,38,38,.1);border-radius:8px;align-items:flex-start;gap:12px">
+            <span style="font-size:14px;flex-shrink:0;margin-top:1px;color:var(--accent-rose)">✕</span>
+            <div><span style="font-size:13px;font-weight:600;color:var(--text-primary)">No Entity Awareness</span><br><span style="font-size:12px;color:var(--text-secondary)">Agents can't see the account's renewal history, key contacts, health score, or open issues — they start from zero every time</span></div>
+          </div>
+          <div style="display:flex;padding:14px 16px;background:rgba(220,38,38,.04);border:1px solid rgba(220,38,38,.1);border-radius:8px;align-items:flex-start;gap:12px">
+            <span style="font-size:14px;flex-shrink:0;margin-top:1px;color:var(--accent-rose)">✕</span>
+            <div><span style="font-size:13px;font-weight:600;color:var(--text-primary)">No Policy Governance</span><br><span style="font-size:12px;color:var(--text-secondary)">Agents offer discounts, make commitments, or escalate without knowing your business rules, approval chains, or compliance constraints</span></div>
+          </div>
+          <div style="display:flex;padding:14px 16px;background:rgba(220,38,38,.04);border:1px solid rgba(220,38,38,.1);border-radius:8px;align-items:flex-start;gap:12px">
+            <span style="font-size:14px;flex-shrink:0;margin-top:1px;color:var(--accent-rose)">✕</span>
+            <div><span style="font-size:13px;font-weight:600;color:var(--text-primary)">No Situational Awareness</span><br><span style="font-size:12px;color:var(--text-secondary)">Is that deal closing this week? Is the customer mid-escalation? Is renewal at risk? Agents operate without any temporal context</span></div>
+          </div>
+          <div style="display:flex;padding:14px 16px;background:rgba(220,38,38,.04);border:1px solid rgba(220,38,38,.1);border-radius:8px;align-items:flex-start;gap:12px">
+            <span style="font-size:14px;flex-shrink:0;margin-top:1px;color:var(--accent-rose)">✕</span>
+            <div><span style="font-size:13px;font-weight:600;color:var(--text-primary)">No Audit Trail</span><br><span style="font-size:12px;color:var(--text-secondary)">When an enterprise asks "why did the agent offer that discount?" — there's no answer. No trace, no rationale, no accountability</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon rose">💸</div>
+        <h3>The Cost to Your AI Programme</h3>
+        <p>Every team builds the same bespoke context plumbing — ungoverned, unauditable, inconsistent across business units. For Chief AI Officers, this means ballooning infrastructure costs and no single pane of glass for context governance across your agent fleet.</p>
+        <div class="tag">Duplicated effort · Governance gaps · Zero auditability</div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon indigo">✦</div>
+        <h3>FastAIContext: A Curated Context Space</h3>
+        <p>One query. Four layers of structured, governed, relevant context — assembled in real time. Policy engine governs agent actions before they happen. Full decision traces make every resolution auditable. Context improves with every interaction automatically.</p>
+        <div class="tag">Build once · Govern centrally · Enriched continuously</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOUR-LAYER ARCHITECTURE ============ -->
+<section id="architecture" class="sec-alt">
+  <div class="container">
+    <div class="sec-label indigo">Four-Layer Architecture</div>
+    <div class="sec-title">From Raw Data to Agent Context in Four Layers.</div>
+    <div class="sec-desc">FastAIContext is a purpose-built stack — from entity resolution at the bottom to a standards-based MCP interface at the top. Each layer builds on the one below.</div>
+
+    <div class="arch-diagram">
+      <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--accent-indigo);margin-bottom:16px">AGENT INTERFACE → CONTEXT ENGINE → ONTOLOGY → SEMANTIC</div>
+      <div class="arch-layers">
+        <div class="arch-layer">
+          <div class="arch-block indigo" style="flex:1">
+            <div class="block-label">Layer 04 · Agent Interface</div>
+            <div class="block-title">MCP Server</div>
+            <div class="block-items">5 MCP tools · Streaming transport · Any MCP-compatible agent connects once</div>
+          </div>
+        </div>
+        <div class="arch-connector">↕</div>
+        <div class="arch-layer">
+          <div class="arch-block violet">
+            <div class="block-label">Layer 03 · Context Engine</div>
+            <div class="block-title">Policies</div>
+            <div class="block-items">Business rules · Approval chains · Compliance constraints</div>
+          </div>
+          <div class="arch-block violet">
+            <div class="block-label">Layer 03</div>
+            <div class="block-title">Knowledge</div>
+            <div class="block-items">Domain docs · Playbooks · Hybrid vector + BM25 search</div>
+          </div>
+          <div class="arch-block violet">
+            <div class="block-label">Layer 03</div>
+            <div class="block-title">Situational State</div>
+            <div class="block-items">Active deals · Escalations · Temporal context</div>
+          </div>
+          <div class="arch-block violet">
+            <div class="block-label">Layer 03</div>
+            <div class="block-title">Resolution</div>
+            <div class="block-items">Conflict handling · Priority rules · Transparency</div>
+          </div>
+        </div>
+        <div class="arch-connector">↕</div>
+        <div class="arch-layer">
+          <div class="arch-block teal" style="flex:1">
+            <div class="block-label">Layer 02 · Ontology Graph</div>
+            <div class="block-title">Knowledge Graph</div>
+            <div class="block-items">Entity relationships · Org hierarchies · Customer connections · Domain concepts as first-class graph nodes</div>
+          </div>
+        </div>
+        <div class="arch-connector">↕</div>
+        <div class="arch-layer">
+          <div class="arch-block cyan" style="flex:1">
+            <div class="block-label">Layer 01 · Semantic Layer</div>
+            <div class="block-title">Multi-Source Entity Resolution</div>
+            <div class="block-items">Probabilistic matching · Canonical records · Warehouse-first ingestion + API connectors + direct database access when needed</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-muted)"><div style="width:10px;height:10px;border-radius:3px;background:rgba(107,81,224,.15);border:1px solid rgba(107,81,224,.3)"></div>Agent Layer</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-muted)"><div style="width:10px;height:10px;border-radius:3px;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.3)"></div>Context Engine</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-muted)"><div style="width:10px;height:10px;border-radius:3px;background:rgba(13,148,136,.15);border:1px solid rgba(13,148,136,.3)"></div>Ontology</div>
+        <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-muted)"><div style="width:10px;height:10px;border-radius:3px;background:rgba(0,136,170,.15);border:1px solid rgba(0,136,170,.3)"></div>Semantic</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CORE CAPABILITIES ============ -->
+<section id="capabilities">
+  <div class="container">
+    <div class="sec-label indigo">Core Capabilities</div>
+    <div class="sec-title">Everything Your Context Layer Needs.</div>
+    <div class="sec-desc">Six capabilities, one coherent system — spanning entity resolution, knowledge management, policy enforcement, and real-time situational awareness, all accessible through a single MCP interface.</div>
+
+    <div class="card-grid cols-2">
+      <div class="fcard">
+        <div class="fcard-icon teal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <h3>Entity Resolution</h3>
+        <p>Multi-source, probabilistic entity matching that creates canonical business records from warehouses, APIs, and production databases. The same customer is one entity — everywhere, for every agent.</p>
+        <div class="tag">Layer 01 · Semantic · Probabilistic matching</div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon teal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.5" fill="rgba(13,148,136,.15)"/><circle cx="19" cy="6" r="2.5" fill="rgba(13,148,136,.15)"/><circle cx="19" cy="18" r="2.5" fill="rgba(13,148,136,.15)"/><path d="M7.5 12h8.5M14.5 8l2.5-2M14.5 16l2.5 2"/></svg></div>
+        <h3>Knowledge Graph</h3>
+        <p>Purpose-built graph database that captures organisational hierarchies, customer relationships, and domain concepts as first-class entities with typed edges and traversable paths.</p>
+        <div class="tag">Layer 02 · Ontology · Graph Database</div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon violet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="rgba(124,58,237,.08)"/></svg></div>
+        <h3>Policy Engine</h3>
+        <p>Declarative business rules, approval chains, and compliance constraints that agents evaluate before acting — not after. Policies are versioned, auditable, and conflict-aware.</p>
+        <div class="tag">Layer 03 · Context Engine · Declarative rules</div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon violet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <h3>Situational State</h3>
+        <p>Real-time temporal context — active deals, ongoing escalations, pending approvals, current campaigns — so agents know what's happening now, not just what's been synced to the warehouse.</p>
+        <div class="tag">Layer 03 · Context Engine · Temporal awareness</div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0088aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
+        <h3>Hybrid Search</h3>
+        <p>Hybrid vector + keyword retrieval for domain knowledge, documentation, playbooks, and unstructured business context. Semantic and keyword search combined for maximum recall.</p>
+        <div class="tag">Layer 03 · Hybrid Search · Vector + BM25</div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0088aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
+        <h3>Conflict Resolution</h3>
+        <p>When policies clash, rules overlap, or context is ambiguous, the resolution engine applies priority hierarchies and surfaces decisions transparently — agents never silently pick the wrong rule.</p>
+        <div class="tag">Layer 03 · Context Engine · Priority rules</div>
+      </div>
+    </div>
+
+    <div class="metrics-bar">
+      <div class="metric"><div class="val">4</div><div class="lbl">Context Layers</div></div>
+      <div class="metric"><div class="val">5</div><div class="lbl">MCP Tools</div></div>
+      <div class="metric"><div class="val">Hybrid</div><div class="lbl">Vector + BM25 Search</div></div>
+      <div class="metric"><div class="val">Real-Time</div><div class="lbl">Situational State</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MCP TOOLS ============ -->
+<section id="mcp-tools" class="sec-alt">
+  <div class="container">
+    <div class="split">
+      <div>
+        <div class="sec-label indigo">Agent Interface</div>
+        <div class="sec-title">Five MCP Tools. One Integration.</div>
+        <div class="sec-desc" style="margin-bottom:0">FastAIContext speaks Model Context Protocol natively. Any MCP-compatible agent — Claude, custom builds, multi-agent frameworks — connects once and gets full business context.</div>
+        <ul class="features-list">
+          <li><span class="check indigo">✓</span><span><strong style="color:var(--text-primary)">Standards-Based</strong> — Built on the open MCP specification. No proprietary SDKs or vendor lock-in</span></li>
+          <li><span class="check indigo">✓</span><span><strong style="color:var(--text-primary)">Streaming Transport</strong> — Real-time, streaming connections from any agent runtime with low-latency context delivery</span></li>
+          <li><span class="check indigo">✓</span><span><strong style="color:var(--text-primary)">Production-Grade Server</strong> — Fully typed MCP server with schema validation, error handling, and observability built in</span></li>
+          <li><span class="check indigo">✓</span><span><strong style="color:var(--text-primary)">Zero Agent-Side Logic</strong> — All context intelligence lives server-side. Agents stay thin and focused</span></li>
+        </ul>
+      </div>
+      <div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="mcp-tool-item">
+            <div class="mcp-num">01</div>
+            <div><div class="mcp-tool-name">resolve_entity</div><div class="mcp-tool-desc">Resolve an ambiguous entity reference to a canonical business record with full cross-source identity and confidence scores.</div></div>
+          </div>
+          <div class="mcp-tool-item">
+            <div class="mcp-num">02</div>
+            <div><div class="mcp-tool-name">query_graph</div><div class="mcp-tool-desc">Traverse the knowledge graph to find relationships, hierarchies, and connections between resolved entities.</div></div>
+          </div>
+          <div class="mcp-tool-item">
+            <div class="mcp-num">03</div>
+            <div><div class="mcp-tool-name">get_context</div><div class="mcp-tool-desc">Retrieve unified context — policies, knowledge, and situational state — for a given entity or decision point.</div></div>
+          </div>
+          <div class="mcp-tool-item">
+            <div class="mcp-num">04</div>
+            <div><div class="mcp-tool-name">check_policy</div><div class="mcp-tool-desc">Evaluate a proposed action against business rules, compliance constraints, and approval requirements before execution.</div></div>
+          </div>
+          <div class="mcp-tool-item">
+            <div class="mcp-num">05</div>
+            <div><div class="mcp-tool-name">search_knowledge</div><div class="mcp-tool-desc">Hybrid vector + BM25 search across domain documentation, playbooks, SOPs, and unstructured business context.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENTITY RESOLUTION DEEP DIVE ============ -->
+<section>
+  <div class="container">
+    <div class="split">
+      <div>
+        <div class="sec-label teal">Semantic Layer</div>
+        <div class="sec-title">Warehouse-First. API &amp; Database When Needed.</div>
+        <div class="sec-desc" style="margin-bottom:0">FastAIContext starts with your data warehouse as the primary source of truth — but connects to production APIs and databases when real-time or operational context demands it. Your data team sets the rules.</div>
+        <ul class="features-list">
+          <li><span class="check teal">✓</span><span><strong style="color:var(--text-primary)">Multi-Source Matching</strong> — Probabilistic entity resolution across warehouse tables, CRM exports, API responses, and production databases</span></li>
+          <li><span class="check teal">✓</span><span><strong style="color:var(--text-primary)">Canonical Records</strong> — Every matched entity becomes a single canonical record with lineage back to every source</span></li>
+          <li><span class="check teal">✓</span><span><strong style="color:var(--text-primary)">Confidence Scoring</strong> — Every resolution carries a confidence score agents can use for decision-making</span></li>
+          <li><span class="check teal">✓</span><span><strong style="color:var(--text-primary)">API &amp; Database Connectors</strong> — When real-time data is needed, connect directly to REST APIs, GraphQL endpoints, or production databases alongside warehouse sources</span></li>
+          <li><span class="check teal">✓</span><span><strong style="color:var(--text-primary)">UI-First Configuration</strong> — Configure entity resolution rules and data source connections through the UI, not YAML files. AI assistant helps with mapping</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fcard" style="border-color:rgba(13,148,136,.15);padding:0;overflow:hidden">
+          <div style="padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+            <div style="display:flex;align-items:center;gap:10px"><span style="font-size:16px">🔗</span><span style="font-size:14px;font-weight:700;color:var(--text-primary)">Entity Resolution</span></div>
+            <span class="mono" style="color:var(--accent-teal);font-size:9px">● 4 Sources Linked</span>
+          </div>
+          <div style="padding:16px 24px">
+            <div style="font-size:11px;color:var(--text-muted);font-family:var(--mono);letter-spacing:1px;margin-bottom:12px">CANONICAL ENTITY: ACME CORP</div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="padding:10px 14px;background:rgba(13,148,136,.04);border:1px solid rgba(13,148,136,.1);border-radius:6px;font-size:12px;display:flex;justify-content:space-between;align-items:center"><span style="color:var(--text-secondary)">📦 Snowflake <code style="font-size:10px;background:var(--surface-raised);padding:1px 5px;border-radius:3px">dim_customers</code></span><span style="font-size:10px;color:var(--accent-teal);font-family:var(--mono)">CONF: 0.97</span></div>
+              <div style="padding:10px 14px;background:rgba(13,148,136,.04);border:1px solid rgba(13,148,136,.1);border-radius:6px;font-size:12px;display:flex;justify-content:space-between;align-items:center"><span style="color:var(--text-secondary)">💼 Salesforce <code style="font-size:10px;background:var(--surface-raised);padding:1px 5px;border-radius:3px">Account</code></span><span style="font-size:10px;color:var(--accent-teal);font-family:var(--mono)">CONF: 0.94</span></div>
+              <div style="padding:10px 14px;background:rgba(13,148,136,.04);border:1px solid rgba(13,148,136,.1);border-radius:6px;font-size:12px;display:flex;justify-content:space-between;align-items:center"><span style="color:var(--text-secondary)">🎧 Zendesk <code style="font-size:10px;background:var(--surface-raised);padding:1px 5px;border-radius:3px">organizations</code></span><span style="font-size:10px;color:var(--accent-teal);font-family:var(--mono)">CONF: 0.89</span></div>
+              <div style="padding:10px 14px;background:rgba(107,81,224,.04);border:1px solid rgba(107,81,224,.1);border-radius:6px;font-size:12px;display:flex;justify-content:space-between;align-items:center"><span style="color:var(--text-secondary)">🔌 HubSpot API <code style="font-size:10px;background:var(--surface-raised);padding:1px 5px;border-radius:3px">REST /companies</code></span><span style="font-size:10px;color:var(--accent-indigo);font-family:var(--mono)">CONF: 0.91</span></div>
+            </div>
+            <div style="margin-top:16px;padding:12px 14px;background:var(--surface-raised);border-radius:8px">
+              <div style="font-size:11px;color:var(--text-muted);font-family:var(--mono);letter-spacing:1px;margin-bottom:8px">GRAPH RELATIONSHIPS</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <span style="font-size:11px;padding:3px 8px;background:rgba(107,81,224,.06);border:1px solid rgba(107,81,224,.12);border-radius:4px;color:var(--accent-indigo)">→ 3 Contacts</span>
+                <span style="font-size:11px;padding:3px 8px;background:rgba(107,81,224,.06);border:1px solid rgba(107,81,224,.12);border-radius:4px;color:var(--accent-indigo)">→ 2 Active Deals</span>
+                <span style="font-size:11px;padding:3px 8px;background:rgba(107,81,224,.06);border:1px solid rgba(107,81,224,.12);border-radius:4px;color:var(--accent-indigo)">→ 1 Escalation</span>
+                <span style="font-size:11px;padding:3px 8px;background:rgba(124,58,237,.06);border:1px solid rgba(124,58,237,.12);border-radius:4px;color:var(--accent-violet)">→ 5 Policies</span>
+              </div>
+            </div>
+          </div>
+          <div style="padding:14px 24px;background:rgba(13,148,136,.04);border-top:1px solid rgba(13,148,136,.1);display:flex;align-items:center;gap:8px"><span style="font-size:10px;color:var(--accent-teal);font-family:var(--mono);letter-spacing:1px">LAST SYNC</span><span style="font-size:12px;color:var(--text-secondary)">2 min ago · Incremental · 0 conflicts</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTEXT ENGINE DEEP DIVE ============ -->
+<section class="sec-alt">
+  <div class="container">
+    <div class="split reverse">
+      <div>
+        <div class="sec-label violet">Context Engine</div>
+        <div class="sec-title">Policies, Knowledge &amp; State — Unified.</div>
+        <div class="sec-desc" style="margin-bottom:0">The Context Engine unifies everything agents need to make informed decisions — business rules, domain knowledge, temporal state, and conflict resolution — in one query.</div>
+        <ul class="features-list">
+          <li><span class="check violet">✓</span><span><strong style="color:var(--text-primary)">Declarative Policies</strong> — Business rules defined once and enforced consistently across all agents via <code style="font-size:12px;background:var(--surface-raised);padding:1px 5px;border-radius:3px">check_policy</code></span></li>
+          <li><span class="check violet">✓</span><span><strong style="color:var(--text-primary)">Hybrid Knowledge Retrieval</strong> — Combined vector + keyword search for domain docs, SOPs, playbooks, and unstructured content</span></li>
+          <li><span class="check violet">✓</span><span><strong style="color:var(--text-primary)">Temporal State Tracking</strong> — Active deals, pending approvals, ongoing incidents — real-time state agents can query</span></li>
+          <li><span class="check violet">✓</span><span><strong style="color:var(--text-primary)">Priority-Based Resolution</strong> — When policies conflict, the resolution engine applies hierarchy rules and surfaces the decision</span></li>
+          <li><span class="check violet">✓</span><span><strong style="color:var(--text-primary)">Unified via <code style="font-size:12px;background:var(--surface-raised);padding:1px 5px;border-radius:3px">get_context</code></strong> — One MCP call returns the full context for any entity or decision point</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fcard" style="border-color:rgba(124,58,237,.15);padding:0;overflow:hidden">
+          <div style="padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+            <div style="display:flex;align-items:center;gap:10px"><span style="font-size:16px">⚡</span><span style="font-size:14px;font-weight:700;color:var(--text-primary)">Context Response</span></div>
+            <span class="mono" style="color:var(--accent-violet);font-size:9px">● get_context("acme-corp")</span>
+          </div>
+          <div style="padding:16px 24px;display:flex;flex-direction:column;gap:8px">
+            <div style="padding:10px 14px;background:rgba(124,58,237,.04);border:1px solid rgba(124,58,237,.1);border-radius:6px">
+              <div style="font-size:10px;color:var(--accent-violet);font-family:var(--mono);letter-spacing:1px;margin-bottom:4px">POLICIES (3 ACTIVE)</div>
+              <div style="font-size:12px;color:var(--text-secondary);line-height:1.6">✔ Discount max 15% without VP approval<br>✔ No contract changes during escalation<br>✔ GDPR data handling required (EU customer)</div>
+            </div>
+            <div style="padding:10px 14px;background:rgba(0,136,170,.04);border:1px solid rgba(0,136,170,.1);border-radius:6px">
+              <div style="font-size:10px;color:var(--accent-cyan);font-family:var(--mono);letter-spacing:1px;margin-bottom:4px">SITUATIONAL STATE</div>
+              <div style="font-size:12px;color:var(--text-secondary);line-height:1.6">⚠ Active escalation (P2) since Mar 3<br>📋 Renewal deal closing in 12 days<br>👤 New champion onboarded last week</div>
+            </div>
+            <div style="padding:10px 14px;background:rgba(13,148,136,.04);border:1px solid rgba(13,148,136,.1);border-radius:6px">
+              <div style="font-size:10px;color:var(--accent-teal);font-family:var(--mono);letter-spacing:1px;margin-bottom:4px">KNOWLEDGE (TOP HITS)</div>
+              <div style="font-size:12px;color:var(--text-secondary);line-height:1.6">📄 Enterprise renewal playbook (0.94)<br>📄 Escalation handling SOP (0.91)<br>📄 GDPR compliance checklist (0.87)</div>
+            </div>
+          </div>
+          <div style="padding:14px 24px;background:rgba(124,58,237,.04);border-top:1px solid rgba(124,58,237,.1);display:flex;align-items:center;gap:8px"><span style="font-size:10px;color:var(--accent-violet);font-family:var(--mono);letter-spacing:1px">RESOLUTION</span><span style="font-size:12px;color:var(--text-secondary)">1 conflict resolved · "No contract changes" overrides discount policy</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE CONTEXT PACKAGE ============ -->
+<section style="background:#1a1523;color:#e2d8f2">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:40px">
+      <div style="font-family:var(--mono);font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#9b7ff0;margin-bottom:16px">The ContextPackage</div>
+      <div style="font-family:var(--display);font-size:clamp(28px,4vw,42px);font-weight:800;color:white;line-height:1.2;margin-bottom:12px">One call. Everything your agent needs.</div>
+      <p style="font-size:16px;color:#9b7ff0;font-weight:300">Nothing it doesn't. Assembled in real time. Cached intelligently.</p>
+    </div>
+    <div style="background:#0f0b18;border:1px solid #2a2040;border-radius:16px;padding:32px;font-family:var(--mono);font-size:13px;line-height:1.9;overflow-x:auto;max-width:780px;margin:0 auto">{
+  <span style="color:#6b51e0;font-weight:600">"entity"</span>: {                        <span style="color:#6b7280">← the account</span>
+    <span style="color:#fbbf24">"id"</span>: <span style="color:#fbbf24">"ctx_account_acme_corp"</span>,
+    <span style="color:#fbbf24">"name"</span>: <span style="color:#fbbf24">"Acme Corp"</span>,
+    <span style="color:#fbbf24">"arr"</span>: <span style="color:#60a5fa">240000</span>, <span style="color:#fbbf24">"health_score"</span>: <span style="color:#60a5fa">0.72</span>
+  },
+  <span style="color:#6b51e0;font-weight:600">"policies"</span>: [{                      <span style="color:#6b7280">← what governs this interaction</span>
+    <span style="color:#fbbf24">"name"</span>: <span style="color:#fbbf24">"discount_policy_v2"</span>,
+    <span style="color:#fbbf24">"effect"</span>: <span style="color:#fbbf24">"BLOCK"</span>,
+    <span style="color:#fbbf24">"condition"</span>: <span style="color:#fbbf24">"discount_pct &gt; 0.20 requires approval"</span>
+  }],
+  <span style="color:#6b51e0;font-weight:600">"situation"</span>: {                      <span style="color:#6b7280">← what changed recently</span>
+    <span style="color:#fbbf24">"arr_trend"</span>: <span style="color:#fbbf24">"+20%"</span>,
+    <span style="color:#fbbf24">"open_escalations"</span>: <span style="color:#60a5fa">1</span>,
+    <span style="color:#fbbf24">"renewal_date"</span>: <span style="color:#fbbf24">"2026-04-15"</span>
+  },
+  <span style="color:#6b51e0;font-weight:600">"knowledge"</span>: [                      <span style="color:#6b7280">← curated fragments, ranked for this task</span>
+    { <span style="color:#fbbf24">"content"</span>: <span style="color:#a5f3c8">"Renewal at risk due to support delays"</span>, <span style="color:#fbbf24">"confidence"</span>: <span style="color:#60a5fa">0.84</span> },
+    { <span style="color:#fbbf24">"content"</span>: <span style="color:#a5f3c8">"Champion contact is VP of Engineering"</span>, <span style="color:#fbbf24">"confidence"</span>: <span style="color:#60a5fa">0.91</span> }
+  ],
+  <span style="color:#6b51e0;font-weight:600">"executive_summary"</span>: <span style="color:#a5f3c8">"Acme Corp is up for renewal in 37 days.  <span style="color:#6b7280">← ready-to-use paragraph</span>
+    ARR has grown 20% YoY. One open escalation (support SLA breach) poses
+    renewal risk. Discount requests above 20% require manager approval."</span>,
+  <span style="color:#6b51e0;font-weight:600">"completeness_score"</span>: <span style="color:#60a5fa">0.81</span>
+}</div>
+    <div style="display:flex;justify-content:center;gap:32px;margin-top:32px;flex-wrap:wrap">
+      <div style="text-align:center"><div style="font-family:var(--display);font-size:28px;font-weight:800;color:white">4</div><div style="font-size:12px;color:#6b7280">Context Layers</div></div>
+      <div style="text-align:center"><div style="font-family:var(--display);font-size:28px;font-weight:800;color:white">&lt;2s</div><div style="font-size:12px;color:#6b7280">Assembly Time</div></div>
+      <div style="text-align:center"><div style="font-family:var(--display);font-size:28px;font-weight:800;color:white">1</div><div style="font-size:12px;color:#6b7280">MCP Call</div></div>
+      <div style="text-align:center"><div style="font-family:var(--display);font-size:28px;font-weight:800;color:white">100%</div><div style="font-size:12px;color:#6b7280">Auditable</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DECISION TRACES ============ -->
+<section>
+  <div class="container">
+    <div class="split">
+      <div>
+        <div class="sec-label indigo">Decision Traces</div>
+        <div class="sec-title">The audit trail regulators and enterprises need.</div>
+        <div class="sec-desc" style="margin-bottom:0">Every resolution logs which fragments were provided, which were ranked out and why, what the agent did, and which policies were respected or overridden. When an enterprise asks "why did the agent offer that discount?" — you have a complete answer, down to the individual knowledge fragments the model saw.</div>
+        <ul class="features-list">
+          <li><span class="check indigo">✓</span><span><strong style="color:var(--text-primary)">Full Audit Per Resolution</strong> — Pre-rank and post-rank fragment lists, confidence scores, and drop rationale for every context assembly</span></li>
+          <li><span class="check indigo">✓</span><span><strong style="color:var(--text-primary)">Policy Compliance Tracking</strong> — Which policies were evaluated, respected, or overridden — with the agent's action outcome logged</span></li>
+          <li><span class="check indigo">✓</span><span><strong style="color:var(--text-primary)">Searchable &amp; Linkable</strong> — Every trace is indexed, queryable, and linkable from external governance tools and compliance platforms</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="fcard" style="border-color:rgba(107,81,224,.15);padding:0;overflow:hidden">
+          <div style="padding:16px 24px;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent-indigo)">Decision Trace — renewal_prep / Acme Corp / CSM Agent</div>
+          <div style="padding:16px 24px;font-family:var(--mono);font-size:12px;line-height:2">
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text-muted)">Pre-rank fragments</span><span style="font-weight:600;color:var(--text-primary)">8</span></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text-muted)">Post-rank fragments</span><span style="font-weight:600;color:var(--text-primary)">4</span></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text-muted)">Dropped</span><span style="font-weight:600;color:var(--text-primary)">4</span></div>
+            <div style="margin:8px 0;font-size:11px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:8px">Rationale: "Excluded 2 fragments older than 90 days and 2 flagged as low-confidence (&lt;0.6). Retained renewal risk insight and champion contact as highest relevance for task type renewal_prep."</div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text-muted)">Outcome</span><span style="font-weight:600;color:#059669">completed</span></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text-muted)">Policies respected</span><span style="font-weight:600;color:var(--text-primary)">discount_policy_v2</span></div>
+            <div style="display:flex;justify-content:space-between"><span style="color:var(--text-muted)">Completeness</span><span style="font-weight:600;color:var(--text-primary)">0.81</span></div>
+          </div>
+          <div style="padding:14px 24px;background:rgba(107,81,224,.04);border-top:1px solid rgba(107,81,224,.1);display:flex;align-items:center;gap:8px"><span style="font-size:10px;color:var(--accent-indigo);font-family:var(--mono);letter-spacing:1px">TRACE ID</span><span style="font-size:12px;color:var(--text-secondary);font-family:var(--mono)">ctx_trace_a7f2c · 1.4s · Searchable · Linkable</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KNOWLEDGE FLYWHEEL ============ -->
+<section class="sec-alt">
+  <div class="container" style="text-align:center">
+    <div class="sec-label indigo" style="justify-content:center">Knowledge Flywheel</div>
+    <div class="sec-title" style="margin:0 auto 16px">Context that improves with every interaction.</div>
+    <div class="sec-desc" style="margin:0 auto 32px;max-width:640px;text-align:center">FastAIContext is not a static knowledge base. Every agent interaction is automatically mined for new insights. Documents are classified and extracted. Messages are resolved to entities. Expired knowledge is archived. The system gets smarter without manual curation.</div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:0;max-width:400px;margin:0 auto">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 32px;font-weight:600;font-size:14px;width:280px;text-align:center">Connect Sources</div>
+      <div style="color:var(--accent-indigo);font-size:18px;line-height:1;padding:4px 0">↓</div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 32px;font-weight:600;font-size:14px;width:280px;text-align:center">Agents Use Context</div>
+      <div style="color:var(--accent-indigo);font-size:18px;line-height:1;padding:4px 0">↓</div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 32px;font-weight:600;font-size:14px;width:280px;text-align:center">Auto-Extraction Captures Insights</div>
+      <div style="color:var(--accent-indigo);font-size:18px;line-height:1;padding:4px 0">↓</div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 32px;font-weight:600;font-size:14px;width:280px;text-align:center">Knowledge Base Grows</div>
+      <div style="color:var(--accent-indigo);font-size:18px;line-height:1;padding:4px 0">↓</div>
+      <div style="background:var(--surface);border:1px solid var(--accent-indigo);border-radius:8px;padding:12px 32px;font-weight:600;font-size:14px;width:280px;text-align:center;color:var(--accent-indigo)">Next Agent Gets Richer Context</div>
+      <div style="font-size:12px;color:var(--accent-indigo);margin-top:8px;font-family:var(--mono);letter-spacing:1px">↺ CONTINUOUS LOOP</div>
+    </div>
+    <div class="card-grid cols-3" style="margin-top:48px">
+      <div class="fcard">
+        <div class="fcard-icon teal">📥</div>
+        <h3>Auto-Extraction</h3>
+        <p>Documents, Slack messages, emails, and agent interaction transcripts are automatically parsed, classified, and resolved to business entities in the ontology.</p>
+        <div class="tag">Documents · Slack · Email · Transcripts</div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon teal">📊</div>
+        <h3>Confidence Scoring &amp; Expiry</h3>
+        <p>Every knowledge fragment carries a confidence score. Low-confidence fragments are demoted. Outdated fragments expire automatically. Quality improves over time.</p>
+        <div class="tag">Scored · Time-decayed · Self-cleaning</div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon teal">🧠</div>
+        <h3>Schema-Governed Memory</h3>
+        <p>Extracted knowledge is structured against your business ontology — not dumped into a flat vector store. Every insight is linked to entities, typed, and queryable.</p>
+        <div class="tag">Ontology-linked · Typed · Queryable</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WAREHOUSE INTEGRATIONS ============ -->
+<section id="integrations">
+  <div class="container" style="text-align:center">
+    <div class="sec-label teal" style="justify-content:center">Data Sources</div>
+    <div class="sec-title" style="margin:0 auto 16px">Warehouse-First. API &amp; Database When Needed.</div>
+    <div class="sec-desc" style="margin:0 auto 48px;max-width:680px;text-align:center">Start with the data platforms where your business entities already live. When real-time or operational context is required, FastAIContext connects directly to production APIs and databases alongside your warehouse.</div>
+    <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-teal);text-align:center;margin-bottom:16px">Data Warehouses</div>
+    <div class="card-grid cols-4" style="max-width:900px;margin:0 auto">
+      <div class="fcard" style="text-align:center">
+        <div style="width:48px;height:48px;margin:0 auto 12px;border-radius:12px;background:rgba(13,148,136,.06);border:1px solid rgba(13,148,136,.12);display:flex;align-items:center;justify-content:center"><img height="24" width="24" src="https://cdn.simpleicons.org/databricks/0d9488" alt="Databricks"></div>
+        <h3 style="font-size:14px">Databricks</h3><p style="font-size:12px">Unity Catalog, Delta tables, direct lakehouse access</p>
+      </div>
+      <div class="fcard" style="text-align:center">
+        <div style="width:48px;height:48px;margin:0 auto 12px;border-radius:12px;background:rgba(13,148,136,.06);border:1px solid rgba(13,148,136,.12);display:flex;align-items:center;justify-content:center"><img height="24" width="24" src="https://cdn.simpleicons.org/snowflake/0d9488" alt="Snowflake"></div>
+        <h3 style="font-size:14px">Snowflake</h3><p style="font-size:12px">Stages, views, and secure data sharing</p>
+      </div>
+      <div class="fcard" style="text-align:center">
+        <div style="width:48px;height:48px;margin:0 auto 12px;border-radius:12px;background:rgba(13,148,136,.06);border:1px solid rgba(13,148,136,.12);display:flex;align-items:center;justify-content:center"><img height="24" width="24" src="https://cdn.simpleicons.org/googlebigquery/0d9488" alt="BigQuery"></div>
+        <h3 style="font-size:14px">BigQuery</h3><p style="font-size:12px">Datasets, federated queries, ML integration</p>
+      </div>
+      <div class="fcard" style="text-align:center">
+        <div style="width:48px;height:48px;margin:0 auto 12px;border-radius:12px;background:rgba(13,148,136,.06);border:1px solid rgba(13,148,136,.12);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0d9488" xmlns="http://www.w3.org/2000/svg"><path d="M22.379 23.343a1.62 1.62 0 0 0 1.536-2.14v.002L17.35 1.76A1.62 1.62 0 0 0 15.816.657H8.184A1.62 1.62 0 0 0 6.65 1.76L.086 21.204a1.62 1.62 0 0 0 1.536 2.139h4.741a1.62 1.62 0 0 0 1.535-1.103l.977-2.892 4.947 3.675c.28.208.618.32.966.32m-3.084-12.531 3.624 10.739a.54.54 0 0 1-.51.713v-.001h-.03a.54.54 0 0 1-.322-.106l-9.287-6.9h4.853m6.313 7.006c.116-.326.13-.694.007-1.058L9.79 1.76a1.722 1.722 0 0 0-.007-.02h6.034a.54.54 0 0 1 .512.366l6.562 19.445a.54.54 0 0 1-.338.684"/></svg></div>
+        <h3 style="font-size:14px">Azure Synapse</h3><p style="font-size:12px">Dedicated pools, serverless SQL, Spark</p>
+      </div>
+    </div>
+
+    <div style="font-family:var(--mono);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent-indigo);text-align:center;margin:32px 0 16px">APIs &amp; Production Databases</div>
+    <div class="card-grid cols-4" style="max-width:900px;margin:0 auto">
+      <div class="fcard" style="text-align:center">
+        <div style="width:48px;height:48px;margin:0 auto 12px;border-radius:12px;background:rgba(107,81,224,.06);border:1px solid rgba(107,81,224,.12);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6b51e0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+        <h3 style="font-size:14px">REST APIs</h3><p style="font-size:12px">CRM, ERP, support tools, custom services</p>
+      </div>
+      <div class="fcard" style="text-align:center">
+        <div style="width:48px;height:48px;margin:0 auto 12px;border-radius:12px;background:rgba(107,81,224,.06);border:1px solid rgba(107,81,224,.12);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6b51e0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" fill="rgba(107,81,224,.12)"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
+        <h3 style="font-size:14px">GraphQL</h3><p style="font-size:12px">Typed queries against any GraphQL endpoint</p>
+      </div>
+      <div class="fcard" style="text-align:center">
+        <div style="width:48px;height:48px;margin:0 auto 12px;border-radius:12px;background:rgba(107,81,224,.06);border:1px solid rgba(107,81,224,.12);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6b51e0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+        <h3 style="font-size:14px">SQL Databases</h3><p style="font-size:12px">Direct production database access when needed</p>
+      </div>
+      <div class="fcard" style="text-align:center">
+        <div style="width:48px;height:48px;margin:0 auto 12px;border-radius:12px;background:rgba(107,81,224,.06);border:1px solid rgba(107,81,224,.12);display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6b51e0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 13h4M9 17h2"/></svg></div>
+        <h3 style="font-size:14px">Custom Connectors</h3><p style="font-size:12px">Extensible connector framework for any data source</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:24px"><p style="font-size:13px;color:var(--text-muted);max-width:560px;margin:0 auto">Warehouse sources serve as the canonical foundation. API and database connectors layer on real-time operational data — your data team controls which sources feed each entity type.</p></div>
+  </div>
+</section>
+
+<!-- ============ PRE-BUILT CONNECTORS ============ -->
+<section id="connectors" class="sec-alt">
+  <div class="container" style="text-align:center">
+    <div class="sec-label indigo" style="justify-content:center">Connector Library</div>
+    <div class="sec-title" style="margin:0 auto 16px">29 Pre-Built Connectors. Zero Glue Code.</div>
+    <div class="sec-desc" style="margin:0 auto 48px;max-width:680px;text-align:center">Powered by the FastAIAgent connector library — the same production-grade connectors used across the FastAIFoundry ecosystem. Databases, CRMs, cloud storage, messaging, document processing, and web — each connector is a reusable, domain-level resource for entity ingestion.</div>
+
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:900px;margin:0 auto">
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px;transition:all .2s"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> PostgreSQL</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> MySQL</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> Oracle</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> Azure SQL</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> SQLite</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> MongoDB</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> Elasticsearch</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> Redis</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> Amazon S3</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> Azure Blob</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> Google Drive</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> SFTP</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> Slack</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> Microsoft Teams</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> Telegram</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> WhatsApp</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> Salesforce</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> Dynamics 365</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> Gmail</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> Outlook</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> SMTP Email</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> Apache Kafka</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> REST API</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> GraphQL</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> PDF Reader</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> Word Reader</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> Excel / CSV</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> Web Scraper</div>
+      <div style="padding:10px 16px;background:var(--surface);border:1px solid var(--border);border-radius:8px;font-size:13px;font-weight:500;color:var(--text-primary);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--accent-indigo);flex-shrink:0"></span> Web Crawler</div>
+    </div>
+
+    <div class="card-grid cols-3" style="margin-top:40px">
+      <div class="fcard">
+        <div class="fcard-icon indigo">🔌</div>
+        <h3>Shared Connector Ecosystem</h3>
+        <p>The same 29 connectors used in FastAIAgent are available natively in FastAIContext. Configure once, use for entity ingestion — no separate integration work required.</p>
+        <div class="tag">FastAIAgent shared · Zero duplication</div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon teal">🔄</div>
+        <h3>Connector-to-Entity Pipeline</h3>
+        <p>Any connector can feed the entity resolution pipeline. Pull customer records from Salesforce, support tickets from Zendesk, or transaction data from PostgreSQL — all resolved into canonical entities automatically.</p>
+        <div class="tag">Any source → Canonical entity</div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon violet">🔒</div>
+        <h3>Encrypted Credentials</h3>
+        <p>All connector credentials are secured with AES-256-GCM encryption. Secrets are never stored in plaintext and are decrypted only at execution time within your network perimeter.</p>
+        <div class="tag">AES-256-GCM · Zero plaintext storage</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ PLATFORM CAPABILITIES ============ -->
+<section id="tech-stack">
+  <div class="container">
+    <div class="sec-label indigo">Platform</div>
+    <div class="sec-title">Production-Grade Infrastructure. Purpose-Built.</div>
+    <div class="sec-desc">Every component is chosen for its role in the context stack — from async API handling and graph traversal to hybrid search and real-time state management.</div>
+
+    <div class="card-grid cols-3">
+      <div class="fcard">
+        <div class="fcard-icon indigo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6b51e0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <h3>Async Backend API</h3>
+        <p>High-performance async API handling entity resolution, context queries, warehouse ingestion, and API connector orchestration with full type safety.</p>
+        <div class="tag">Backend · API Layer</div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon indigo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6b51e0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3>MCP Agent Server</h3>
+        <p>Production MCP server exposing five tools over streaming transport. Schema validation, error handling, and agent identity scoping built in.</p>
+        <div class="tag">Agent Interface · MCP</div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon indigo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6b51e0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <h3>Configuration UI + AI Assistant</h3>
+        <p>Modern web UI for entity mapping, policy authoring, and graph exploration. Built-in AI assistant for guided setup — UI-first, not YAML-first.</p>
+        <div class="tag">Frontend · AI-Assisted</div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon teal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3" fill="rgba(13,148,136,.15)"/><circle cx="18" cy="6" r="3" fill="rgba(13,148,136,.15)"/><circle cx="12" cy="18" r="3" fill="rgba(13,148,136,.15)"/><path d="M8.5 7.5 10.5 16M15.5 7.5 13.5 16M9 6h6"/></svg></div>
+        <h3>Graph Database</h3>
+        <p>Purpose-built graph storage powering the ontology layer. Typed nodes, relationship traversal, and complex query support for business structure navigation.</p>
+        <div class="tag">Layer 02 · Knowledge Graph</div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon teal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+        <h3>Entity Store + State Cache</h3>
+        <p>Relational storage for canonical entities and policy definitions. In-memory cache for session state and real-time situational context tracking.</p>
+        <div class="tag">Storage · Cache · State</div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon teal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/><path d="M8 8l6 6"/></svg></div>
+        <h3>Hybrid Search Engine</h3>
+        <p>Combined vector + keyword search for domain knowledge retrieval. Semantic understanding meets keyword precision in a single query interface.</p>
+        <div class="tag">Layer 03 · Hybrid Search</div>
+      </div>
+    </div>
+
+    <div class="metrics-bar">
+      <div class="metric"><div class="val">Container</div><div class="lbl">Based Deployment</div></div>
+      <div class="metric"><div class="val">EU-Hosted</div><div class="lbl">Infrastructure Ready</div></div>
+      <div class="metric"><div class="val">MCP</div><div class="lbl">Standards-Based Interface</div></div>
+      <div class="metric"><div class="val">Self-Hosted</div><div class="lbl">Full Data Sovereignty</div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ DEPLOYMENT & DATA SOVEREIGNTY ============ -->
+<section>
+  <div class="container">
+    <div class="sec-label indigo">Deployment</div>
+    <div class="sec-title">Self-Hosted. Your Infrastructure. Your Data.</div>
+    <div class="sec-desc">FastAIContext deploys on your infrastructure via container orchestration. No data leaves your environment — every entity, policy, and context query stays within your security perimeter.</div>
+    <div class="card-grid cols-2" style="margin-bottom:16px">
+      <div class="fcard" style="border-color:rgba(107,81,224,.2);border-top:3px solid var(--accent-indigo)">
+        <div class="fcard-icon indigo">🐳</div>
+        <h3>Container-Based Deployment</h3>
+        <p>Full stack up in minutes on any Linux server. All services — backend API, MCP server, UI, graph database, search engine, and cache — orchestrated with a single configuration. No complex infrastructure required.</p>
+        <div class="tag">EU-hosted ready · Air-gap capable</div>
+      </div>
+      <div class="fcard" style="border-color:rgba(13,148,136,.2);border-top:3px solid var(--accent-teal)">
+        <div class="fcard-icon teal">🔐</div>
+        <h3>Complete Data Sovereignty</h3>
+        <p>Entity resolution, knowledge graphs, and policy evaluation all run locally. Warehouse credentials and API keys never transit third-party services. All connector traffic stays within your network perimeter. Meets data residency requirements for financial services, healthcare, and government.</p>
+        <div class="tag">Zero data egress · On-premise · GDPR aligned</div>
+      </div>
+    </div>
+    <div class="card-grid cols-3">
+      <div class="fcard">
+        <div class="fcard-icon indigo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6b51e0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 12V9M11 12V7M15 12v-2"/></svg></div>
+        <h3>Observability Built In</h3>
+        <p>Structured logging, MCP tool call tracing, entity resolution audit trails, and context query metrics — ready for your existing monitoring stack.</p>
+        <div class="tag">Logs · Traces · Metrics</div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon indigo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6b51e0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="rgba(107,81,224,.08)"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Enterprise Auth Ready</h3>
+        <p>SSO integration, role-based access to ontology management, policy authoring permissions, and MCP tool scoping per agent identity.</p>
+        <div class="tag">SSO · RBAC · Agent scoping</div>
+      </div>
+      <div class="fcard">
+        <div class="fcard-icon indigo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6b51e0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <h3>AI-Assisted Configuration</h3>
+        <p>Built-in AI assistant guides your data team through entity mapping, policy authoring, and ontology design — UI-first, not YAML-first.</p>
+        <div class="tag">AI-assisted · UI-first · Guided setup</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="sec-alt">
+  <div class="container" style="text-align:center">
+    <div class="sec-label indigo" style="justify-content:center">Get Started</div>
+    <div class="sec-title" style="margin:0 auto 16px">Ready to Give Your Agents a Context Layer?</div>
+    <div class="sec-desc" style="margin:0 auto 48px;max-width:640px;text-align:center">Deploy FastAIContext on your infrastructure. Connect your data sources, build your ontology, define your policies — and let every agent in your stack benefit from structured, governed, continuously-improving business context.</div>
+    <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
+      <a href="https://app.fastaicontext.com/" style="font-size:12px;font-family:var(--mono);letter-spacing:1.5px;text-transform:uppercase;padding:12px 28px;background:var(--accent-indigo);color:#fff;border-radius:6px;transition:all .2s;display:inline-flex;align-items:center;gap:8px">Get Started</a>
+      <a href="#" style="font-size:12px;font-family:var(--mono);letter-spacing:1.5px;text-transform:uppercase;padding:12px 28px;border:1px solid var(--accent-indigo);color:var(--accent-indigo);border-radius:6px;transition:all .2s;display:inline-flex;align-items:center;gap:8px">Read the Documentation</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ECOSYSTEM ============ -->
+<section>
+  <div class="container" style="text-align:center">
+    <div class="sec-label indigo" style="justify-content:center">Part of the FastAIFoundry Ecosystem</div>
+    <div class="sec-title" style="margin:0 auto 16px">Context that Powers the Entire Stack.</div>
+    <div class="sec-desc" style="margin:0 auto 48px;max-width:640px;text-align:center">FastAIContext is the knowledge layer within the broader FastAIFoundry product family. Build agents in AIAgent. Consume them in AIWorkspace. Ground them in AIContext. Govern them with AIShield.</div>
+    <div class="card-grid cols-4" style="max-width:1100px;margin:0 auto">
+      <div class="fcard" style="text-align:center;border-color:rgba(0,136,170,.2)">
+        <div style="margin:0 auto 16px;width:56px;height:56px"><svg width="56" height="56" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="28" fill="#e8f6fa"/><circle cx="62" cy="56" r="30" fill="#fff" stroke="#0088aa" stroke-width="6"/><path d="M58 38L52 54H64L55 76" stroke="#006688" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+        <h3 style="font-size:18px;background:linear-gradient(135deg,#0088aa,#6366f1);-webkit-background-clip:text;-webkit-text-fill-color:transparent">FastAIAgent</h3>
+        <p style="margin-top:8px">Build, test, deploy, and run intelligent agents with visual workflows, knowledge bases, and full lifecycle management.</p>
+        <div class="mono" style="color:var(--accent-cyan);margin-top:12px;font-size:9px">Live</div>
+      </div>
+      <div class="fcard" style="text-align:center;border-color:rgba(134,25,143,.15)">
+        <div style="margin:0 auto 16px;width:56px;height:56px"><svg width="56" height="56" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="28" fill="#f5eaf8"/><rect x="12" y="12" width="42" height="42" rx="13" fill="#fff" stroke="#86198F" stroke-width="5" stroke-opacity=".55"/><rect x="66" y="12" width="42" height="42" rx="13" fill="#fff" stroke="#86198F" stroke-width="5" stroke-opacity=".55"/><rect x="12" y="66" width="42" height="42" rx="13" fill="#fff" stroke="#86198F" stroke-width="5" stroke-opacity=".55"/><rect x="66" y="66" width="42" height="42" rx="13" fill="#f3e0f6" stroke="#86198F" stroke-width="5.5"/><path d="M80 76L80 98L98 87Z" fill="#86198F" opacity=".85"/><circle cx="60" cy="60" r="5.5" fill="#86198F" opacity=".9"/></svg></div>
+        <h3 style="font-size:18px;color:#86198F">FastAIWorkspace</h3>
+        <p style="margin-top:8px">Thin-client consumption portal for business users. Run agents, view results, and manage work — no technical skills required.</p>
+        <div class="mono" style="color:#86198F;margin-top:12px;font-size:9px">Live</div>
+      </div>
+      <div class="fcard" style="text-align:center;border-color:rgba(107,81,224,.25);box-shadow:0 4px 16px rgba(107,81,224,.08)">
+        <div style="margin:0 auto 16px;width:56px;height:56px"><svg width="56" height="56" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="28" fill="#eee8f8"/><path d="M20 52L60 30L100 52L60 74Z" fill="#dcd0ee" stroke="#6b51e0" stroke-width="4" stroke-opacity="0.3"/><path d="M20 66L60 44L100 66L60 88Z" fill="#d6c8ea" stroke="#6b51e0" stroke-width="5" stroke-opacity="0.6"/><circle cx="60" cy="66" r="14" fill="#f0ecf8" stroke="#6b51e0" stroke-width="5"/><path d="M54 62L60 56L66 62L60 68Z" stroke="#4a38b0" stroke-width="4.5" fill="none"/></svg></div>
+        <h3 class="gradient-text-context" style="font-size:18px">FastAIContext</h3>
+        <p style="margin-top:8px">The curated context space. Entity graph, policy engine, knowledge flywheel, and decision traces that make agents organisation-aware.</p>
+        <div class="mono" style="color:var(--accent-indigo);margin-top:12px;font-size:9px">You are here</div>
+      </div>
+      <div class="fcard" style="text-align:center;border-color:rgba(5,150,105,.2)">
+        <div style="margin:0 auto 16px;width:56px;height:56px"><svg width="56" height="56" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="120" rx="28" fill="#e8faf4"/><path d="M60 14L92 28V58C92 78 78 92 60 100C42 92 28 78 28 58V28L60 14Z" fill="#f0fdf8" stroke="#0d9668" stroke-width="2.5" stroke-linejoin="round"/><path d="M44 58L54 68L76 46" stroke="#0d9668" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+        <h3 style="font-size:18px;color:#059669">FastAIShield</h3>
+        <p style="margin-top:8px">AI Governance and Compliance. Risk assessment, audit trails, and regulatory readiness for EU AI Act and beyond.</p>
+        <div class="mono" style="color:#059669;margin-top:12px;font-size:9px">Live</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-brand">Fast<span class="gradient-text-context">AI</span>Foundry</div>
+    <div class="footer-sub">Build intelligent Agents. Ground them in curated Context. Govern them at scale.</div>
+    <div class="footer-links">
+      <a href="#">Documentation</a>
+      <a href="#">API Reference</a>
+      <a href="https://fastaifoundry.com" target="_blank">FastAIFoundry</a>
+      <a href="https://fastaiagent.net" target="_blank">FastAIAgent</a>
+      <a href="#">FastAIShield</a>
+    </div>
+    <div class="footer-copy">© 2025 FastAIFoundry. Self-hosted. Enterprise-ready. Your data stays yours.</div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.topbar-nav a').forEach(a=>a.addEventListener('click',()=>{
+  document.querySelector('.topbar-nav').classList.remove('open');
+}));
+</script>
+</body>
+</html>
