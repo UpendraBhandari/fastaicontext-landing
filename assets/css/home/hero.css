@@ -1,0 +1,93 @@
+/* Home: hero. Headline stamp (.soon) and the layered "how it works" drawing (#how, prefix ly-). */
+
+.soon{position:absolute;left:100%;top:50%;margin-left:18px;padding:.42em .8em .46em;border:2.5px solid currentColor;border-radius:10px;background:rgba(255,90,79,.08);font-family:var(--display);font-size:20px;line-height:1;letter-spacing:-.01em;font-weight:700;white-space:nowrap;color:#ff5a4f;transform:translateY(-46%) rotate(-10deg)}
+:root[data-theme="light"] .soon{color:#d92d20;background:rgba(217,45,32,.06)}
+@media (max-width:1023px){.soon{margin-left:12px;border-width:2px;font-size:16px}}
+@media (max-width:719px){.soon{position:static;display:block;width:fit-content;margin:16px auto 0;transform:rotate(-6deg)}}
+.ly{--l1:#b79cff;--l2:#93a7ff;--l3:#74c4f0;--l4:#5fd9d3;--ly-fa:.2;--ly-fb:.11;--ly-ft:.1;--ly-so:.7;--ly-go:.16;--ly-tile:#151a3a;--ly-card:rgba(16,23,46,.72);--ly-g1:rgba(183,156,255,.13);--ly-g1z:rgba(183,156,255,0);--ly-g2:rgba(95,217,211,.12);--ly-g2z:rgba(95,217,211,0);--ly-dot:rgba(160,180,255,.2);--ly-dotz:rgba(160,180,255,0);--ly-sh:rgba(0,0,0,.7);position:relative;width:100%;box-sizing:border-box;margin-top:30px;padding:0 40px 0 0;border-radius:24px;border:1px solid var(--rule-2);overflow:hidden;text-align:left;background:radial-gradient(620px 320px at 10% 0%,var(--ly-g1),var(--ly-g1z) 70%),radial-gradient(640px 340px at 94% 100%,var(--ly-g2),var(--ly-g2z) 70%),var(--well);box-shadow:0 40px 90px -40px var(--ly-sh);display:grid;grid-template-columns:minmax(0,620fr) minmax(0,472fr);column-gap:28px;align-items:center}
+:root[data-theme="light"] .ly{--l1:#6a3fd0;--l2:#4458d6;--l3:#1a7dbd;--l4:#0a6f6b;--ly-fa:.3;--ly-fb:.18;--ly-ft:.09;--ly-so:.85;--ly-go:.2;--ly-tile:#fff;--ly-card:rgba(255,255,255,.86);--ly-g1:rgba(106,63,208,.1);--ly-g1z:rgba(106,63,208,0);--ly-g2:rgba(10,111,107,.1);--ly-g2z:rgba(10,111,107,0);--ly-dot:rgba(15,18,34,.17);--ly-dotz:rgba(15,18,34,0);--ly-sh:rgba(15,18,34,.3)}
+.ly-dots{position:absolute;inset:0;background-image:radial-gradient(var(--ly-dot) 1px,var(--ly-dotz) 1.4px);background-size:22px 22px;-webkit-mask-image:radial-gradient(75% 75% at 50% 45%,#000 20%,rgba(0,0,0,0) 100%);mask-image:radial-gradient(75% 75% at 50% 45%,#000 20%,rgba(0,0,0,0) 100%)}
+.ly-art{position:relative;min-width:0}
+.ly-art svg{display:block;width:100%;height:auto}
+.ly-pa{fill:currentColor;fill-opacity:var(--ly-fa)}.ly-pb{fill:currentColor;fill-opacity:var(--ly-fb)}
+.ly-pt{fill:currentColor;fill-opacity:var(--ly-ft);stroke:currentColor;stroke-opacity:var(--ly-so);stroke-width:1.2;stroke-linejoin:round}
+.ly-pg{stroke:currentColor;stroke-opacity:var(--ly-go);stroke-width:1}
+.ly-on polygon{stroke:currentColor;stroke-linejoin:round;fill:none}.ly-h2{stroke-width:14;stroke-opacity:.1}.ly-h1{stroke-width:7;stroke-opacity:.22}.ly-on .ly-h0{fill:currentColor;fill-opacity:.2;stroke-width:1.6}
+.ly-t{font-family:var(--body);font-weight:600;fill:var(--ink)}.ly-d{font-family:var(--display);font-weight:600;fill:var(--ink)}.ly-m{font-family:var(--mono);letter-spacing:.12em}
+.ly-lp{display:none}
+.ly-card{position:relative;box-sizing:border-box;min-width:0;margin:44px 0;padding:26px 28px 24px;border-radius:20px;border:1px solid var(--rule-2);background:var(--ly-card);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 30px 70px -30px var(--ly-sh);display:flex;flex-direction:column;gap:20px;font-size:15.5px;line-height:1.5;color:var(--ink)}
+.ly-views{display:grid;margin:0;padding:0;list-style:none}
+.ly-view{grid-area:1/1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.ly-num{font-family:var(--display);font-size:54px;line-height:.9;font-weight:700;letter-spacing:-.04em}
+.ly-tl{font-family:var(--display);font-size:30px;line-height:1.05;letter-spacing:-.03em;font-weight:600}
+.ly-lb{font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.ly-row{display:flex;align-items:center;gap:10px;min-width:0;padding:9px 12px;border-radius:11px;border:1px solid var(--rule);background:var(--tint)}
+.ly-ic{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--chip-on);color:var(--teal)}
+.ly-chip{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:8px;border:1px solid var(--rule-3);font-family:var(--mono);font-size:12px;white-space:nowrap}
+.ly-ok{display:inline-flex;align-items:flex-start;gap:6px;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--ok)}.ly-ok svg{margin-top:2.5px}
+.ly-mono{font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+.ly-tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.ly-tt{display:flex;flex-direction:column;min-width:0}
+@media (min-width:1024px){@supports (zoom:1){.ly{max-width:1160px;margin-top:calc(30px/var(--figz));zoom:var(--figz);border-radius:calc(24px/var(--figz));border-width:calc(1px/var(--figz))}}}
+@media (max-width:1023px){.ly{grid-template-columns:minmax(0,1fr);justify-items:center;padding:0 20px 24px}.ly-art,.ly-card{width:100%;max-width:620px}.ly-card{margin:0}}
+@media (max-width:640px){.ly{padding:0 0 12px;border-radius:20px}.ly-art{overflow:hidden}.ly-art svg{width:calc(100% * 620 / 546);margin-left:calc(-100% * 38 / 546)}.ly-ld{display:none}.ly-lp{display:inline}.ly-b{transform:scale(1.25)}.ly-card{width:auto;max-width:none;justify-self:stretch;margin:0 12px;padding:20px 18px 18px;gap:16px;border-radius:16px}.ly-num{font-size:44px}.ly-tl{font-size:25px}.ly-x{display:none!important}.ly-tiles{grid-template-columns:minmax(0,1fr);gap:6px}.ly-tt{flex:1 1 auto;flex-direction:row;align-items:baseline;justify-content:space-between;gap:10px}}
+@keyframes ly-1{0%{opacity:0.95}25%{opacity:0.95}26.75%{opacity:0.78}98%{opacity:0.78}99.75%{opacity:0.95}100%{opacity:0.95}}
+@keyframes ly-2{0%{opacity:1}25%{opacity:1}26.75%{opacity:0.5}98%{opacity:0.5}99.75%{opacity:1}100%{opacity:1}}
+@keyframes ly-3{0%{opacity:0}1.5%{opacity:1}23.5%{opacity:1}26%{opacity:0}100%{opacity:0}}
+@keyframes ly-4{0%{opacity:0.5}23.5%{opacity:0.5}25.25%{opacity:0.95}50%{opacity:0.95}51.75%{opacity:0.78}98%{opacity:0.78}99.75%{opacity:0.5}100%{opacity:0.5}}
+@keyframes ly-5{0%{opacity:0.5}23.5%{opacity:0.5}25.25%{opacity:1}50%{opacity:1}51.75%{opacity:0.5}98%{opacity:0.5}99.75%{opacity:0.5}100%{opacity:0.5}}
+@keyframes ly-6{0%{opacity:0}23.5%{opacity:0}26.5%{opacity:1}48.5%{opacity:1}51%{opacity:0}100%{opacity:0}}
+@keyframes ly-7{0%{opacity:0.5}48.5%{opacity:0.5}50.25%{opacity:0.95}75%{opacity:0.95}76.75%{opacity:0.78}98%{opacity:0.78}99.75%{opacity:0.5}100%{opacity:0.5}}
+@keyframes ly-8{0%{opacity:0.5}48.5%{opacity:0.5}50.25%{opacity:1}75%{opacity:1}76.75%{opacity:0.5}98%{opacity:0.5}99.75%{opacity:0.5}100%{opacity:0.5}}
+@keyframes ly-9{0%{opacity:0}48.5%{opacity:0}51.5%{opacity:1}73.5%{opacity:1}76%{opacity:0}100%{opacity:0}}
+@keyframes ly-10{0%{opacity:0.5}73.5%{opacity:0.5}75.25%{opacity:0.95}98%{opacity:0.95}99.75%{opacity:0.5}100%{opacity:0.5}}
+@keyframes ly-11{0%{opacity:0.5}73.5%{opacity:0.5}75.25%{opacity:1}98%{opacity:1}99.75%{opacity:0.5}100%{opacity:0.5}}
+@keyframes ly-12{0%{opacity:0}73.5%{opacity:0}76.5%{opacity:1}96%{opacity:1}98.5%{opacity:0}100%{opacity:0}}
+@keyframes ly-13{0%{opacity:0}2%{opacity:0}3%{opacity:1}6.5%{opacity:0}100%{opacity:0}}
+@keyframes ly-14{0%{opacity:0}4.25%{opacity:0}5.25%{opacity:1}8.75%{opacity:0}100%{opacity:0}}
+@keyframes ly-15{0%{opacity:0}6.5%{opacity:0}7.5%{opacity:1}11%{opacity:0}100%{opacity:0}}
+@keyframes ly-16{0%{opacity:0}8.75%{opacity:0}9.75%{opacity:1}13.25%{opacity:0}100%{opacity:0}}
+@keyframes ly-17{0%{opacity:0}11%{opacity:0}12%{opacity:1}15.5%{opacity:0}100%{opacity:0}}
+@keyframes ly-18{0%{opacity:0;transform:translate(0,0)}20%{opacity:0;transform:translate(0,0)}20.6%{opacity:1;transform:translate(0,0)}24.5%{opacity:1;transform:translate(55.5px,-55px)}25.75%{opacity:0;transform:translate(55.5px,-55px)}100%{opacity:0;transform:translate(0,0)}}
+@keyframes ly-19{0%{opacity:0;transform:translate(0,0)}20.5%{opacity:0;transform:translate(0,0)}21.1%{opacity:1;transform:translate(0,0)}25%{opacity:1;transform:translate(-11.1px,-85.5px)}26.25%{opacity:0;transform:translate(-11.1px,-85.5px)}100%{opacity:0;transform:translate(0,0)}}
+@keyframes ly-20{0%{opacity:0;transform:translate(0,0)}21%{opacity:0;transform:translate(0,0)}21.6%{opacity:1;transform:translate(0,0)}25.5%{opacity:1;transform:translate(0px,-88.3px)}26.75%{opacity:0;transform:translate(0px,-88.3px)}100%{opacity:0;transform:translate(0,0)}}
+@keyframes ly-21{0%{opacity:0;transform:translate(0,0)}21.5%{opacity:0;transform:translate(0,0)}22.1%{opacity:1;transform:translate(0,0)}26%{opacity:1;transform:translate(11.1px,-85.5px)}27.25%{opacity:0;transform:translate(11.1px,-85.5px)}100%{opacity:0;transform:translate(0,0)}}
+@keyframes ly-22{0%{opacity:0;transform:translate(0,0)}22%{opacity:0;transform:translate(0,0)}22.6%{opacity:1;transform:translate(0,0)}26.5%{opacity:1;transform:translate(-55.5px,-55px)}27.75%{opacity:0;transform:translate(-55.5px,-55px)}100%{opacity:0;transform:translate(0,0)}}
+@keyframes ly-23{0%{opacity:0}31%{opacity:0}32.5%{opacity:1}37.5%{opacity:1}39%{opacity:0}100%{opacity:0}}
+@keyframes ly-24{0%{opacity:0;transform:translate(0,0)}24.5%{opacity:0;transform:translate(0,0)}26%{opacity:1;transform:translate(0,0)}36%{opacity:1;transform:translate(0,0)}39%{opacity:0;transform:translate(77.7px,-8.3px)}100%{opacity:0;transform:translate(0,0)}}
+@keyframes ly-25{0%{opacity:0;transform:translate(0,0)}25%{opacity:0;transform:translate(0,0)}26.5%{opacity:1;transform:translate(0,0)}36%{opacity:1;transform:translate(0,0)}39%{opacity:0;transform:translate(0px,-36.1px)}100%{opacity:0;transform:translate(0,0)}}
+@keyframes ly-26{0%{opacity:0;transform:translate(0,0)}25.5%{opacity:0;transform:translate(0,0)}27%{opacity:1;transform:translate(0,0)}36%{opacity:1;transform:translate(0,0)}39%{opacity:0;transform:translate(-77.7px,-8.3px)}100%{opacity:0;transform:translate(0,0)}}
+@keyframes ly-27{0%{opacity:0;transform:scale(.6)}38.5%{opacity:0;transform:scale(.6)}40.5%{opacity:1;transform:scale(1)}97.5%{opacity:1;transform:scale(1)}99%{opacity:0;transform:scale(.6)}100%{opacity:0;transform:scale(.6)}}
+@keyframes ly-28{0%{opacity:0;transform:translateY(6px)}39.5%{opacity:0;transform:translateY(6px)}41.75%{opacity:1;transform:none}97.5%{opacity:1;transform:none}99%{opacity:0;transform:translateY(6px)}100%{opacity:0;transform:translateY(6px)}}
+@keyframes ly-29{0%{opacity:0;transform:translate(0,0)}46%{opacity:0;transform:translate(0,0)}46.6%{opacity:1;transform:translate(0,0)}50.5%{opacity:1;transform:translate(0px,-89.7px)}51.75%{opacity:0;transform:translate(0px,-89.7px)}100%{opacity:0;transform:translate(0,0)}}
+@keyframes ly-30{0%{opacity:0}51.5%{opacity:0}53.5%{opacity:1}97.5%{opacity:1}99.5%{opacity:0}100%{opacity:0}}
+@keyframes ly-31{0%{opacity:0}51.5%{opacity:0}53.5%{opacity:1}63.5%{opacity:1}65.5%{opacity:.3}97.5%{opacity:.3}99%{opacity:0}100%{opacity:0}}
+@keyframes ly-32{0%{opacity:0;transform:translateY(6px)}52.5%{opacity:0;transform:translateY(6px)}54.75%{opacity:1;transform:none}97.5%{opacity:1;transform:none}99%{opacity:0;transform:translateY(6px)}100%{opacity:0;transform:translateY(6px)}}
+@keyframes ly-33{0%{opacity:0}64%{opacity:0}65.25%{opacity:1}97.5%{opacity:1}98.75%{opacity:0}100%{opacity:0}}
+@keyframes ly-34{0%{opacity:0;transform:scale(.4)}62.75%{opacity:0;transform:scale(.4)}63.6%{opacity:.9;transform:scale(1)}66%{opacity:0;transform:scale(1.9)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes ly-35{0%{opacity:0;transform:translate(0,0)}71%{opacity:0;transform:translate(0,0)}71.6%{opacity:1;transform:translate(0,0)}75.5%{opacity:1;transform:translate(-68.8px,-117.7px)}76.75%{opacity:0;transform:translate(-68.8px,-117.7px)}100%{opacity:0;transform:translate(0,0)}}
+@keyframes ly-36{0%{stroke-dashoffset:107;opacity:1}76.5%{stroke-dashoffset:107;opacity:1}79%{stroke-dashoffset:0;opacity:1}97.5%{stroke-dashoffset:0;opacity:1}99%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:107;opacity:0}}
+@keyframes ly-37{0%{stroke-dashoffset:107;opacity:1}77.25%{stroke-dashoffset:107;opacity:1}79.75%{stroke-dashoffset:0;opacity:1}97.5%{stroke-dashoffset:0;opacity:1}99%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:107;opacity:0}}
+@keyframes ly-38{0%{stroke-dashoffset:74;opacity:1}78%{stroke-dashoffset:74;opacity:1}80.5%{stroke-dashoffset:0;opacity:1}97.5%{stroke-dashoffset:0;opacity:1}99%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:74;opacity:0}}
+@keyframes ly-39{0%{stroke-dashoffset:74;opacity:1}78.75%{stroke-dashoffset:74;opacity:1}81.25%{stroke-dashoffset:0;opacity:1}97.5%{stroke-dashoffset:0;opacity:1}99%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:74;opacity:0}}
+@keyframes ly-40{0%{stroke-dashoffset:64;opacity:1}79.5%{stroke-dashoffset:64;opacity:1}82%{stroke-dashoffset:0;opacity:1}97.5%{stroke-dashoffset:0;opacity:1}99%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:64;opacity:0}}
+@keyframes ly-41{0%{stroke-dashoffset:145;opacity:1}80.25%{stroke-dashoffset:145;opacity:1}82.75%{stroke-dashoffset:0;opacity:1}97.5%{stroke-dashoffset:0;opacity:1}99%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:145;opacity:0}}
+@keyframes ly-42{0%{stroke-dashoffset:145;opacity:1}81%{stroke-dashoffset:145;opacity:1}83.5%{stroke-dashoffset:0;opacity:1}97.5%{stroke-dashoffset:0;opacity:1}99%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:145;opacity:0}}
+@keyframes ly-43{0%{opacity:0;transform:scale(.6)}79.25%{opacity:0;transform:scale(.6)}81.25%{opacity:1;transform:scale(1)}97.5%{opacity:1;transform:scale(1)}99%{opacity:0;transform:scale(.6)}100%{opacity:0;transform:scale(.6)}}
+@keyframes ly-44{0%{opacity:0;transform:scale(.6)}80%{opacity:0;transform:scale(.6)}82%{opacity:1;transform:scale(1)}97.5%{opacity:1;transform:scale(1)}99%{opacity:0;transform:scale(.6)}100%{opacity:0;transform:scale(.6)}}
+@keyframes ly-45{0%{opacity:0;transform:scale(.6)}80.75%{opacity:0;transform:scale(.6)}82.75%{opacity:1;transform:scale(1)}97.5%{opacity:1;transform:scale(1)}99%{opacity:0;transform:scale(.6)}100%{opacity:0;transform:scale(.6)}}
+@keyframes ly-46{0%{opacity:0;transform:scale(.6)}81.5%{opacity:0;transform:scale(.6)}83.5%{opacity:1;transform:scale(1)}97.5%{opacity:1;transform:scale(1)}99%{opacity:0;transform:scale(.6)}100%{opacity:0;transform:scale(.6)}}
+@keyframes ly-47{0%{opacity:0;transform:scale(.6)}82.25%{opacity:0;transform:scale(.6)}84.25%{opacity:1;transform:scale(1)}97.5%{opacity:1;transform:scale(1)}99%{opacity:0;transform:scale(.6)}100%{opacity:0;transform:scale(.6)}}
+@keyframes ly-48{0%{opacity:0;transform:scale(.6)}83%{opacity:0;transform:scale(.6)}85%{opacity:1;transform:scale(1)}97.5%{opacity:1;transform:scale(1)}99%{opacity:0;transform:scale(.6)}100%{opacity:0;transform:scale(.6)}}
+@keyframes ly-49{0%{opacity:0;transform:scale(.6)}83.75%{opacity:0;transform:scale(.6)}85.75%{opacity:1;transform:scale(1)}97.5%{opacity:1;transform:scale(1)}99%{opacity:0;transform:scale(.6)}100%{opacity:0;transform:scale(.6)}}
+@keyframes ly-50{0%{opacity:0;transform:scale(.6)}75.5%{opacity:0;transform:scale(.6)}77.5%{opacity:1;transform:scale(1)}97.5%{opacity:1;transform:scale(1)}99%{opacity:0;transform:scale(.6)}100%{opacity:0;transform:scale(.6)}}
+@keyframes ly-51{0%{stroke-dashoffset:152;opacity:0}85%{stroke-dashoffset:152;opacity:1}88%{stroke-dashoffset:0;opacity:1}97.5%{stroke-dashoffset:0;opacity:1}99%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:152;opacity:0}}
+@keyframes ly-52{0%{opacity:0}87.5%{opacity:0}89.5%{opacity:1}97.5%{opacity:1}99.5%{opacity:0}100%{opacity:0}}
+@keyframes ly-53{0%{opacity:0;transform:translateY(14px)}2.5%{opacity:1;transform:none}23.25%{opacity:1;transform:none}24.75%{opacity:0;transform:translateY(14px)}100%{opacity:0;transform:translateY(14px)}}
+@keyframes ly-54{0%{opacity:0;transform:translateY(14px)}25.75%{opacity:0;transform:translateY(14px)}28.25%{opacity:1;transform:none}48.25%{opacity:1;transform:none}49.75%{opacity:0;transform:translateY(14px)}100%{opacity:0;transform:translateY(14px)}}
+@keyframes ly-55{0%{opacity:0;transform:translateY(14px)}50.75%{opacity:0;transform:translateY(14px)}53.25%{opacity:1;transform:none}73.25%{opacity:1;transform:none}74.75%{opacity:0;transform:translateY(14px)}100%{opacity:0;transform:translateY(14px)}}
+@keyframes ly-56{0%{opacity:0;transform:translateY(14px)}75.75%{opacity:0;transform:translateY(14px)}78.25%{opacity:1;transform:none}97.5%{opacity:1;transform:none}99%{opacity:0;transform:translateY(14px)}100%{opacity:0;transform:translateY(14px)}}
+@keyframes ly-57{0%{transform:scaleX(0);opacity:1}25%{transform:scaleX(1);opacity:1}98%{transform:scaleX(1);opacity:1}99.5%{transform:scaleX(1);opacity:0}100%{transform:scaleX(0);opacity:0}}
+@keyframes ly-58{0%{transform:scaleX(0);opacity:1}25%{transform:scaleX(0);opacity:1}50%{transform:scaleX(1);opacity:1}98%{transform:scaleX(1);opacity:1}99.5%{transform:scaleX(1);opacity:0}100%{transform:scaleX(0);opacity:0}}
+@keyframes ly-59{0%{transform:scaleX(0);opacity:1}50%{transform:scaleX(0);opacity:1}75%{transform:scaleX(1);opacity:1}98%{transform:scaleX(1);opacity:1}99.5%{transform:scaleX(1);opacity:0}100%{transform:scaleX(0);opacity:0}}
+@keyframes ly-60{0%{transform:scaleX(0);opacity:1}75%{transform:scaleX(0);opacity:1}97.5%{transform:scaleX(1);opacity:1}98%{transform:scaleX(1);opacity:1}99.5%{transform:scaleX(1);opacity:0}100%{transform:scaleX(0);opacity:0}}

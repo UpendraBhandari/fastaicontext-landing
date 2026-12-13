@@ -1,0 +1,17 @@
+# Settings for the site's build of the docs. tools/build-docs.py writes a copy of this
+# file next to the docs repository's mkdocs.yml, with INHERIT pointing at that file,
+# so every setting not listed here (pages, sidebar, Markdown extensions, hooks,
+# excluded files) comes from the docs repository unchanged.
+site_name: FastAIContext Docs
+site_url: https://fastaicontext.com/docs/
+theme:
+  custom_dir: "[[overrides]]"
+  # One fixed scheme with no switch of its own: the site's theme switch drives it.
+  palette:
+    scheme: slate
+    primary: custom
+    accent: custom
+extra:
+  # The footer is the site's own; no social links (the repository is private).
+  social: []
+  generator: false

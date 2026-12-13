@@ -1,0 +1,68 @@
+{#- The site's own build of the docs: the site's head tags, header and footer around
+    Material's docs. tools/build-docs.py fills [[head]], [[header]] and [[footer]]
+    from partials/ before the build; edit those files, not the copies. -#}
+{% extends "base.html" %}
+
+{% block site_meta %}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {% if page.meta and page.meta.description %}
+    {% set description = page.meta.description %}
+  {% else %}
+    {% set description = config.site_description %}
+  {% endif %}
+  {% if description %}<meta name="description" content="{{ description }}">{% endif %}
+  {% if page.canonical_url %}<link rel="canonical" href="{{ page.canonical_url }}">{% endif %}
+  {% if page.previous_page %}<link rel="prev" href="{{ page.previous_page.url | url }}">{% endif %}
+  {% if page.next_page %}<link rel="next" href="{{ page.next_page.url | url }}">{% endif %}
+  {% if page.is_homepage %}
+    {% set share_title = config.site_name %}
+  {% elif page.meta and page.meta.title %}
+    {% set share_title = page.meta.title ~ " - " ~ config.site_name %}
+  {% elif page.title and not page.is_homepage %}
+    {% set share_title = (page.title | striptags) ~ " - " ~ config.site_name %}
+  {% else %}
+    {% set share_title = config.site_name %}
+  {% endif %}
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="FastAIContext">
+  <meta property="og:title" content="{{ share_title }}">
+  {% if description %}<meta property="og:description" content="{{ description }}">{% endif %}
+  {% if page.canonical_url %}<meta property="og:url" content="{{ page.canonical_url }}">{% endif %}
+  <meta property="og:image" content="https://fastaicontext.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://fastaicontext.com/assets/img/og.png">
+  {#- The site's default theme is dark; the theme script in [[head]] reads this. -#}
+  <script>document.documentElement.setAttribute("data-default-theme","dark")</script>
+{% raw %}
+[[head]]
+{% endraw %}
+{% endblock %}
+
+{#- The docs home page is titled "FastAIContext Docs", not "FastAIContext - FastAIContext Docs". -#}
+{% block htmltitle %}
+  {% if page.is_homepage %}<title>{{ config.site_name }}</title>{% else %}{{ super() }}{% endif %}
+{% endblock %}
+
+{% block extrahead %}
+  <link rel="stylesheet" href="/assets/css/docs.css">
+{% endblock %}
+
+{#- Until FastAIContext is released, every docs page says so, above the site header.
+    When the software ships, delete this block and the launch notice rules in docs.css. -#}
+{% block announce %}
+  <p class="fac-launch"><strong>FastAIContext is launching soon.</strong> These docs describe it ahead of release.</p>
+{% endblock %}
+
+{% block header %}
+  {#- Material's dark and light schemes follow the site's theme (html[data-theme]), set before the first paint. -#}
+  <script>(function(){var d=document.documentElement,b=document.body;function s(){b.setAttribute("data-md-color-scheme",d.getAttribute("data-theme")==="light"?"default":"slate")}s();new MutationObserver(s).observe(d,{attributes:true,attributeFilter:["data-theme"]})})();</script>
+  <div class="fac-site" style="background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased">
+{% raw %}
+[[header]]
+{% endraw %}
+  </div>
+  {{ super() }}
+{% endblock %}
