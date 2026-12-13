@@ -1,4 +1,4 @@
-/* Home: #not. What it is not, "Plainly." (prefix nt-) */
+/* Home: #not. What it is not, "A context layer. Not a CRM, search or semantic layer." (prefix nt-) */
 
 .nt-lay{--nt-card:#111831;--nt-card2:#161f3d;--nt-oka:rgba(92,214,150,.14);--nt-va:rgba(183,156,255,.14);--nt-sh:rgba(0,0,0,.8);--nt-t1:rgba(95,217,211,.1);--nt-t2:rgba(183,156,255,.06);--nt-g1:rgba(183,156,255,.13);--nt-g1z:rgba(183,156,255,0);--nt-g2:rgba(95,217,211,.12);--nt-g2z:rgba(95,217,211,0);--nt-dot:rgba(160,180,255,.2);--nt-dotz:rgba(160,180,255,0);--nt-shs:rgba(0,0,0,.7);max-width:var(--fig);margin:0 auto;display:flex;flex-direction:column}
 :root[data-theme="light"] .nt-lay{--nt-card:#fff;--nt-card2:#f6f7fb;--nt-oka:rgba(21,128,61,.12);--nt-va:rgba(106,63,208,.1);--nt-sh:rgba(15,18,34,.3);--nt-t1:rgba(10,111,107,.09);--nt-t2:rgba(106,63,208,.05);--nt-g1:rgba(106,63,208,.1);--nt-g1z:rgba(106,63,208,0);--nt-g2:rgba(10,111,107,.1);--nt-g2z:rgba(10,111,107,0);--nt-dot:rgba(15,18,34,.17);--nt-dotz:rgba(15,18,34,0);--nt-shs:rgba(15,18,34,.3)}
