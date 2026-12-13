@@ -34,6 +34,12 @@ meant to leave the page looking the same. Reading the HTML is not enough.
 - `site.js` pauses animations in any `main > section` that is off screen (adds `.off`). An animated section
   must be a direct child of `<main>` to be paused.
 - The header partial uses the ids `fg-1` (logo gradient) and `theme-toggle`. Do not reuse them in a page.
+- `assets/js/analytics.js` (Google Analytics 4) is loaded by the head partial, so every page and the docs have it.
+  It does nothing unless the page is served from fastaicontext.com, so local previews and the pixel checks send
+  nothing. The measurement ID in it is public by design; never put a secret there. Mailto clicks (Book a demo,
+  the contact address) are sent as events `book_demo_click` and `contact_click`. Changing the head partial means
+  rebuilding the docs too. The home page's "No calls home ... no analytics" card is about the self-hosted product,
+  not this website.
 
 ## Pages and paths
 
