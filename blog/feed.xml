@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+ <channel>
+  <title>FastAIContext blog</title>
+  <link>https://fastaicontext.com/blog/</link>
+  <atom:link href="https://fastaicontext.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Why AI agents get customers wrong, what teams try, and how a curated context layer fixes it.</description>
+  <language>en</language>
+  <lastBuildDate>Sun, 13 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+   <title>Conflicting customer data: why AI agents contradict what you told your customers</title>
+   <link>https://fastaicontext.com/blog/conflicting-customer-data-ai-agents/</link>
+   <guid isPermaLink="true">https://fastaicontext.com/blog/conflicting-customer-data-ai-agents/</guid>
+   <pubDate>Sun, 13 Dec 2026 09:00:00 +0000</pubDate>
+   <description>Conflicting customer data across five systems is why AI agents get the contact, price or promise wrong, and why search, RAG or a graph can&#x27;t fix it.</description>
+  </item>
+ </channel>
+</rss>

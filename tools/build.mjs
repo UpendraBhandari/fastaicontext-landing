@@ -29,6 +29,8 @@ const PARTIALS = join(ROOT, 'partials');
 // Folders that never hold pages. docs/ is written by tools/build-docs.py.
 const SKIP = new Set(['.git', '.github', '.claude', 'node_modules', 'assets', 'partials', 'tools', 'docs']);
 const MARKER = /<!-- partial:([a-z0-9-]+) -->[\s\S]*?<!-- \/partial:\1 -->/g;
+// Sections whose header link is marked as the current page on every page in that folder.
+const SECTIONS = new Set(['blog']);
 
 const check = process.argv.includes('--check');
 
@@ -61,6 +63,13 @@ function partial(name) {
   return cache.get(name);
 }
 
+// On a page inside a section's folder, mark the header's link to that section (aria-current).
+function markCurrent(text, rel, root) {
+  const section = rel.split('/')[0];
+  if (!rel.includes('/') || !SECTIONS.has(section)) return text;
+  return text.replace(`href="${root}${section}/"`, `href="${root}${section}/" aria-current="page"`);
+}
+
 function fill(text, values, rel, name) {
   return text.replace(/\{\{\s*([a-z]+)\s*\}\}/g, (match, key) => {
     if (!(key in values)) throw new Error(`${rel}: unknown placeholder ${match} in partials/${name}.html`);
@@ -77,7 +86,7 @@ for (const file of findPages(ROOT)) {
   pages++;
   const values = placeholdersFor(rel);
   const after = before.replace(MARKER, (whole, name) =>
-    `<!-- partial:${name} -->\n${fill(partial(name), values, rel, name)}\n<!-- /partial:${name} -->`);
+    `<!-- partial:${name} -->\n${name === 'header' ? markCurrent(fill(partial(name), values, rel, name), rel, values.root) : fill(partial(name), values, rel, name)}\n<!-- /partial:${name} -->`);
   if (after === before) continue;
   stale++;
   if (check) console.log(`out of date: ${rel}`);
