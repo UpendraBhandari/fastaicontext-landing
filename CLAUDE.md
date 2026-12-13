@@ -92,6 +92,17 @@ meant to leave the page looking the same. Reading the HTML is not enough.
   "In the FastAIContext folder: `pip install -e packages/core`", and 30 pages name scripts and examples
   from that folder (mostly the tutorial's `tutorial.py`).
 
+## Blog (/blog/)
+
+- `blog/`, `assets/img/blog/` and the `<!-- blog -->` block of `sitemap.xml` are written by a generator that is
+  kept out of git with the drafts. Edit the drafts and generate again; a hand edit here is lost.
+- A post dated after the day it is generated is left out: /blog/ shows it as "coming <date>", it stays out of the
+  sitemap and the feed, and links to it are plain text until then. GitHub Pages has no scheduler, so each post
+  goes live with a fresh generation, `node tools/build.mjs` and a push on its date.
+- Posts are signed "The FastAIContext team", never a person's name (founder's decision).
+- `SECTIONS` in `tools/build.mjs` marks the header link of the folder a page sits in (`blog/`) with
+  `aria-current="page"`. The docs mark their own link in `build-docs.py`.
+
 ## Publishing
 
 GitHub Pages serves `main` (repository root) at fastaicontext.com, with no build step on GitHub's side.

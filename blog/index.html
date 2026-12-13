@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-default-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog: context layer for AI agents · FastAIContext</title>
+<meta name="description" content="Why AI agents get customers wrong, what teams try, and how a curated context layer fixes it. From the team building FastAIContext.">
+<link rel="canonical" href="https://fastaicontext.com/blog/">
+<link rel="alternate" type="application/rss+xml" title="FastAIContext blog" href="https://fastaicontext.com/blog/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fastaicontext.com/blog/">
+<meta property="og:title" content="Blog: context layer for AI agents · FastAIContext">
+<meta property="og:description" content="Why AI agents get customers wrong, what teams try, and how a curated context layer fixes it. From the team building FastAIContext.">
+<meta property="og:site_name" content="FastAIContext">
+<meta property="og:image" content="https://fastaicontext.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FastAIContext: The Curated Context Layer for your AI Agents. A customer record with each fact marked confirmed, disputed or unconfirmed.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fastaicontext.com/assets/img/og.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Blog",
+   "@id": "https://fastaicontext.com/blog/#blog",
+   "name": "FastAIContext blog",
+   "url": "https://fastaicontext.com/blog/",
+   "description": "Why AI agents get customers wrong, what teams try, and how a curated context layer fixes it. From the team building FastAIContext.",
+   "inLanguage": "en",
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://fastaicontext.com/#fastaifoundry",
+    "name": "FastAIFoundry",
+    "url": "https://fastaifoundry.com"
+   },
+   "blogPost": [
+    {
+     "@type": "BlogPosting",
+     "@id": "https://fastaicontext.com/blog/conflicting-customer-data-ai-agents/#post",
+     "headline": "Conflicting customer data: why AI agents contradict what you told your customers",
+     "url": "https://fastaicontext.com/blog/conflicting-customer-data-ai-agents/",
+     "datePublished": "2026-12-13",
+     "image": "https://fastaicontext.com/assets/img/blog/conflicting-customer-data-ai-agents.jpg",
+     "author": {
+      "@type": "Organization",
+      "name": "The FastAIContext team",
+      "url": "https://fastaicontext.com/"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "CreativeWorkSeries",
+   "@id": "https://fastaicontext.com/blog/#context-layer",
+   "name": "The context layer",
+   "url": "https://fastaicontext.com/blog/#context-layer",
+   "description": "Five systems that disagree, four fixes teams try, and a context layer where a person settles which source is right. Best read in order.",
+   "inLanguage": "en",
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://fastaicontext.com/#fastaifoundry",
+    "name": "FastAIFoundry",
+    "url": "https://fastaifoundry.com"
+   },
+   "isPartOf": {
+    "@id": "https://fastaicontext.com/blog/#blog"
+   },
+   "hasPart": [
+    {
+     "@id": "https://fastaicontext.com/blog/conflicting-customer-data-ai-agents/#post"
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "FastAIContext",
+     "item": "https://fastaicontext.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- partial:head -->
+<meta name="theme-color" content="#0c0e17">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-opsz-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/instrument-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("fac-theme")}catch(e){}if(t!=="light"&&t!=="dark"){var s=d.getAttribute("data-default-theme");t=s==="light"||s==="dark"?s:(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}d.setAttribute("data-theme",t)})();</script>
+<link rel="stylesheet" href="../assets/css/base.css">
+<script src="../assets/js/site.js" defer></script>
+<!-- /partial:head -->
+<link rel="stylesheet" href="../assets/css/blog.css">
+</head>
+<body>
+<div style="background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased">
+
+<!-- partial:header -->
+<header class="site-header" style="padding: 0 clamp(24px, 4vw, 56px); border-bottom: 1px solid var(--rule); background: var(--bg)">
+<nav aria-label="Main" style="min-height: 68px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px; padding: 10px 0; box-sizing: border-box">
+<a class="site-logo" href="../#top" style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 21px; letter-spacing: -0.025em">
+<svg width="38" height="38" viewBox="0 0 64 64" fill="none" role="img" aria-label="FastAIContext" style="flex: none"><defs><linearGradient id="fg-1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#7a4ee8"></stop><stop offset="1" stop-color="#3cc3b8"></stop></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#fg-1)"></rect><path d="M16 41l16 9 16-9" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"></path><path d="M16 33l16 9 16-9" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"></path><path d="M32 15 16 24l16 9 16-9-16-9Z" fill="#fff"></path></svg>
+FastAIContext</a>
+<div class="site-nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 30px; font-size: 15px; font-weight: 500">
+<a href="../#how" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">How it works</a>
+<a href="../#agents" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">Agents</a>
+<a href="../#deploy" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">Self-hosted</a>
+<a href="../docs/" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">Docs</a>
+<a href="../blog/" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">Blog</a>
+</div>
+<div class="site-actions" style="display: flex; align-items: center; gap: 10px">
+<button id="theme-toggle" class="tt" type="button" hidden aria-label="Switch theme" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border-radius: 8px; border: 1px solid var(--rule-3); background: none; color: var(--ink); cursor: pointer"><svg class="i-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"></path></svg><svg class="i-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></button>
+<a class="site-cta cta" href="mailto:support@fastaifoundry.com?subject=FastAIContext%20demo" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 8px; background: var(--btn); color: var(--on-btn); text-decoration: none; font-weight: 600; font-size: 15px">Book a demo</a>
+</div>
+</nav>
+</header>
+<!-- /partial:header -->
+
+<main id="top">
+<header class="bl-hero bl-hero-list"><div class="bl-wide">
+<p class="bl-kick"><span class="bl-sl">//</span> blog</p>
+<h1>Notes on context for AI agents.</h1>
+<p class="bl-dek">Why AI agents get customers wrong, what teams try, and how a curated context layer fixes it. From the team building FastAIContext.</p>
+<p class="bl-rss"><a href="feed.xml">RSS feed →</a></p>
+</div></header>
+<section class="bl-list" id="context-layer" aria-labelledby="bl-series-t"><div class="bl-wide">
+<div class="bl-sh">
+<p class="bl-label"><span class="bl-sl">//</span> Series · 3 parts</p>
+<h2 id="bl-series-t">The context layer</h2>
+<p class="bl-sd">Five systems that disagree, four fixes teams try, and a context layer where a person settles which source is right. Best read in order.</p>
+</div>
+<ol class="bl-cards">
+<li><a class="bl-card" href="conflicting-customer-data-ai-agents/"><img src="../assets/img/blog/cover-1.webp" width="1600" height="840" alt=""><span class="bl-cb"><span class="bl-n">Part 1 · 13 Dec 2026 · 5 min read</span><h3>Conflicting customer data: why AI agents contradict what you told your customers</h3><span class="bl-cd">Agents reason well. What they lack is business context: the truth about your customer, spread across systems that do not agree.</span><span class="bl-more">Read part 1 →</span></span></a></li>
+<li><div class="bl-card bl-soon"><img src="../assets/img/blog/cover-2.webp" width="1600" height="840" alt="" loading="lazy" decoding="async"><span class="bl-cb"><span class="bl-n">Part 2 · coming 16 Dec 2026</span><h3>Knowledge graph vs context layer vs semantic layer: what AI agents need</h3><span class="bl-cd">Four ways teams give AI agents business context, what each one gives, and where each one stops.</span></span></div></li>
+<li><div class="bl-card bl-soon"><img src="../assets/img/blog/cover-3.webp" width="1600" height="840" alt="" loading="lazy" decoding="async"><span class="bl-cb"><span class="bl-n">Part 3 · coming 20 Dec 2026</span><h3>Confirmed, not guessed: how a curated context layer works</h3><span class="bl-cd">How FastAIContext gives AI agents verified business context, shown on the same customer, Northwind.</span></span></div></li>
+</ol>
+</div></section>
+<div class="bl-end"><div class="bl-wide"><aside class="bl-cta" aria-label="FastAIContext">
+<p class="bl-cta-t">FastAIContext is launching soon.</p>
+<p class="bl-cta-d">A curated context layer for AI agents: facts about every customer, confirmed by the person who owns the account, each with its source. Self-hosted. The docs describe it ahead of release.</p>
+<div class="bl-acts"><a class="bl-btn cta" href="mailto:support@fastaifoundry.com?subject=FastAIContext%20demo">Book a demo</a><a class="bl-btn2" href="../docs/">Read the docs</a></div>
+</aside></div></div>
+
+</main>
+
+<!-- partial:footer -->
+<footer style="padding: 28px 24px; margin-top: 104px; border-top: 1px solid var(--rule); background: var(--bg)">
+<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 28px; font-size: 14.5px; line-height: 1.5; color: var(--muted)">
+<span style="color: var(--ink); font-weight: 500">FastAIContext is part of <a href="https://fastaifoundry.com">FastAIFoundry</a></span>
+<span>Contact: <a href="mailto:support@fastaifoundry.com">support@fastaifoundry.com</a></span>
+<span>© 2026 FastAIFoundry</span>
+</div>
+</footer>
+<!-- /partial:footer -->
+
+</div>
+</body>
+</html>
