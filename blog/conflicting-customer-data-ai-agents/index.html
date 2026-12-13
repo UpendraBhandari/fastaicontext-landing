@@ -39,7 +39,7 @@
     "width": 1200,
     "height": 630
    },
-   "wordCount": 1044,
+   "wordCount": 1047,
    "keywords": "conflicting customer data, why AI agents give customers wrong information, AI agent confidently wrong, not a hallucination, CRM single source of truth for AI agents, how to fix conflicting customer data, RAG, business context for AI agents",
    "author": {
     "@type": "Organization",
@@ -140,9 +140,9 @@ FastAIContext</a>
 <div class="bl-body"><div class="bl-col">
 <p>AI agents can reason like experts. They understand your business like interns.</p>
 <p>Here is what that looks like. Your agent drafts a note to a customer, Northwind Ltd:</p>
-<figure class="bl-note" aria-label="A note drafted by an agent"><figcaption class="bl-note-h"><span>Your agent · draft to Northwind Ltd</span><span>ready to send</span></figcaption><p><mark class="bl-x">Hi Dana</mark>, a quick note before your renewal. Your price stays at <mark class="bl-x">$49 per seat</mark>, and there is <mark class="bl-x">nothing outstanding on your account</mark>.</p></figure>
+<figure class="bl-note" aria-label="A note drafted by an agent"><figcaption class="bl-note-h"><span>Your agent · draft to Northwind Ltd</span><span>ready to send</span></figcaption><p><mark class="bl-x">Hi Dana<span class="bl-xn" title="Wrong: see 1 below">1</span></mark>, a quick note before your renewal. Your price stays at <mark class="bl-x">$49 per seat<span class="bl-xn" title="Wrong: see 2 below">2</span></mark>, and there is <mark class="bl-x">nothing outstanding on your account<span class="bl-xn" title="Wrong: see 3 below">3</span></mark>.</p></figure>
 <p>It reads well. It is wrong three times.</p>
-<ul><li>Dana left Northwind in October. Someone said so in Slack.</li><li>The price is $42 per seat. It was agreed in an email thread.</li><li>A refund for the March invoice was promised on a call.</li></ul>
+<ol><li>Dana left Northwind in October. Someone said so in Slack.</li><li>The price is $42 per seat. It was agreed in an email thread.</li><li>A refund for the March invoice was promised on a call.</li></ol>
 <p>Nothing here was made up. This is not a hallucination: every wrong line came from a real system, the CRM. The model did exactly what it was asked. It read what it found and wrote it up well. The customer will still read it as “they don't listen”. The cause is not the model. It is conflicting customer data.</p>
 <figure class="bl-fig"><img src="../../assets/img/blog/p1-wrong-lines.webp" width="1600" height="900" alt="Conflicting customer data in one note. The three wrong claims next to what is true and where it was said: “Hi Dana”, but Dana left in October (Slack). “$49 per seat”, but $42 per seat was agreed (email). “Nothing outstanding”, but a refund was promised for the March invoice (call notes)." loading="lazy" decoding="async"><figcaption>What the agent said came from the CRM. What is true was said somewhere else.</figcaption></figure>
 <h2 id="conflicting-customer-data-one-customer-five-systems">Conflicting customer data: one customer, five systems</h2>
