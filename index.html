@@ -145,7 +145,7 @@ FastAIContext</a>
 <section id="problem" style="margin-top: 96px; padding: 96px 24px; background-color: var(--panel); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule)">
 <div class="pm-lay">
 <div class="pm-head">
-<div style="font-family: var(--mono); font-size: 12.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--violet)"><span style="color: var(--dim)">//</span> the problem</div>
+<div style="font-family: var(--mono); font-size: 12.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--violet)"><span style="color: var(--dim)">//</span> conflicting customer data</div>
 <h2 style="margin: 0; font-size: clamp(32px, 4vw, 52px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 600; text-wrap: balance">Your customer lives in five systems. They do not agree.</h2>
 </div>
 <p class="pm-p1" style="margin: 0; font-size: 17.5px; line-height: 1.55; color: var(--muted); text-wrap: pretty">The CRM holds one version. Email, Slack and call notes hold others. The warehouse knows the same account by a number. An agent reads whichever it finds first and states it as fact.</p>
@@ -247,12 +247,12 @@ FastAIContext</a>
 </div>
 </section>
 
-<!-- ===== #graph: "AI drafts the graph. A person approves every link.". Styles: assets/css/home/graph.css ===== -->
+<!-- ===== #graph: "AI drafts the evidence graph. A steward approves every link.". Styles: assets/css/home/graph.css ===== -->
 <section id="graph" style="padding: 112px 24px 0">
 <div style="max-width: var(--fig); margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; max-width: 880px; margin: 0 auto; text-align: center">
 <div style="font-family: var(--mono); font-size: 12.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--violet)"><span style="color: var(--dim)">//</span> ai-assisted knowledge graph</div>
-<h2 style="margin: 0; font-size: clamp(32px, 4vw, 52px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 600; text-wrap: balance">AI drafts the graph. <span style="display: inline-block">A person approves every link.</span></h2>
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 52px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 600; text-wrap: balance">AI drafts the evidence graph. <span style="display: inline-block">A steward approves every link.</span></h2>
 <p style="margin: 0; max-width: 760px; font-size: 17.5px; line-height: 1.55; color: var(--muted); text-wrap: pretty">Nobody models anything by hand. FastAIContext reads what each source holds and suggests how the records connect to a customer. Nothing joins the graph until a person says yes.</p>
 </div>
 <div class="gd" role="img" aria-label="Animated example with sample data. The setup assistant suggests five links to the customer Northwind Ltd, each with its evidence. A steward confirms four of them: the CRM account, the warehouse orders, the email threads and a call transcript. The steward rejects one, a look-alike account named Northwind Trading LLC. Only the four confirmed links appear in the customer's evidence graph, which an agent then reads.">
@@ -317,7 +317,7 @@ FastAIContext</a>
 <section id="record" style="padding: 112px 24px 0">
 <div style="max-width: var(--fig); margin: 0 auto; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; flex-direction: column; gap: 18px; max-width: 760px">
-<div style="font-family: var(--mono); font-size: 12.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--violet)"><span style="color: var(--dim)">//</span> what your agents get</div>
+<div style="font-family: var(--mono); font-size: 12.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--violet)"><span style="color: var(--dim)">//</span> verified business context</div>
 <h2 style="margin: 0; font-size: clamp(32px, 4vw, 52px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 600; text-wrap: balance">Confirmed, not guessed.</h2>
 <p style="margin: 0; max-width: 640px; font-size: 17.5px; line-height: 1.55; color: var(--muted); text-wrap: pretty">Every fact lists its sources: the system, the author, the date, the quoted words, and who confirmed it and when.</p>
 </div>
@@ -417,7 +417,7 @@ FastAIContext</a>
 <section id="agents" style="margin-top: 112px; padding: 96px 24px; background-color: var(--panel); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule)">
 <div class="ag-lay">
 <div class="ag-head">
-<div style="font-family: var(--mono); font-size: 12.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--violet)"><span style="color: var(--dim)">//</span> for agents</div>
+<div style="font-family: var(--mono); font-size: 12.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--violet)"><span style="color: var(--dim)">//</span> confirmed facts over MCP</div>
 <h2 style="margin: 0; font-size: clamp(32px, 4vw, 52px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 600; text-wrap: balance">Six MCP tools, one install command.</h2>
 <div class="ag-intro">
 <p>MCP is served inside the API at <code>/mcp</code>. Customer-facing requests get confirmed facts only, with the rest listed as withheld.</p>
@@ -495,7 +495,7 @@ FastAIContext</a>
 <section id="deploy" style="padding: 112px 24px 0">
 <div style="max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px">
 <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center">
-<div style="font-family: var(--mono); font-size: 12.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--violet)"><span style="color: var(--dim)">//</span> self-hosted</div>
+<div style="font-family: var(--mono); font-size: 12.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--violet)"><span style="color: var(--dim)">//</span> self-hosted context layer</div>
 <h2 style="margin: 0; font-size: clamp(32px, 4vw, 52px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 600; text-wrap: balance">Runs on your infrastructure.</h2>
 <p style="margin: 0; font-size: 17.5px; line-height: 1.55; color: var(--muted); text-wrap: pretty; max-width: 640px">You host it, behind your firewall, with the model you choose. Nothing is sent to us.</p>
 </div>
@@ -518,12 +518,12 @@ FastAIContext</a>
 </div>
 </section>
 
-<!-- ===== #not: what it is not, "Plainly.". Styles: assets/css/home/not.css ===== -->
+<!-- ===== #not: what it is not, "A context layer. Not a CRM, search or semantic layer.". Styles: assets/css/home/not.css ===== -->
 <section id="not" style="padding: 120px 24px 0">
 <div class="nt-lay">
 <div class="nt-head">
 <div style="font-family: var(--mono); font-size: 12.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--violet)"><span style="color: var(--dim)">//</span> what it is not</div>
-<h2 style="margin: 0; font-size: clamp(32px, 4vw, 52px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 600; text-wrap: balance">Plainly.</h2>
+<h2 style="margin: 0; font-size: clamp(32px, 4vw, 52px); line-height: 1.04; letter-spacing: -0.035em; font-weight: 600; text-wrap: balance">A context layer. <span style="display: inline-block">Not a CRM, search or semantic layer.</span></h2>
 </div>
 <div class="nt-wrap">
 <div class="nt" role="img" aria-label="Animated drawing with sample questions. Four tools stand side by side, each with its own job: your CRM, the system of record, which FastAIContext reads and never writes to; search, which finds every mention and cannot settle which one is true; a semantic layer, which defines metrics over your tables; and FastAIContext, which holds facts about each customer, each with its sources, for one organisation of up to 10 users. Questions an agent might ask arrive one at a time and go to the tool whose job it is. Which deals are open goes to the CRM. Where was the refund mentioned goes to search. How do we calculate churn goes to the semantic layer. May I tell the customer 42 dollars per seat goes to FastAIContext, which answers yes, confirmed by the account owner.">
