@@ -1,0 +1,16 @@
+/* Home: #app. "A brief for every customer. Ask it anything." (prefixes ab, bf-, fx-app, fx-ask) */
+
+@media (min-width:1024px){@supports (zoom:1){.ab{zoom:var(--figz);border-radius:calc(24px/var(--figz))!important;border-width:calc(1px/var(--figz))!important}.ab-pad{padding:30px!important}.ab-nm{font-size:34px!important}}}
+@keyframes bf-chips{0%,1.67%{opacity:0;transform:translateY(6px)}4.44%,10.56%{opacity:1;transform:none}12.78%,100%{opacity:0;transform:translateY(-3px)}}
+@keyframes bf-tap{0%,7.5%{opacity:0;transform:scale(.9)}8.89%{opacity:.9;transform:scale(1)}11.94%,100%{opacity:0;transform:scale(1.12,1.5)}}
+@keyframes bf-q1{0%,11.67%{opacity:0;transform:translateY(8px)}14.44%,95.56%{opacity:1;transform:none}97.78%,100%{opacity:0;transform:translateY(-4px)}}
+@keyframes bf-d1{0%,15.0%{opacity:0}16.67%,20.83%{opacity:1}22.22%,100%{opacity:0}}
+@keyframes bf-a1a{0%,22.22%{opacity:0;transform:translateY(8px)}25.0%,95.56%{opacity:1;transform:none}97.78%,100%{opacity:0;transform:translateY(-4px)}}
+@keyframes bf-a1b{0%,26.67%{opacity:0;transform:translateY(8px)}29.44%,95.56%{opacity:1;transform:none}97.78%,100%{opacity:0;transform:translateY(-4px)}}
+@keyframes bf-r1{0%,22.22%{border-color:var(--rule);background-color:var(--well)}24.44%,34.44%{border-color:var(--teal);background-color:var(--teal-a07)}37.78%,100%{border-color:var(--rule);background-color:var(--well)}}
+@keyframes bf-r2{0%,26.67%{border-color:var(--rule);background-color:var(--well)}28.89%,38.89%{border-color:var(--teal);background-color:var(--teal-a07)}42.22%,100%{border-color:var(--rule);background-color:var(--well)}}
+@keyframes bf-q2{0%,44.44%{opacity:0;transform:translateY(8px)}47.22%,95.56%{opacity:1;transform:none}97.78%,100%{opacity:0;transform:translateY(-4px)}}
+@keyframes bf-d2{0%,47.78%{opacity:0}49.44%,53.61%{opacity:1}55.0%,100%{opacity:0}}
+@keyframes bf-a2{0%,55.0%{opacity:0;transform:translateY(8px)}57.78%,95.56%{opacity:1;transform:none}97.78%,100%{opacity:0;transform:translateY(-4px)}}
+@keyframes bf-dot{0%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-2px)}}
+@media (max-width:900px){.fx-app{grid-template-columns:minmax(0,1fr)!important}.fx-ask{border-left:0!important;border-top:1px solid var(--rule)!important}}

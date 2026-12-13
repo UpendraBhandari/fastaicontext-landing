@@ -1,0 +1,4 @@
+/* Home: connectors strip. The scrolling row of source names (prefix fx-mq). */
+
+@keyframes fx-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.fx-mq{width:auto!important;flex-wrap:wrap}.fx-mq>*{flex-wrap:wrap;justify-content:center}.fx-mq>[aria-hidden]{display:none!important}}

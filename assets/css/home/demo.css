@@ -1,0 +1,8 @@
+/* Home: #demo. "See it on your own customers." with the drawn dashboard (prefixes ov-, hs-) */
+
+@keyframes hs-live{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1)}}
+@keyframes ov-n0{0%,36.25%{opacity:1;transform:none}38.12%,97.5%{opacity:0;transform:translateY(4px)}100%{opacity:1;transform:none}}
+@keyframes ov-n1{0%,36.88%{opacity:0;transform:translateY(4px)}39.38%,67.5%{opacity:1;transform:none}69.38%,100%{opacity:0;transform:translateY(4px)}}
+@keyframes ov-n2{0%,68.12%{opacity:0;transform:translateY(4px)}70.62%,96.88%{opacity:1;transform:none}98.75%,100%{opacity:0;transform:translateY(4px)}}
+@keyframes ov-bar{0%{transform:scaleY(0)}7%,95%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@media (max-width:620px){.ov-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
