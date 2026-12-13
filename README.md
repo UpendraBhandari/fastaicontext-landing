@@ -21,6 +21,7 @@ assets/
   css/docs.css            the docs in the site's fonts and colours
   css/blog.css            the blog pages (prefix bl-)
   js/site.js              theme switch; pauses the animations of sections that are off screen
+  js/analytics.js         Google Analytics 4: reports only on fastaicontext.com; counts Book a demo clicks
   fonts/                  self-hosted fonts (licences in fonts/README.md)
   img/                    favicon.svg, og.png (the 1200x630 image shown when a link is shared)
   img/blog/               blog covers and figures (WebP), and each post's share image (<slug>.jpg)
