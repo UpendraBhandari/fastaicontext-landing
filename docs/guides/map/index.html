@@ -1,0 +1,4552 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+    
+  
+  <meta name="description" content="Read what each source holds, choose tables and confirm the relations FastAIContext proposes, so CRM, warehouse and mail records find their customer.">
+  <link rel="canonical" href="https://fastaicontext.com/docs/guides/map/">
+  <link rel="prev" href="../sources/">
+  <link rel="next" href="../facts/">
+  
+    
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="FastAIContext">
+  <meta property="og:title" content="Map: what your sources hold and how they relate - FastAIContext Docs">
+  <meta property="og:description" content="Read what each source holds, choose tables and confirm the relations FastAIContext proposes, so CRM, warehouse and mail records find their customer.">
+  <meta property="og:url" content="https://fastaicontext.com/docs/guides/map/">
+  <meta property="og:image" content="https://fastaicontext.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://fastaicontext.com/assets/img/og.png"><script>document.documentElement.setAttribute("data-default-theme","dark")</script>
+
+<meta name="theme-color" content="#0c0e17">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-opsz-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("fac-theme")}catch(e){}if(t!=="light"&&t!=="dark"){var s=d.getAttribute("data-default-theme");t=s==="light"||s==="dark"?s:(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}d.setAttribute("data-theme",t)})();</script>
+<link rel="stylesheet" href="/assets/css/base.css">
+<script src="/assets/js/site.js" defer></script>
+
+
+    
+  
+      
+        <title>Map: what your sources hold and how they relate - FastAIContext Docs</title>
+      
+    
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link rel="stylesheet" href="/assets/css/docs.css">
+
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#map-what-your-sources-hold-and-how-they-relate" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  <p class="fac-launch"><strong>FastAIContext is launching soon.</strong> These docs describe it ahead of release.</p>
+
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    <script>(function(){var d=document.documentElement,b=document.body;function s(){b.setAttribute("data-md-color-scheme",d.getAttribute("data-theme")==="light"?"default":"slate")}s();new MutationObserver(s).observe(d,{attributes:true,attributeFilter:["data-theme"]})})();</script>
+  <div class="fac-site" style="background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased">
+
+<header class="site-header" style="padding: 0 clamp(24px, 4vw, 56px); border-bottom: 1px solid var(--rule); background: var(--bg)">
+<nav aria-label="Main" style="min-height: 68px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px; padding: 10px 0; box-sizing: border-box">
+<a class="site-logo" href="/#top" style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 21px; letter-spacing: -0.025em">
+<svg width="38" height="38" viewBox="0 0 64 64" fill="none" role="img" aria-label="FastAIContext" style="flex: none"><defs><linearGradient id="fg-1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#7a4ee8"></stop><stop offset="1" stop-color="#3cc3b8"></stop></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#fg-1)"></rect><path d="M16 41l16 9 16-9" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"></path><path d="M16 33l16 9 16-9" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"></path><path d="M32 15 16 24l16 9 16-9-16-9Z" fill="#fff"></path></svg>
+FastAIContext</a>
+<div class="site-nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 30px; font-size: 15px; font-weight: 500">
+<a href="/#how" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">How it works</a>
+<a href="/#agents" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">Agents</a>
+<a href="/#deploy" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">Self-hosted</a>
+<a href="/docs/" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">Docs</a>
+</div>
+<div class="site-actions" style="display: flex; align-items: center; gap: 10px">
+<button id="theme-toggle" class="tt" type="button" hidden aria-label="Switch theme" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border-radius: 8px; border: 1px solid var(--rule-3); background: none; color: var(--ink); cursor: pointer"><svg class="i-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"></path></svg><svg class="i-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></button>
+<a class="site-cta cta" href="mailto:support@fastaifoundry.com?subject=FastAIContext%20demo" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 8px; background: var(--btn); color: var(--on-btn); text-decoration: none; font-weight: 600; font-size: 15px">Book a demo</a>
+</div>
+</nav>
+</header>
+
+  </div>
+  
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="FastAIContext Docs" class="md-header__button md-logo" aria-label="FastAIContext Docs" data-md-component="logo">
+      <img src="/assets/img/favicon.svg" alt="FastAIContext">
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            FastAIContext Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Map: what your sources hold and how they relate
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../what-is-it/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Get started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../tutorial/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tutorial
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../sources/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../concepts/facts/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../reference/rest-api/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../deployment/docker-compose/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Deployment
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../troubleshooting/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Troubleshooting
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="FastAIContext Docs" class="md-nav__button md-logo" aria-label="FastAIContext Docs" data-md-component="logo">
+      <img src="/assets/img/favicon.svg" alt="FastAIContext">
+    </a>
+    FastAIContext Docs
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../what-is-it/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What FastAIContext is
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started-e2e/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started, end to end
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../try-the-assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Try the assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../first-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First run and sign-in
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tour/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A tour of the app
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../tutorial/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorial
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/00-set-up/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 0: Set up
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/01-connect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 1: Connect
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/02-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 2: Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/03-facts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 3: Facts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/04-verify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 4: Verify
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/05-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 5: Run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/06-second-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 6: A second system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/07-ownership/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 7: Ownership
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/08-review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 8: Review
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/09-brief/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 9: The Brief
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/10-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 10: Agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/11-test-an-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 11: Test an agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/12-keep-it-right/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 12: Keep it right
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/13-export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 13: Export and import
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorial/practice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The practice course: Northwind Fitness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set up, in six steps
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Set up, in six steps
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sources: connect and sync your data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Map: what your sources hold and how they relate
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Map: what your sources hold and how they relate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#when-you-do-not-need-the-map-for-a-join" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When you do not need the Map for a join
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-catalogue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The catalogue
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The catalogue">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#refresh-and-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refresh and read
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#snapshots-and-drift" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Snapshots and drift
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-a-source-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a source changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-it-does-not-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does not do
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choose-the-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose the tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Relations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-a-relation-is-proposed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a relation is proposed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#columns-together-composite-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Columns together (composite keys)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#relations-the-source-declares" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relations the source declares
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-a-column-finds-its-customer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a column finds its customer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-rest-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A REST source
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-mail-chat-or-transcript-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A mail, chat or transcript source
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-text-of-a-message-mentions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the text of a message mentions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-the-customer-is-reached-through-other-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the customer is reached through other records
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-a-relation-needs-review-and-rolling-a-version-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a relation needs review, and rolling a version back
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add-change-or-retire-a-relation-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add, change or retire a relation yourself
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#confirm-reject-change-how-values-match" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Confirm, reject, change how values match
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#asking-a-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asking a model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../facts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Facts: say what the domain knows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verify: check a relation on real rows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run: apply a link to every row
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ownership/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ownership and access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../example-setup-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Example: the six steps over the API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../example-ai-first/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Example: what the assistant prepares, over REST
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect a source
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Connect a source
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connect-salesforce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect Salesforce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connect-gmail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect Gmail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connect-slack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect Slack data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connect-databricks-uc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect Databricks Unity Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connect-csv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect CSV files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../connect-folder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect meeting transcripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../example-databricks-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Example: Databricks to the Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Review and decide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Review and decide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../brief/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Brief
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Review
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../slack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../copilot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ask
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evidence-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use the evidence graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../read-provenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../resolve-context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resolve context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent integration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Agent integration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integrate-mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect an agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../integrate-rest-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use the REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../activity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent activity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test your agent
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Test your agent
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test your agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Administration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../manage-users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/facts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Facts and tiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/domains/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domains
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/evidence-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The evidence graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/lineage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How a fact was built (lineage)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/setup-assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/resolution-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resolution engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/provenance-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/structured-vs-unstructured/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Structured vs unstructured
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/oss-vs-enterprise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OSS vs Enterprise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/rest-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/mcp-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI: fac
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/python-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/sql-views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/pack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The pack (customer.yaml)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/graph-schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Deployment
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/docker-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/llm-providers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/firewall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running behind a firewall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup &amp; restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/upgrading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#when-you-do-not-need-the-map-for-a-join" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When you do not need the Map for a join
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-catalogue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The catalogue
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The catalogue">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#refresh-and-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Refresh and read
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#snapshots-and-drift" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Snapshots and drift
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-a-source-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a source changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-it-does-not-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it does not do
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choose-the-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choose the tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relations
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Relations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-a-relation-is-proposed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a relation is proposed
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#columns-together-composite-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Columns together (composite keys)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#relations-the-source-declares" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relations the source declares
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-a-column-finds-its-customer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How a column finds its customer
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-rest-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A REST source
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-mail-chat-or-transcript-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A mail, chat or transcript source
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-text-of-a-message-mentions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the text of a message mentions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-the-customer-is-reached-through-other-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the customer is reached through other records
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-a-relation-needs-review-and-rolling-a-version-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a relation needs review, and rolling a version back
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#add-change-or-retire-a-relation-yourself" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add, change or retire a relation yourself
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#confirm-reject-change-how-values-match" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Confirm, reject, change how values match
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#asking-a-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Asking a model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="map-what-your-sources-hold-and-how-they-relate">Map: what your sources hold and how they relate<a class="headerlink" href="#map-what-your-sources-hold-and-how-they-relate" title="Permanent link">&para;</a></h1>
+<p>The <strong>schema map</strong> is one shared description of how the objects of all your sources (CRM objects, warehouse tables, REST objects, mail, chat, transcripts) connect to each other and to the customer. How a source's records find their customer is a <strong>relation</strong> on the map, proposed by code (and, if you ask, a model) and confirmed by a steward; nothing links in bulk without a person. A domain is set up in six steps, in the order of the side pane, each one reviewed by a person:</p>
+<ol>
+<li><strong>Connect</strong> (the <a href="../sources/">Sources</a> screen): register a source.</li>
+<li><strong>Map</strong>: the <em>catalogue</em> of what each source holds; out of it you choose the tables that matter, say what a row of each is, and say how they relate. Code (and a model, when you ask) suggests; a steward approves each relation.</li>
+<li><strong>Facts</strong> (<a href="../facts/">guide</a>): say what an agent should know about a core record, and where each fact comes from.</li>
+<li><strong>Verify</strong> (<a href="../verify/">guide</a>): check an approved relation on a few real rows, or look at one core record across every table.</li>
+<li><strong>Run</strong> (<a href="../run/">guide</a>): apply it to every row, in batches you can stop, undo and trace.</li>
+<li><strong>Ownership</strong> (<a href="../ownership/">guide</a>): who owns each core record, so the right person is asked to confirm.</li>
+</ol>
+<p>This page covers the <strong>catalogue</strong>, <strong>choosing tables</strong>, the <strong>relations</strong> and how a record <strong>finds its customer</strong>. The map is for stewards: the <strong>Map</strong> step in the side pane, and everything under <code>/api/v1/map</code>, needs the steward role.</p>
+<p><img alt="The Map: the core record on the left, a node for each source, and on each source its tables with where each stands; what you clicked is open at the side." src="../../assets/screenshots/map.webp" width="1600" height="1000" decoding="async" /></p>
+<h2 id="when-you-do-not-need-the-map-for-a-join">When you do not need the Map for a join<a class="headerlink" href="#when-you-do-not-need-the-map-for-a-join" title="Permanent link">&para;</a></h2>
+<p>If your data team can join the data in one place, <strong>let them</strong>: they publish a view in Databricks with one row per business record and the customer's id, and it is read as a source of records (<a href="../connect-databricks-uc/#read-a-view-your-data-team-published-as-records">how</a>). We never create views or tables in a source. Then the only relation left is <em>view to customer</em>, which the Map proposes and you confirm, and <strong>Check this table</strong> on the view's panel says whether the view fits. The Map earns its keep for joins <strong>across systems</strong> that no single warehouse can do: a CRM, a billing system and a warehouse.</p>
+<h2 id="the-catalogue">The catalogue<a class="headerlink" href="#the-catalogue" title="Permanent link">&para;</a></h2>
+<p>The catalogue says, for each source, which <strong>objects</strong> it holds and which <strong>fields</strong> each object has. An object is a table or view (Postgres, Databricks), a CRM object (Salesforce, Dynamics 365), a REST object (Zendesk, Stripe) or, for mail, chat and transcripts, the <a href="#a-mail-chat-or-transcript-source">participants</a> of the messages. For each field you get:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td>As the source calls it (<code>bigint</code>, <code>string</code>, <code>reference</code>, <code>Edm.Guid</code>).</td>
+</tr>
+<tr>
+<td><code>nullable</code></td>
+<td>Whether the source allows empty values.</td>
+</tr>
+<tr>
+<td><code>key_candidate</code></td>
+<td>The field looks like it identifies something: its name ends like a key (<code>id</code>, <code>_id</code>, <code>_key</code>, <code>_sk</code>, <code>_ref</code>, <code>_fk</code>, <code>…ID</code>), the source says it points to another object, or its values are all different (not for prices and other fractional types). It is a hint for the next step, never a decision.</td>
+</tr>
+<tr>
+<td><code>pii</code></td>
+<td>The name says personal data: card number, phone, email, address, first or last name, passport, tax id, birth date. A name that ends like a key (<code>ca_address_sk</code>) is a key, not an address. Such fields are never read for a model.</td>
+</tr>
+<tr>
+<td><code>stats</code></td>
+<td>When the source lets us read values: over a sample of at most 100,000 rows, <code>distinct</code> values, <code>null_rate</code> and whether the field is <code>unique</code> (at least 99% of its non-empty values are different). Values themselves are not kept.</td>
+</tr>
+<tr>
+<td><code>references</code></td>
+<td>The objects the source says this field points to (Salesforce <code>referenceTo</code>, and the fixed lists for Zendesk, Stripe and Dynamics 365).</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>What the source says the field means, when its metadata says: a Unity Catalog column comment, a Postgres column comment (<code>COMMENT ON COLUMN</code>), a Salesforce field's label (when it says more than the name) and help text, the meaning of a <a href="#what-the-text-of-a-message-mentions">mentions</a> pattern. It is shown beside the column when you name a relation, and given to the model when it explains relations or names ones the names missed; a described column is shown to the model even when its name does not look like a key, since a cryptic name is where a description helps most. Code never decides on it.</td>
+</tr>
+</tbody>
+</table>
+<p>What each kind of source gives:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Objects</th>
+<th>Statistics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Postgres</td>
+<td>Tables and views of the schemas its table mappings use (<code>public</code> by default), with a row estimate</td>
+<td>Yes, from the database</td>
+</tr>
+<tr>
+<td>Databricks Unity Catalog</td>
+<td>Every table of the catalog (and of the schemas you selected)</td>
+<td>Yes, on a SQL warehouse (<a href="../connect-databricks-uc/#column-statistics-for-the-map">setup</a>)</td>
+</tr>
+<tr>
+<td>Salesforce</td>
+<td>Account, Contact, Opportunity, every field the org describes, and one count each</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Zendesk, Stripe, Dynamics 365</td>
+<td>The fixed set the connector reads</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Generic REST</td>
+<td>The endpoints you name, <a href="#a-rest-source">inferred from sample responses</a></td>
+<td>Yes, over the first 1,000 records of each</td>
+</tr>
+<tr>
+<td>Email, chat, transcripts</td>
+<td>Derived objects from the <a href="#a-mail-chat-or-transcript-source">newest 50 messages</a>: <code>participants(message, address)</code>, and <code>mentions.&lt;kind&gt;(message, value)</code> for each pattern you <a href="#what-the-text-of-a-message-mentions">confirmed</a>; read only once the source has synced without an error</td>
+<td>Yes, over those messages</td>
+</tr>
+</tbody>
+</table>
+<p>A source that cannot be described answers <code>400</code>; what could not be read for one that can (no SQL warehouse, a table the warehouse refused) is listed in the snapshot's <code>notes</code>.</p>
+<h3 id="refresh-and-read">Refresh and read<a class="headerlink" href="#refresh-and-read" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># ask the source what it holds now and keep it</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$API</span><span class="s2">/api/v1/map/catalogue/refresh/</span><span class="nv">$SOURCE_ID</span><span class="s2">&quot;</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Bearer </span><span class="nv">$TOKEN</span><span class="s2">&quot;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1"># read it back (one source), or a line per source (without source_id)</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>curl<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$API</span><span class="s2">/api/v1/map/catalogue?source_id=</span><span class="nv">$SOURCE_ID</span><span class="s2">&quot;</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Bearer </span><span class="nv">$TOKEN</span><span class="s2">&quot;</span>
+</span></code></pre></div>
+<p>A refresh is explicit (a normal sync does not run it). Reading values for statistics is read-only and capped, and a Databricks catalog of 24 tables took about 14 seconds.</p>
+<h3 id="snapshots-and-drift">Snapshots and drift<a class="headerlink" href="#snapshots-and-drift" title="Permanent link">&para;</a></h3>
+<p>Each refresh compares a digest of the shape (object and field names, kinds, types, nullability; not statistics or row counts) with the newest snapshot. The same shape only updates that snapshot (<code>checked_at</code>, the statistics, the notes) and returns <code>changed: false</code>. A different shape makes a <strong>new snapshot</strong> (<code>changed: true</code>), and <code>drift</code> says what moved since the one before: <code>objects_added</code>, <code>objects_removed</code>, <code>fields_added</code>, <code>fields_removed</code> and <code>types_changed</code>. Old snapshots are kept, so a later step can say which shape a relation was approved against. Deleting a source deletes its snapshots. What a new shape does to what reads the source is in <a href="#when-a-source-changes">When a source changes</a>; what was only added (a file uploaded, a new column) touches nothing and gets no notice.</p>
+<h3 id="when-a-source-changes">When a source changes<a class="headerlink" href="#when-a-source-changes" title="Permanent link">&para;</a></h3>
+<p>A table or a column can go away, or change its type, between two reads: someone renamed a column in the warehouse, or replaced a CSV file with a new export. The change is found when a person reads the source (<strong>Read what the sources hold</strong>, <strong>Read again</strong>, a CSV file uploaded or removed), when a sync meets a column that is no longer there, and, where the <a href="../../concepts/setup-assistant/">assistant</a> is switched on, by a <strong>daily look</strong>.</p>
+<p><strong>Everything that reads a column now gone is found</strong>, by one list of who reads which column of a source: relations (suggested, confirmed or waiting for review), a table's key, name and changed-since columns, a rule's fact and text columns and what it keeps, ownership rules and the staff directory, lifecycle fields, and worked-out facts that pick records by a property. For each, <strong>a replacement is looked for among the columns the same change added to the same table</strong>, by what the gone column was used for:</p>
+<table>
+<thead>
+<tr>
+<th>The gone column was</th>
+<th>A new column replaces it when</th>
+<th>What is prepared</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A relation's column</td>
+<td>Its values are found in the relation's target (95% of them).</td>
+<td>A <strong>suggested relation</strong> that reads the new column, to check on Verify. Confirmed, it takes the old one's place: the tables that found their core record by the old one find it by the new one, and the old one is retired.</td>
+</tr>
+<tr>
+<td>A fact's column</td>
+<td>Its values read as that fact (eight in ten sample values).</td>
+<td>A <strong>draft version of the rule</strong> that reads the new column, shown on the rule's page as a repair, with <strong>Activate</strong>.</td>
+</tr>
+<tr>
+<td>A key, name or changed-since column</td>
+<td>It is unique, text, or a date.</td>
+<td>The table's <strong>"what a row is" form, filled in</strong> with the new column.</td>
+</tr>
+</tbody>
+</table>
+<p>When several new columns pass the test, the nearest name wins; with the assistant switched on and a model set, the model picks from the names, types and descriptions instead (no values are sent), and its pick is kept only if it is one of the columns that passed. A column that changed its type, and a gone column read by something with no test (text a model reads, what is kept, an ownership rule, the directory, the date and state of a row, a worked-out fact), is said, with no repair: put the column back, or change what reads it.</p>
+<p><strong>The notice stays.</strong> On the Map, a card lists each change by source and table: what read the column, what replaces it, and the one press that puts the repair in force (<strong>Use <code>subject_line</code></strong> saves the table's form; <strong>Check it on Verify</strong> opens the suggested relation; <strong>Look at the draft</strong> opens the rule). <strong>Set aside</strong> dismisses a change, and it is not shown again for the same column. The table's node says <strong>Changed</strong>, the side menu's Map line says <em>1 source changed · 2 repairs ready</em>, and the Overview has a card while one waits. A change leaves once what it is about is repaired, by its repair or by hand, or its column is back. The same card lists confirmed relations that are no longer read until someone looks at them again (<a href="#when-a-relation-needs-review-and-rolling-a-version-back">needs review</a>). <strong>Nothing is in force until you press</strong>: the table keeps reading as before, the rule in force stays, and the relation that needs review reads nothing.</p>
+<p><strong>The daily look.</strong> In a domain whose assistant is switched on (Settings → Assistant), the scheduler reads each source not looked at for a day: names and types only, and the full read with statistics only when the shape differs. A source that does not answer is left exactly as it was: no new snapshot, nothing marked gone. CSV sources (they change only when a file is uploaded), the demo source and message sources are not looked at. Untick <strong>Look for changes daily</strong> on a source's card to leave it out (<code>PUT /api/v1/sources/{id}</code> with <code>{"read_daily": false}</code>). With the assistant off, changes are found when someone reads the source or a sync fails, and the repairs are prepared then. Each piece of work is on record as an <code>assistant.source_change</code> audit row.</p>
+<p><strong>A sync that meets a gone column</strong> says which column and what read it (<em>tickets: subject (the name column), amount (the fact contract value) are no longer in the table; a repair is waiting on the Map.</em>), in place of the source's own error, and the source is read again so the repairs are ready. The other tables of the source are still read, and each table read whole keeps its place for the next sync.</p>
+<h3 id="what-it-does-not-do">What it does not do<a class="headerlink" href="#what-it-does-not-do" title="Permanent link">&para;</a></h3>
+<p>It does not read your tables beyond the capped counts, keeps no values, and writes nothing to any source. Names that look like personal data are flagged by name only; the flag is a safeguard, not a classification of your data.</p>
+<h2 id="choose-the-tables">Choose the tables<a class="headerlink" href="#choose-the-tables" title="Permanent link">&para;</a></h2>
+<p><strong>Where to start, and what to add next.</strong> <strong>Add tables</strong> opens at the side (by itself on an empty map) with a short list from the <a href="../../concepts/setup-assistant/">assistant</a>, marked ✦. On an empty map it is <em>Where to start</em>: the tables that look like the centre, named like the core record, with a key, and pointed at by the most other tables. Once tables are on the map it is <em>Tables that would connect next</em>: the five strongest one step out from what is on the map, each with how it connects (<em>48 of 48 values of <code>franchise_id</code> are found in <code>franchises.franchise_id</code></em>) and what a row of it would be. <strong>+ Add</strong> puts it on the map as any table is; <strong>Not this one</strong> sets it aside for good (a steward can bring it back); <strong>Show 5 more</strong> goes on to the last one. Nothing is drawn or added until you press. Candidates are found by their names, and values are read only for the lines shown, so a source with hundreds of tables stays quick; a source that does not answer is listed on its names alone.</p>
+<p>A warehouse holds hundreds of tables and a domain is about a handful of them. <strong>You choose which</strong>: nothing is related, read as records or shown to a model until you put a table on the map.</p>
+<p>On the <strong>Map</strong> page (side pane, <em>Set up</em>, step 2):</p>
+<ol>
+<li><strong>Read what the sources hold</strong> reads the catalogue of every source of a kind that can be described (the button lists any that failed; <strong>Read again</strong> beside a source reads that one). If a read finds that a column something reads is gone or changed its type, the page says so and keeps saying so, each with its repair when one was found (<a href="#when-a-source-changes">When a source changes</a>).</li>
+<li><strong>The map is a tree that lays itself out.</strong> The <strong>core record</strong> (the thing the domain is about) is on the left. Each source is a node beside it, with how many of its tables are on the map and how many of those are linked; a source that has not been read has a dashed edge and says so. On a source hang its tables that are on the map, each with where it stands: <strong>Suggested</strong> or <strong>Needs review</strong> (a relation from it waits for you), <strong>No path</strong> (nothing confirmed leads from it to the core record yet) or a green tick (linked). With up to 15 tables the map shows them all. With more it opens on <strong>Needs you</strong>, the tables that wait for a person, and counts the rest on their source; <strong>All tables</strong> shows every one. The counts at the top right say how many tables are linked, how many relations wait to be confirmed and how many tables have no path.</li>
+<li><strong>Click a source</strong> to see its tables at the side. <strong>On the map</strong> lists the ones you chose, the ones that need you first. <strong>In the source</strong> lists everything the source holds, a page at a time, with how many columns and about how many rows each has; its search box finds a table by its name <strong>or by the name of one of its columns</strong> (<code>fact_id</code> finds every table that has such a column, and says so). <strong>Add tables</strong>, above the map, is the same search over every source at once. For a source that has not been read, the side offers <strong>Read what it holds</strong>. <strong>+ Add</strong> puts a table on the map: it appears on its source, and the list stays open for the next one. When a table is added, code compares it <strong>with the tables already on the map and with the core record</strong>, and keeps what it finds as suggestions, shown on the table. Nothing else in the source is compared.</li>
+<li>
+<p><strong>Click a table</strong> to read it at the side. If a relation from it waits for a decision, that relation's evidence opens first, and the table is one step back in the path at the top of the panel (<em>source › table › relation</em>; every step but the last is a link). The table's panel has:</p>
+<ul>
+<li><strong>Its columns</strong>: type, whether it looks like a key, whether its name says personal data, what the source says it means, how many different values a sample had, and <strong>show values</strong> for up to five real values (never of a column flagged as personal data; read now, not kept).</li>
+<li>
+<p><strong>What it holds</strong>: for a table of Postgres, CSV files or Databricks, say what a row <em>is</em> (<strong>Say what a row is</strong>: the kind of record as one lower-case word such as <code>complaint</code>, the column that tells rows apart, and optionally the column people know a row by and a date that changes when a row does). That is what a sync and a run read the table as.</p>
+<p><strong>It comes filled in.</strong> As soon as the table is on the map, the <a href="../../concepts/setup-assistant/">assistant</a> proposes all four from what the source holds, by code, each with its reason on the ✦ mark: the key is a column that is different on every row read (<code>id</code> or one named after the table first, a key-like name next; a price that happens to be unique is never a key), the name is a text column named like a name, title or subject, the changed-since date is a date column named like <em>updated</em> or <em>modified</em> (none otherwise: every row is read each time), and the kind is the table's name in the singular without a warehouse prefix (<code>wh_complaints</code> → <code>complaint</code>), or the core kind when the name is the core record's own word. The line under the table says <em>✦ Each row is one review, told apart by <code>review_id</code></em>: <strong>Save</strong> keeps it as it is, <strong>Change</strong> opens the form with each proposed value and its reason. What code cannot say is left empty, with what to do: no column is unique, the kind another table of the source already holds, or a table whose name says nothing (<code>t_0417</code>). For that last one, when the assistant is switched on in Settings → Assistant and a model is set, the model names the kind once from the columns' names, types and descriptions (no values are sent), and its answer is kept only when it is one lower-case word that no other table of the source holds. Nothing is saved until you press Save.</p>
+<p>Use the core kind when a row is the core record itself: the Map then draws a confirmed relation from that table's key to the core record (<em>each row of this table is one customer</em>), so another table you connect <strong>to that table's key</strong> leads to the core record through it, like any <a href="#when-the-customer-is-reached-through-other-records">path through other records</a>. A new kind of record whose table gets a link to the core record is added to the domain's configuration as belonging to it (the pack's <code>core_entity.children</code>), so nobody writes that by hand. The other kinds of source say what they hold themselves.
+    - <strong>When a row happened, and when it is finished</strong> (once the table says what a row is, and for an endpoint of a REST source): the date a row happened, the column that says its state, and the values of it that mean finished. A record's date is what archive limits and <em>in the last N days</em> go by, and a finished record is <em>closed</em> (search and an agent's reading show the open ones and the latest closed). Without them a record is dated when it was first read and has no state.</p>
+<p><strong>It comes filled in</strong>, by code, each field with its reason on the ✦ mark: the date is a date column named like when something happened (<em>opened</em>, <em>created</em>, <em>submitted</em>), else one named like a date, else the date a row last changed; on a CSV file, where every column is text, a column whose values read as dates. The state is a column of a dozen values or fewer named like <em>status</em>, <em>stage</em> or <em>state</em> (or one whose values say finished), and its values are ticks: those that say finished in plain words (<em>closed</em>, <em>resolved</em>, <em>done</em>, <em>won</em>, <em>lost</em>, <em>cancelled</em>…) come ticked. When none of its values does (codes, another language), <strong>✦ Ask the model which mean finished</strong> has a model say which, in one call, with the assistant switched on as soon as the panel opens; its answer is kept only when each value is one of the column's. <strong>Save</strong> keeps it for the table's kind of record, used from the next read; the line then says <em>A ticket's date is <code>opened</code>. It is finished when <code>status</code> is resolved or Closed.</em> with <strong>Change</strong>. Nothing changes until you save.
+    - <strong>Its rows find their core record by</strong>: the confirmed relation that ties each row to its core record. Confirming the first relation from the table to the core record (or to a table that reaches it) sets it for you; the list changes it or clears it.
+    - <strong>How does it find the …?</strong> shows the columns whose values are the core record's ids or names.
+    - <strong>Its relations</strong>: every relation from or to the table, with its status (<em>Needs review</em>, <em>Suggested</em>, <em>Confirmed</em>, <em>Rejected</em>). Click one for its evidence and its buttons.
+    - <strong>Check this table</strong> (once the table says what a row is) asks whether it is ready to be read: the key is there and never repeats, the column that finds the core record is filled and its values find exactly one each (or, when the link goes through other tables, which relations it goes through), a changed-since date is usable, and the table is not larger than a sync reads. For a view it also shows the SQL the view was made with. It reads capped counts and a sample of one column, and writes nothing (<a href="../connect-databricks-uc/#read-a-view-your-data-team-published-as-records">the checks, one by one</a>).
+    - <strong>Stop reading it as records</strong> takes back what you said a row is: a sync and a run pass the table by from then on. Records already read, the table's place on the map and its relations stay.</p>
+</li>
+</ul>
+<p><img alt="A table's panel on the Map after Check this table: what a row is, the relation its rows find their customer by, and the checks with a tick or a warning each." src="../../assets/screenshots/map-table-check.webp" width="1280" height="720" loading="lazy" decoding="async" /></p>
+<ul>
+<li><strong>What else connects to this?</strong> compares this one table with every table of every source and lists what it found in tables that are not on the map, each with <strong>+ Add</strong>.</li>
+<li><strong>Take off the map</strong> removes the table from the map. It is refused while a confirmed relation uses the table (retire that first); suggestions that touch it are kept and come back with the table.</li>
+<li><strong>See how it connects to another table…</strong>, on a table's panel, asks how the two connect (<strong>How does it find the …?</strong> asks the same of the core record): the side lists the column pairs the names and values support, best first, and the relations already there. <strong>Ask the model too</strong> has a model read every column of just those two tables; <strong>Use this</strong> opens a pair to be checked and saved; <strong>Name the columns yourself</strong> opens the same form empty. Nothing is saved until you save it.</li>
+<li><strong>Suggest relations</strong> looks again for relations <strong>among the tables on the map</strong> (with a model, if you ticked <strong>Ask the model too</strong>).</li>
+</ul>
+</li>
+</ol>
+<p>A relation's panel shows the evidence, the buttons (<strong>Confirm</strong>, <strong>Reject</strong>, <strong>Change columns</strong>, <strong>Retire</strong>) and <strong>how a row reaches the core record</strong>: this relation and the confirmed ones after it, hop by hop, or a note that the chain does not get there yet. A link from <a href="../verify/">Verify</a> opens the Map on one relation.</p>
+<p>The API can still relate everything at once (<code>POST /map/suggest</code> without <code>on_map</code> or <code>focus</code>); the tables it finds relations for are then put on the map.</p>
+<h2 id="relations">Relations<a class="headerlink" href="#relations" title="Permanent link">&para;</a></h2>
+<p>A <strong>relation</strong> says "these fields of this object identify the same thing as those fields of that object". <code>orders.customer_id -&gt; customers.id</code> means each order belongs to one customer. When the other side is unique too, it is the same thing seen from two tables (<code>same_id</code>). A relation can join objects of different sources.</p>
+<p>Relations are suggested when you <a href="#choose-the-tables">add a table to the map</a>, when you ask how two tables connect, and when you press <strong>Suggest relations</strong>. A run takes a few seconds for a handful of tables and about 20 seconds for 24 tables with 426 columns.</p>
+<h3 id="how-a-relation-is-proposed">How a relation is proposed<a class="headerlink" href="#how-a-relation-is-proposed" title="Permanent link">&para;</a></h3>
+<p>Names first, then the values, which decide. A pair is considered only when the names agree (<code>ss_customer_sk</code> and <code>c_customer_sk</code> once the table prefix and the <code>_sk</code> are taken off; <code>customer_id</code> and an <code>id</code> in a table called <code>customers</code>; <code>addr</code> and <code>address</code>). Then:</p>
+<table>
+<thead>
+<tr>
+<th>Evidence</th>
+<th>What it asks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Names agree</strong></td>
+<td>How closely the two field names say the same thing.</td>
+</tr>
+<tr>
+<td><strong>Values found in the target</strong></td>
+<td>Of up to 2,000 distinct values of the source field, how many are in the target field. At least 95% are required.</td>
+</tr>
+<tr>
+<td><strong>Target identifies its rows</strong></td>
+<td>The target's values are (almost) all different, so it is a key. A relation always points at a key.</td>
+</tr>
+<tr>
+<td><strong>Values look alike</strong></td>
+<td>Both sides follow the same pattern (numbers, emails, codes such as <code>CASE-0042</code>).</td>
+</tr>
+</tbody>
+</table>
+<p>Values are compared as text. Between <strong>two different sources</strong> an id kept as text in one and as a number in the other is compared too (a support desk's <code>franchise_id</code> text and the warehouse's <code>franchiseID</code> number): the values decide. Within one source the types must be the same kind.</p>
+<p>The score is 0.3 names, 0.4 values found, 0.2 key, 0.1 pattern. A relation is <strong>suggested</strong> from 60% and called <strong>Strong</strong> from 85%. The panel shows each as a bar, in words under <em>Why it is proposed</em>, and, if a model took part, what it said.</p>
+<p>Things the proposals deliberately do not do:</p>
+<ul>
+<li><strong>Two unrelated columns of surrogate keys are not proposed</strong>, however much their values overlap (every <code>_sk</code> column of TPC-DS overlaps with every other): the names have to agree as well. If two tables each have a column of sequence numbers whose names only share a stem (<code>hd_demo_sk</code> and <code>cd_demo_sk</code>), they are not called the same thing.</li>
+<li><strong>When several tables could be the target</strong>, the one the source uses most of wins (<code>ss_hdemo_sk</code> values fit both demographics tables; the small household table is the real parent). On an exact tie (the franchises' own table and a table of their account managers both list the same 48 franchises once), the table whose name says what the column names wins (<code>franchise_id</code> → <code>sales_franchises</code>), then a column with the same key ending (<code>ss_sold_time_sk</code> → <code>t_time_sk</code>, not <code>t_time</code> with the same values), then one in the same source. The result never depends on which catalogue was read first.</li>
+<li><strong>A column with fewer than two different values</strong> in the sample is not related (a column that is almost always empty, such as <code>store.s_closed_date_sk</code>, is missed on purpose).</li>
+<li><strong>Nothing is guessed from values alone</strong>: a pair whose names say nothing is proposed only by a model, and only if the values then bear it out.</li>
+</ul>
+<h3 id="columns-together-composite-keys">Columns together (composite keys)<a class="headerlink" href="#columns-together-composite-keys" title="Permanent link">&para;</a></h3>
+<p>When no single column identifies a table's rows but two or three together do, a relation to that combination is proposed, and the single columns are not. In TPC-DS a return refers to a sale by <code>(item, ticket number)</code>; that is one relation, <code>store_returns.(sr_item_sk, sr_ticket_number) -&gt; store_sales.(ss_item_sk, ss_ticket_number)</code>, and the panel says <em>2 columns together</em>. One of the columns has to be an identifier inside its table (a ticket or order number, with many different values) and not itself a foreign key, which is what keeps every pair of fact tables from being tried.</p>
+<h3 id="relations-the-source-declares">Relations the source declares<a class="headerlink" href="#relations-the-source-declares" title="Permanent link">&para;</a></h3>
+<p>Salesforce says which object a field points to (<code>Contact.AccountId</code> refers to <code>Account</code>), and so do the fixed lists of Zendesk, Stripe and Dynamics 365. Those are proposed at 90%, marked <em>Declared by the source</em>, without reading values.</p>
+<p>When the object a field points to is the customer's (a Salesforce <code>Account</code> is a customer), the Map also proposes the relation <strong>to the customer</strong> (<code>Contact.AccountId</code> → the customer's id), measured on the field's values with the rule a sync uses (<em>Of 48 different values of AccountId looked up as the customer's id: 48 are a known customer</em>). It is only a suggestion: which key ties a record to its customer is a steward's decision. <strong>A Salesforce contact or opportunity belongs to no customer until a steward confirms that relation</strong>: until then each one is read, held, and listed with the reason <em>no relation ties Salesforce Contact records to a customer yet: confirm one on the Map</em>. Confirm it (and check it under <a href="../verify/">Verify</a>), and the next sync ties them, keeps which relation version tied each record, and the contact follows its customer's access. Opportunities have their own relation (<code>Opportunity.AccountId</code>).</p>
+<h3 id="how-a-column-finds-its-customer">How a column finds its customer<a class="headerlink" href="#how-a-column-finds-its-customer" title="Permanent link">&para;</a></h3>
+<p>A record of a table or view is about a customer: its <strong>link column</strong> holds the customer's id, a property of the customer (a customer number the warehouse keeps), or its name. That is a relation whose target is the customer (<code>graph</code> in the lists, with the customer's id, name or property as the field), and it is what a source uses to tie its rows to customers.</p>
+<p><strong>The Map finds these columns for you</strong>: when a table is added to the map, when you ask <strong>How does it find the …?</strong> on a table, and on <strong>Suggest relations</strong>. For a table it reads a sample of 2,000 rows and looks for columns whose values are the customers' ids or names (names ignoring case). Each column where at least 80% of the sampled values are one or the other is then measured with the rule a sync uses: of up to 2,000 different values, how many find exactly one customer. It is proposed from 60%, <strong>Strong</strong> from 85%, with that count under <em>Why it is proposed</em> (<em>The values of franchise_id are the customer's ids. Of 48 different values ... 48 are a known customer</em>). Two guards: a column of small sequential numbers (1, 2, 3 ...) matches numbered customers by chance, so it is proposed only when its name says so too (it shares a word with the customer's kind, with what people call one, or with the key or name column of the table the customers are read from, so a ticket's <code>franchise_id</code> counts for customers read by <code>franchiseID</code>); and the table the customers themselves are read from is left out (its key is their id by definition).</p>
+<p>It is only a suggestion. Confirm it on the Map: if the table says <a href="#choose-the-tables">what it holds</a> and has no link yet, the confirmed relation becomes its link (the page says so), and the next sync or run ties its records. If the Map did not suggest the column you mean, ask the table (<strong>How does it find the …?</strong> on its panel), or drag from the table to the core record and <strong>Name the columns yourself</strong>. Over the API, <code>POST /map/links</code> makes the relation confirmed at once; it appears on the Map and under <a href="../verify/">Verify</a> as <em>unverified</em> until it has been checked on real rows. The three ways a column can find its customer (by id, by name, by a property) and what "exactly one customer" means are under <a href="../sources/#tying-records-to-the-right-customer">Tying records to the right customer</a>. Each record a sync ties keeps a note of <strong>which relation, and which version of it, tied it</strong>, so a fact can say how its record found its customer (<a href="../../concepts/lineage/">How a fact was built</a>).</p>
+<p>Settings from before relations existed (<code>link_column</code> and <code>link_by</code> in a table mapping) are moved into relations when the API starts, one relation per setting, with the same column and the same way of finding the customer, so every record links as it did.</p>
+<h3 id="a-rest-source">A REST source<a class="headerlink" href="#a-rest-source" title="Permanent link">&para;</a></h3>
+<p>A REST system has no schema to read, so the Map infers one from a few sample responses. On the Map page, <strong>Describe a REST source</strong> (steward; the source must be a Generic REST source made on Connect):</p>
+<ol>
+<li>Name the endpoints, one per line (<code>/customers</code>), or paste an OpenAPI file (its GET paths without a path parameter are used).</li>
+<li><strong>Describe</strong> fetches a page or two of each (read-only, signed in as the source is; the same guard against internal addresses as a sync) and proposes, for each endpoint: the <strong>array that holds the records</strong>, the <strong>key</strong> (a unique, always-present field that is not personal data; none is guessed if nothing qualifies), how it <strong>pages</strong> (a cursor if the response carries <code>next_cursor</code>), the <strong>changed-since</strong> field (a date whose name says updated, modified or changed), the <strong>fields that look like a customer reference</strong> (<code>customer_id</code>, <code>crm_ref</code>, <code>account</code>...), and the columns with types, null rates and uniqueness. Nested objects become dotted columns (<code>address.city</code>); a nested list of objects is left out and said so. Code does all of this; <strong>nothing is saved</strong>.</li>
+<li>Optionally <strong>Ask the model to describe them too</strong>: it adds a one-line description per endpoint and may name a changed-since or customer-reference field the code missed. Field names, types and statistics are sent, and, unless you untick <em>Let the model look at sample values</em>, up to three sample values of fields that are not personal data (never of personal data). <strong>Every suggestion is checked on the sample</strong> and used only if it holds (a changed-since field must hold dates, a customer field must exist and not be personal data); the key is always the code's.</li>
+<li>Correct the kind of record or the key, untick what you do not want, and <strong>Save</strong>. The entities are written to the source's configuration (an entity of the same kind is replaced and keeps its link and field mappings; the others stay), each key is checked to be a field of the records, and the objects are read into the catalogue.</li>
+</ol>
+<p>From then on a REST object is an object of the map: <strong>Suggest relations</strong> compares it with the others (the records are read, up to 20,000 of an endpoint, kept only for the run), and a relation between two REST objects, or from one to the customer, is confirmed and checked like any other. To tie a REST record to its customer, set <code>link_relation</code> (a relation's id) on its entity, directly to the customer or as the first hop of a <a href="#when-the-customer-is-reached-through-other-records">path</a>; a sync then links by that relation exactly as a table does, keeps which relation and path tied each record (a fact's <em>How it was built</em> shows them), and <strong>holds</strong> a record whose customer cannot be found. The older <code>link_field</code> is no longer read: an entity that still has it is skipped with an error saying to relate the field on the Map. The REST object can be the middle of a path too (a ticket's customer id found in the source's customers, whose CRM reference is the account).</p>
+<p>What it does not do: it does not page by anything but a cursor or an offset you set; it does not read a nested list as a table; it reads the <strong>first 1,000 records</strong> for statistics and at most 20,000 to look values up, so a very large endpoint is described from a sample; and the Run page reads Postgres and Databricks tables, not REST endpoints (a REST sync reads the whole endpoint each time anyway).</p>
+<h3 id="a-mail-chat-or-transcript-source">A mail, chat or transcript source<a class="headerlink" href="#a-mail-chat-or-transcript-source" title="Permanent link">&para;</a></h3>
+<p>The outer shape of a message is fixed: who sent it, to whom, when. So nothing is inferred here and no model is asked. The catalogue of a mail (Gmail, Outlook), chat (Slack, Teams) or transcript source is one derived object, <strong><code>participants(message, address)</code></strong>: one row per person who took part in each of the newest 50 messages, addresses compared in lower case without spaces. The messages themselves are not kept. <strong>Read what the sources hold</strong> reads a message source only once it has synced without an error (one never connected has no messages to read).</p>
+<p><strong>Suggest relations</strong> then measures <code>participants.address</code> against the email of each kind of record that belongs to a customer (in the customer pack, the contacts in the graph, wherever they came from: Salesforce, a warehouse, the seed). A contact belongs to its customer by the property the pack names (<code>core_entity.children</code>: <code>contact: account_id</code>). The relation is proposed when at least one of the newest messages finds exactly one customer, and the panel says what the messages do:</p>
+<blockquote>
+<p>Of the newest 50 messages, 31 find exactly one customer through a participant who is a contact, 17 have no participant who is (about whatever the text names, as before), 2 have participants of different customers and would be held.</p>
+</blockquote>
+<p>Its score is the share of the messages it decides that it decides cleanly (found one customer, rather than held); the bar <em>Messages that find one customer</em> is the share of all the newest messages. Then:</p>
+<ul>
+<li><strong>A message is tied to a customer when the participants it finds all belong to that one customer.</strong> A participant who is no one's contact (your own staff, a supplier) says nothing; a message with only your own staff is not tied.</li>
+<li><strong>Participants of two customers hold the message</strong> (a joint call), and so does <strong>an address that two customers' contacts share</strong> (a shared inbox). The held list says which.</li>
+<li><strong>Nobody is guessed</strong> from a name, a domain or a display name. Slack and Teams name people by their user id, not an email, unless the connector resolves them; those participants find no one.</li>
+</ul>
+<p>Check it under <a href="../verify/">Verify</a>: each row is a real message (subject and reference), <strong>who took part</strong> (the addresses that found the customer in bold), and the customer they find, or why none. Confirm it there or on the Map.</p>
+<p>At each sync after that, the messages read are tied by it (no model is needed, so messages read before are tied too, the next time they are fetched):</p>
+<ul>
+<li>a <strong>record link</strong> for each tied message, with the addresses and the contacts they are as its <strong>evidence</strong>, so <a href="../../concepts/lineage/">How a fact was built</a> says <em>tied to the customer acme-corp because m.webb@acmecorp.com took part, the contact's email (003…)</em>;</li>
+<li>the customer's id on the message in the graph (<code>account_id</code>), so it appears with that customer;</li>
+<li>the <strong>facts</strong> from a newly read, tied message (commitments, decisions, payment terms, tribal knowledge) are about <strong>that customer</strong>, whatever names its text uses. A message that is held, or that no participant ties, is decided by the names in its text, as before.</li>
+</ul>
+<p>Retiring the relation lets the messages go at the next sync (their facts stay, as history). <a href="../run/#roll-back-a-version">Rolling a version back</a> also takes back the facts that came through it, as for a table.</p>
+<p>What it does not do: it does not change the customer of facts made before the relation was confirmed (the model is not asked again for old messages). The Run page does not run a message source; a sync is its run.</p>
+<h3 id="what-the-text-of-a-message-mentions">What the text of a message mentions<a class="headerlink" href="#what-the-text-of-a-message-mentions" title="Permanent link">&para;</a></h3>
+<p>A message also names things inside its text: a support case (<code>CASE-2891</code>), an invoice (<code>INV-2026-0042</code>), an email address written in the body. On the Map page, <strong>Find what messages mention</strong> (a mail, chat or transcript source that has synced):</p>
+<ol>
+<li><strong>Find</strong> reads the newest 50 messages (subject and body, read-only, nothing kept) and proposes <strong>patterns</strong>: each kind of identifier (a capital-letter prefix, an optional separator, then digits, in one shape: <code>CASE-2891</code> and <code>CASE-2902</code> are one pattern, <code>INV-2026-0042</code> another), and email addresses written in the text. Each says <strong>what it finds</strong>: in how many of the messages, how many different values, and examples in the sentence they came from. A pattern that matches more than 25 times in one message (a list of numbers) is left out.</li>
+<li>Optionally <strong>Ask the model to name more</strong> (it reads up to 30 of the messages, unless you untick <em>Let the model read the messages</em>; it needs them). The model never writes a pattern: it names an <strong>example</strong> it saw, which must be in the messages word for word, and code builds the pattern from it (letters as they are, each run of digits as "two or more digits", separators as they are). Patterns of that shape cannot run away on long text. An example that is not in the messages, or has no digits, is left out and said so.</li>
+<li>Tick the patterns that are real, name what each is (<em>What it is</em>: <code>case</code>, <code>invoice</code>), and <strong>Keep</strong>. The patterns are kept on the source, and each becomes an object of the map, <code>mentions.&lt;kind&gt;</code> (message, value), with its meaning as the description. A pattern you untick later is no longer read, and a relation that used it needs review.</li>
+</ol>
+<p><strong>Suggest relations</strong> then looks for the property of a record in the graph that holds the values (a ticket's <code>number</code>, a contact's <code>email</code>, or a property of the customer) and proposes the relation, in counts of messages, as for participants:</p>
+<blockquote>
+<p>Of the newest 50 messages, 12 find exactly one customer through a case mention that is a ticket's number, 38 have no case mention that is (about whatever the text names, as before).</p>
+</blockquote>
+<p>Check it under <a href="../verify/">Verify</a> (each message with what it mentions), and confirm it. From then on, at each sync, <strong>everything a message finds must agree</strong>: its participants and each kind of mention that finds a customer. When they agree, the message is tied to that customer, one link per relation that found it, each with its evidence (the addresses and contacts; the mentions with the <strong>span of text</strong> each came from and the records they name), and <em>How it was built</em> says <em>tied to the customer acme-corp because it mentions CASE-2891, the ticket's number (case-acme-sso-001)</em>. When they disagree (Acme's people discussing GlobalBank's case), the message is <strong>held</strong> and the reason names each: <em>2 customers are found (mentions.case to ticket.number: globalbank; participants to contact.email: acme-corp)</em>. A mention that finds no one (a case number of another system) says nothing.</p>
+<p>Names of people or companies in the text are not patterns: they are found by the model when it reads a message for facts, and decide only a message nothing else ties, as before.</p>
+<h3 id="when-the-customer-is-reached-through-other-records">When the customer is reached through other records<a class="headerlink" href="#when-the-customer-is-reached-through-other-records" title="Permanent link">&para;</a></h3>
+<p>Sometimes a record does not name the customer but names something that does: a ticket carries an account number of another system, and that system's row says which customer the number is. A table's link can then be a relation <strong>to another table</strong> (confirm it on the Map; it becomes the table's link, or choose it under <em>Its rows find their core record by</em> on the table's panel). The Map <strong>derives the path</strong> from relations that a person has confirmed: the ticket's column to the account row, then the account row's column to the customer. Nothing is stored for the middle: the account rows are looked up in their source (read-only, a few hundred keys at a time) when the tickets are read.</p>
+<ul>
+<li><strong>At most three hops</strong>, never through the same object twice, and only one-column relations take part. A hop is the same kind of relation as any other; a path made of relations you already confirmed needs nothing new.</li>
+<li><strong>Each hop must find exactly one row.</strong> A value with no row, with several rows that do not agree, or whose row has no value in the next column holds the record, and the held list says which hop and why.</li>
+<li><strong>A path is as strong as its weakest hop.</strong> Its score is the product of the hops' scores, and the weakest hop is named on <a href="../verify/">Verify</a>.</li>
+<li><strong>A path of more than two hops needs a person's sign-off</strong> (on Verify). It names the exact relations and versions, so a changed relation is a new path that is not read until it is signed. Until then the table reads nothing and says so. Shorter paths need no sign-off.</li>
+<li><strong>Two paths that reach different customers are a clash:</strong> the record is held, whichever path is longer. Where only one path reaches a customer, it is used.</li>
+<li><strong>It is still one record about one customer.</strong> The graph gets the one link; the record's <code>path</code> (every relation and version) is kept with it, so <a href="../../concepts/lineage/">a fact says how it was built</a>, and retiring a relation that sits on a path is refused while a table reads through it.</li>
+</ul>
+<p>Your data team can also publish the join as a view in the warehouse; then the view is the source of records and the path is not needed. Paths are for the joins <strong>across</strong> systems that no single warehouse holds.</p>
+<h3 id="when-a-relation-needs-review-and-rolling-a-version-back">When a relation needs review, and rolling a version back<a class="headerlink" href="#when-a-relation-needs-review-and-rolling-a-version-back" title="Permanent link">&para;</a></h3>
+<p>A confirmed relation becomes <strong>needs review</strong> (its own group on the Map, with the reason, and on the Map's changes card) in two cases: a refresh of the catalogue finds that a table or column it uses is gone from the source (a replacement is looked for: <a href="#when-a-source-changes">When a source changes</a>), or a person <a href="../run/#roll-back-a-version">rolled a version of it back</a>. Its links stay, so every fact made through it is still traceable, but no sync or run reads through it: a table that uses it says why and reads nothing. Check it under <a href="../verify/">Verify</a> and <strong>Confirm</strong> it again (a new version) to put it back to work.</p>
+<h3 id="add-change-or-retire-a-relation-yourself">Add, change or retire a relation yourself<a class="headerlink" href="#add-change-or-retire-a-relation-yourself" title="Permanent link">&para;</a></h3>
+<p>The proposer misses relations (a column whose name says nothing), and sometimes points at the wrong column. You can name one yourself, change one, or retire one, and you always see what the values say first.</p>
+<p><strong>Add a relation</strong>: press <strong>Add a relation</strong>, or on a table's panel choose <strong>See how it connects to another table…</strong> and press <strong>Name the columns yourself</strong> (the form opens with both tables filled in). The form offers the tables on the map: <a href="#choose-the-tables">add</a> one that is missing first. Pick the table and column of <em>each row of…</em>, and the table and column it <em>finds its row in</em>. A form opened with both sides named (from <strong>Use this</strong>) checks them at once. For a composite key press <strong>+ add a column</strong> (up to three on each side, the same number on both). To say how a column finds its <strong>customer</strong>, pick <em>The customer</em> on the right and how it finds it: by the customer's id, by its name (ignoring case) or by a property of the customer.</p>
+<p>Press <strong>Check what the values say</strong>. It shows the same evidence the proposer weighs, as a checklist, and a score. Each line is a sentence marked ✓ (fine), <strong>!</strong> (a warning) or ✕ (it fails). The lines are about:</p>
+<table>
+<thead>
+<tr>
+<th>About</th>
+<th>What the line says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the names</td>
+<td><em>The names agree</em>, or that they do not say the columns mean the same thing. A <strong>!</strong> here is only information: the values decide</td>
+</tr>
+<tr>
+<td>the target</td>
+<td>whether the target's values are all different, so it can identify a row; if not, that they <em>repeat</em> and <em>cannot identify a row</em></td>
+</tr>
+<tr>
+<td>the values</td>
+<td>how many of up to 2,000 sampled values of the source are found in the target (for a customer, how many find exactly one customer)</td>
+</tr>
+<tr>
+<td>the columns</td>
+<td>that the columns' kinds differ, or that a column is not in the catalogue</td>
+</tr>
+<tr>
+<td>surrogate keys</td>
+<td>that both are sequences of numbers, which overlap by value even when the tables are unrelated</td>
+</tr>
+</tbody>
+</table>
+<p>A relation that does not hold (a failure in the list) cannot be saved: <strong>Save as a suggestion</strong> and <strong>Save and confirm</strong> stay disabled, and the API refuses with the reasons. Changing a column clears the verdict, so what you save is what was checked. It is saved as made <em>by a person</em>, with the evidence and the catalogue it was checked against, like any other relation. One that already exists is reused (a rejected one is reopened).</p>
+<p><strong>Change columns</strong> (on the evidence panel) opens the same dialog filled in. The corrected relation is saved and the old one is let go of: <strong>retired</strong> if it was confirmed, <strong>rejected</strong> if it was only suggested. Both keep their versions, so what was believed, and when, can still be read. A relation a table still links to its customer by is refused: change that link first (the table's <strong>Its rows find their … by</strong> on the Map).</p>
+<p><strong>Retire</strong> (a confirmed relation, after a question) says the relation is no longer believed. It is refused while a table still links to its customer by it, and it leaves the lists but not the history.</p>
+<h3 id="confirm-reject-change-how-values-match">Confirm, reject, change how values match<a class="headerlink" href="#confirm-reject-change-how-values-match" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Confirm</strong> approves the relation. It writes a new version marked with who confirmed it and when, and that becomes the active version. A confirmed relation to the customer is what ties the records of a table to their customers (see below); other confirmed relations do not link any records yet.</li>
+<li><strong>Reject</strong> says it is not a relation. It is not suggested again; its versions stay. A confirmed relation cannot be rejected. Deleting a source <strong>retires</strong> the relations that use it: they leave the lists, but their versions are kept as history.</li>
+<li><strong>How the values are matched</strong>: <em>Exactly</em> (the default), <em>Ignore case and spaces</em>, <em>…and punctuation</em>, <em>…and company endings</em>, or <em>Ignore leading zeros</em> (<a href="../run/#held-records-with-the-fix">what each does</a>). Changing it saves a new version that is not confirmed; if the relation was confirmed, its confirmed version stays active until you confirm the new one, and Verify checks the new one. A version made from a fix for <a href="../run/#held-records-with-the-fix">held records</a> says <em>✦ prepared for held records</em>.</li>
+</ul>
+<p>Every belief is a <strong>version</strong> and versions are never changed or deleted (the database refuses): a new score, an explanation that arrives later, an edit or a confirmation is a new version. A suggestion is revised only when its score moves by 5 points, so asking again does not pile up versions. <em>All versions</em> in the panel lists them.</p>
+<h3 id="asking-a-model">Asking a model<a class="headerlink" href="#asking-a-model" title="Permanent link">&para;</a></h3>
+<p>Tick <strong>Ask the model too</strong> before <em>Suggest relations</em> (it reads the tables on the map), or press it when you ask how two tables connect (it reads those two). On a suggestion run the model then (1) writes a sentence on each of the 25 best relations, and (2) may name up to ten more pairs the names missed. <strong>It decides nothing</strong>: what it names is checked on the values like every other pair (the target must be a key, the types agree, the values must be found, and two surrogate-key columns are refused) and is kept as a suggestion marked <em>Guessed by a model, checked on the values</em>; a guess the values do not bear out is dropped.</p>
+<p>What the model is told: <strong>every</strong> table in the run and <strong>every</strong> one of its fields (one line per object, however wide the table: a join on the 40th column is not missed), with types, which fields look like keys, counts, what the source says a field means (<a href="#the-catalogue">its description</a>), and, unless you untick <strong>Let the model look at sample values</strong>, up to three values that both sides of a relation hold. <strong>A field flagged as personal data never has a value sent, whatever the setting.</strong> Which model is used, and whether it runs in your building, is set in <em>Settings, LLM</em>. With no model configured, the run says so and gives the code's suggestions as usual. The report says how many tables and columns the model read; a very large catalogue may not fit a small local model, and the report then says the model did not answer (the code's suggestions are unaffected).</p>
+<h3 id="the-api">The API<a class="headerlink" href="#the-api" title="Permanent link">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># put two tables on the map: the second answers with what connects it to the first</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span><span class="nv">$API</span>/api/v1/map/tables<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Bearer </span><span class="nv">$TOKEN</span><span class="s2">&quot;</span><span class="w"> </span>-H<span class="w"> </span><span class="s1">&#39;Content-Type: application/json&#39;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">     </span>-d<span class="w"> </span><span class="s1">&#39;{&quot;source_id&quot;: &quot;&lt;source id&gt;&quot;, &quot;object&quot;: &quot;public.complaints&quot;}&#39;</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span><span class="nv">$API</span>/api/v1/map/tables<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Bearer </span><span class="nv">$TOKEN</span><span class="s2">&quot;</span><span class="w"> </span>-H<span class="w"> </span><span class="s1">&#39;Content-Type: application/json&#39;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">     </span>-d<span class="w"> </span><span class="s1">&#39;{&quot;source_id&quot;: &quot;&lt;source id&gt;&quot;, &quot;object&quot;: &quot;public.orders&quot;}&#39;</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c1"># how two tables connect, saving nothing</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="nv">$API</span>/api/v1/map/pairs<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Bearer </span><span class="nv">$TOKEN</span><span class="s2">&quot;</span><span class="w"> </span>-H<span class="w"> </span><span class="s1">&#39;Content-Type: application/json&#39;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">     </span>-d<span class="w"> </span><span class="s1">&#39;{&quot;a&quot;: {&quot;source_id&quot;: &quot;&lt;source id&gt;&quot;, &quot;object&quot;: &quot;public.orders&quot;}, &quot;b&quot;: {&quot;source_id&quot;: &quot;&lt;source id&gt;&quot;, &quot;object&quot;: &quot;public.complaints&quot;}}&#39;</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="c1"># look again among the tables on the map</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="nv">$API</span>/api/v1/map/suggest<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Bearer </span><span class="nv">$TOKEN</span><span class="s2">&quot;</span><span class="w"> </span>-H<span class="w"> </span><span class="s1">&#39;Content-Type: application/json&#39;</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">     </span>-d<span class="w"> </span><span class="s1">&#39;{&quot;on_map&quot;: true, &quot;use_model&quot;: false, &quot;with_values&quot;: true}&#39;</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>curl<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$API</span><span class="s2">/api/v1/map/relations?status=suggested&quot;</span><span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Bearer </span><span class="nv">$TOKEN</span><span class="s2">&quot;</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>curl<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="nv">$API</span>/api/v1/map/relations/&lt;id&gt;/confirm<span class="w"> </span>-H<span class="w"> </span><span class="s2">&quot;Authorization: Bearer </span><span class="nv">$TOKEN</span><span class="s2">&quot;</span>
+</span></code></pre></div>
+<p>See the <a href="../../reference/rest-api/">REST reference</a> for every route. A runnable example, with its script and expected results, is <a href="../example-databricks-map/">Example: Databricks to the Map</a>.</p>
+<h3 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Statistics and the values compared come from a sample (the first rows of an object, and at most 2,000 distinct values), so a clustered table can show fewer different values than it has.</li>
+<li>Only exact matches are proposed. A relation you edit to match more widely is saved, but the proposals themselves are exact; the wider ways are offered for <a href="../run/#held-records-with-the-fix">held records</a>.</li>
+<li>Sources whose values cannot be read (Salesforce, Zendesk, Stripe, Dynamics 365) get declared relations only.</li>
+<li>Paths cover one-column relations, at most three hops, and middle objects in Postgres or Databricks (the other kinds of source cannot be read by key yet). The middle is looked up in batches of 500 keys, not joined inside the warehouse.</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  
+  <footer class="md-footer">
+    <nav class="md-footer__inner md-grid" aria-label="Footer" >
+      
+        
+        <a href="../sources/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Sources: connect and sync your data">
+          <div class="md-footer__button md-icon">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+          </div>
+          <div class="md-footer__title">
+            <span class="md-footer__direction">Previous</span>
+            <div class="md-ellipsis">Sources: connect and sync your data</div>
+          </div>
+        </a>
+      
+      
+        
+        <a href="../facts/" class="md-footer__link md-footer__link--next" aria-label="Next: Facts: say what the domain knows">
+          <div class="md-footer__title">
+            <span class="md-footer__direction">Next</span>
+            <div class="md-ellipsis">Facts: say what the domain knows</div>
+          </div>
+          <div class="md-footer__button md-icon">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+          </div>
+        </a>
+      
+    </nav>
+  </footer>
+
+<div class="fac-site" style="background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased">
+
+<footer style="padding: 28px 24px; margin-top: 104px; border-top: 1px solid var(--rule); background: var(--bg)">
+<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 28px; font-size: 14.5px; line-height: 1.5; color: var(--muted)">
+<span style="color: var(--ink); font-weight: 500">FastAIContext is part of <a href="https://fastaifoundry.com">FastAIFoundry</a></span>
+<span>Contact: <a href="mailto:support@fastaifoundry.com">support@fastaifoundry.com</a></span>
+<span>© 2026 FastAIFoundry</span>
+</div>
+</footer>
+
+</div>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.tracking", "navigation.indexes", "navigation.footer", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

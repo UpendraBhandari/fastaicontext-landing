@@ -1,0 +1,4090 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  
+    
+  
+  <meta name="description" content="Set up FastAIContext from an empty domain in about ten minutes: connect CSV files and Postgres, map, define facts, verify, run, check owners, ask over MCP.">
+  <link rel="canonical" href="https://fastaicontext.com/docs/getting-started-e2e/">
+  <link rel="prev" href="../quickstart/">
+  <link rel="next" href="../try-the-assistant/">
+  
+    
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="FastAIContext">
+  <meta property="og:title" content="Getting started, end to end - FastAIContext Docs">
+  <meta property="og:description" content="Set up FastAIContext from an empty domain in about ten minutes: connect CSV files and Postgres, map, define facts, verify, run, check owners, ask over MCP.">
+  <meta property="og:url" content="https://fastaicontext.com/docs/getting-started-e2e/">
+  <meta property="og:image" content="https://fastaicontext.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://fastaicontext.com/assets/img/og.png"><script>document.documentElement.setAttribute("data-default-theme","dark")</script>
+
+<meta name="theme-color" content="#0c0e17">
+<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-opsz-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("fac-theme")}catch(e){}if(t!=="light"&&t!=="dark"){var s=d.getAttribute("data-default-theme");t=s==="light"||s==="dark"?s:(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}d.setAttribute("data-theme",t)})();</script>
+<link rel="stylesheet" href="/assets/css/base.css">
+<script src="/assets/js/site.js" defer></script>
+
+
+    
+  
+      
+        <title>Getting started, end to end - FastAIContext Docs</title>
+      
+    
+
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../assets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link rel="stylesheet" href="/assets/css/docs.css">
+
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#getting-started-end-to-end" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  <p class="fac-launch"><strong>FastAIContext is launching soon.</strong> These docs describe it ahead of release.</p>
+
+          </div>
+          
+        </aside>
+      
+    </div>
+    
+    <script>(function(){var d=document.documentElement,b=document.body;function s(){b.setAttribute("data-md-color-scheme",d.getAttribute("data-theme")==="light"?"default":"slate")}s();new MutationObserver(s).observe(d,{attributes:true,attributeFilter:["data-theme"]})})();</script>
+  <div class="fac-site" style="background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased">
+
+<header class="site-header" style="padding: 0 clamp(24px, 4vw, 56px); border-bottom: 1px solid var(--rule); background: var(--bg)">
+<nav aria-label="Main" style="min-height: 68px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px; padding: 10px 0; box-sizing: border-box">
+<a class="site-logo" href="/#top" style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 21px; letter-spacing: -0.025em">
+<svg width="38" height="38" viewBox="0 0 64 64" fill="none" role="img" aria-label="FastAIContext" style="flex: none"><defs><linearGradient id="fg-1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#7a4ee8"></stop><stop offset="1" stop-color="#3cc3b8"></stop></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#fg-1)"></rect><path d="M16 41l16 9 16-9" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"></path><path d="M16 33l16 9 16-9" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"></path><path d="M32 15 16 24l16 9 16-9-16-9Z" fill="#fff"></path></svg>
+FastAIContext</a>
+<div class="site-nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 30px; font-size: 15px; font-weight: 500">
+<a href="/#how" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">How it works</a>
+<a href="/#agents" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">Agents</a>
+<a href="/#deploy" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">Self-hosted</a>
+<a href="/docs/" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">Docs</a>
+</div>
+<div class="site-actions" style="display: flex; align-items: center; gap: 10px">
+<button id="theme-toggle" class="tt" type="button" hidden aria-label="Switch theme" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border-radius: 8px; border: 1px solid var(--rule-3); background: none; color: var(--ink); cursor: pointer"><svg class="i-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"></path></svg><svg class="i-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></button>
+<a class="site-cta cta" href="mailto:support@fastaifoundry.com?subject=FastAIContext%20demo" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 8px; background: var(--btn); color: var(--on-btn); text-decoration: none; font-weight: 600; font-size: 15px">Book a demo</a>
+</div>
+</nav>
+</header>
+
+  </div>
+  
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="FastAIContext Docs" class="md-header__button md-logo" aria-label="FastAIContext Docs" data-md-component="logo">
+      <img src="/assets/img/favicon.svg" alt="FastAIContext">
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            FastAIContext Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Getting started, end to end
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../what-is-it/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Get started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../tutorial/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tutorial
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../guides/sources/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Guides
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../concepts/facts/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Concepts
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../reference/rest-api/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../deployment/docker-compose/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Deployment
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../troubleshooting/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Troubleshooting
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="FastAIContext Docs" class="md-nav__button md-logo" aria-label="FastAIContext Docs" data-md-component="logo">
+      <img src="/assets/img/favicon.svg" alt="FastAIContext">
+    </a>
+    FastAIContext Docs
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Get started
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Get started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../what-is-it/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    What FastAIContext is
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started, end to end
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started, end to end
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-switch-the-assistant-on-then-connect-two-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Switch the assistant on, then connect two files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-map-what-a-row-is-and-how-the-tables-connect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Map: what a row is, and how the tables connect
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-facts-what-an-agent-should-know" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Facts: what an agent should know
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-verify-one-customer-before-anything-is-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Verify: one customer, before anything is read
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-run-every-customer-every-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Run: every customer, every review
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-a-second-system-the-support-desk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. A second system: the support desk
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-facts-from-text-a-count-and-one-fact-by-hand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Facts from text, a count, and one fact by hand
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-verify-the-tickets-link-then-run-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Verify the tickets' link, then run them
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-ownership-who-answers-for-each-customer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Ownership: who answers for each customer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-an-account-manager-confirms-and-reads-a-brief" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. An account manager confirms, and reads a Brief
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-an-agent-asks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. An agent asks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-again-from-nothing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start again from nothing
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../try-the-assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Try the assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../first-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First run and sign-in
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tour/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A tour of the app
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../tutorial/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorial
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial/00-set-up/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 0: Set up
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial/01-connect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 1: Connect
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial/02-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 2: Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial/03-facts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 3: Facts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial/04-verify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 4: Verify
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial/05-run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 5: Run
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial/06-second-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 6: A second system
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial/07-ownership/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 7: Ownership
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial/08-review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 8: Review
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial/09-brief/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 9: The Brief
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial/10-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 10: Agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial/11-test-an-agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 11: Test an agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial/12-keep-it-right/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 12: Keep it right
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial/13-export/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lesson 13: Export and import
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorial/practice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The practice course: Northwind Fitness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Set up, in six steps
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Set up, in six steps
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/sources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sources: connect and sync your data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Map: what your sources hold and how they relate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/facts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Facts: say what the domain knows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/verify/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verify: check a relation on real rows
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Run: apply a link to every row
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/ownership/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ownership and access
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/example-setup-flow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Example: the six steps over the API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/example-ai-first/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Example: what the assistant prepares, over REST
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect a source
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Connect a source
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/connect-salesforce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect Salesforce
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/connect-gmail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect Gmail
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/connect-slack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect Slack data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/connect-databricks-uc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect Databricks Unity Catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/connect-csv/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect CSV files
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/connect-folder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect meeting transcripts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/example-databricks-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Example: Databricks to the Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Review and decide
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Review and decide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/brief/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Brief
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Review
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/slack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slack
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/copilot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ask
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/evidence-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use the evidence graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/read-provenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Read provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/resolve-context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resolve context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent integration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Agent integration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/integrate-mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Connect an agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/integrate-rest-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use the REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/activity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent activity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test your agent
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Test your agent
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/evals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test your agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Administration
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Administration
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/manage-users/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Users
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/facts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Facts and tiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/domains/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domains
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/evidence-graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The evidence graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/lineage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How a fact was built (lineage)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/setup-assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The assistant
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/resolution-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resolution engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/provenance-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Provenance model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/structured-vs-unstructured/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Structured vs unstructured
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../concepts/oss-vs-enterprise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    OSS vs Enterprise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/rest-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    REST API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/mcp-tools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP tools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI: fac
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/python-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/sql-views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/pack/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The pack (customer.yaml)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/graph-schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Deployment
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deployment/docker-compose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Docker Compose
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deployment/llm-providers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deployment/firewall/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running behind a firewall
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deployment/backup-restore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backup &amp; restore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../deployment/upgrading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-switch-the-assistant-on-then-connect-two-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Switch the assistant on, then connect two files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-map-what-a-row-is-and-how-the-tables-connect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Map: what a row is, and how the tables connect
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-facts-what-an-agent-should-know" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Facts: what an agent should know
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-verify-one-customer-before-anything-is-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Verify: one customer, before anything is read
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-run-every-customer-every-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Run: every customer, every review
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-a-second-system-the-support-desk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. A second system: the support desk
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-facts-from-text-a-count-and-one-fact-by-hand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Facts from text, a count, and one fact by hand
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-verify-the-tickets-link-then-run-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Verify the tickets' link, then run them
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-ownership-who-answers-for-each-customer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Ownership: who answers for each customer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-an-account-manager-confirms-and-reads-a-brief" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. An account manager confirms, and reads a Brief
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-an-agent-asks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. An agent asks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-again-from-nothing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start again from nothing
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="getting-started-end-to-end">Getting started, end to end<a class="headerlink" href="#getting-started-end-to-end" title="Permanent link">&para;</a></h1>
+<p>This page walks the whole set-up once, in the app, from an empty domain to an agent that answers with confirmed facts. It follows the six steps of the side pane: <strong>Connect → Map → Facts → Verify → Run → Ownership</strong>. Every picture is a real screen, taken by the walk-through test that runs these same steps (<code>scripts/walkthrough/</code>).</p>
+<p><strong>The assistant prepares, you decide.</strong> With <a href="../concepts/setup-assistant/">the assistant</a> switched on, most of what you would type is filled in before you get there, marked <strong>✦</strong> with the reason: what a row of each table is, the tables that would connect next, the facts you could define, a reading of each dry run, the owners. You check each and press the button that puts it in force; nothing it prepared is used until then. Without it, every step works the same by hand, from the same forms.</p>
+<p><strong>The story.</strong> You run the Bakehouse brand. Your customers are its <strong>48 franchises</strong>, exported as a CSV file, with a second file of the reviews people left about them. A separate <strong>support desk</strong> (a Postgres database) holds the franchises' tickets and which account manager looks after each franchise. You will:</p>
+<ol>
+<li>switch the assistant on and connect the two files;</li>
+<li>on the Map, check what a row of each is and confirm how a review finds its customer;</li>
+<li>define a fact the assistant proposes;</li>
+<li>look at one customer across both tables before anything is read, and load just that one;</li>
+<li>read every customer and every review;</li>
+<li>connect the support desk and put its tables on the Map;</li>
+<li>define facts the assistant read from ticket text, a count it worked out, and one fact by hand;</li>
+<li>check on real tickets that each finds the right customer, and read them all;</li>
+<li>see who owns each customer;</li>
+<li>let an account manager confirm what the tickets said;</li>
+<li>ask, as an agent, over MCP.</li>
+</ol>
+<p>About 10 minutes. Nothing is written to the files or to the support desk. The walk-through counts what a person does: 105 presses, typed fields and picks from a list with the assistant, 139 without it; half the typing goes.</p>
+<p>Here the core record of the domain is a <strong>customer</strong>, the word a new domain starts with. A domain can be about anything: say what under <strong>Settings → Domain → What this domain is about</strong> before you start, and the screens use your word (<a href="../concepts/facts/#the-core-record">the core record</a>).</p>
+<h2 id="before-you-start">Before you start<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h2>
+<ul>
+<li>FastAIContext running (<code>docker compose --profile ui up -d</code>), signed in as an admin, with an LLM configured (<strong>Settings → LLM</strong>: the assistant reads what the tables and the ticket text hold, and in step 8 a model reads each ticket).</li>
+<li>The two files, in the repository: <code>scripts/walkthrough/data/franchises.csv</code> (48 rows) and <code>scripts/walkthrough/data/reviews.csv</code> (204 rows).</li>
+<li>
+<p>The made-up support desk, in its own database on the local Postgres (a read-only login <code>support_reader</code> / <code>support-demo</code>, documented on purpose: nothing in it is real):</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>-T<span class="w"> </span>postgres<span class="w"> </span>psql<span class="w"> </span>-U<span class="w"> </span>fac<span class="w"> </span>-d<span class="w"> </span>postgres<span class="w"> </span>-v<span class="w"> </span><span class="nv">ON_ERROR_STOP</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>&lt;<span class="w"> </span>scripts/walkthrough/support-desk.sql
+</span></code></pre></div>
+</li>
+<li>
+<p>A <a href="../concepts/domains/">domain</a> of its own, so nothing here mixes with what you already have: <strong>Domain</strong> (top of the side pane) → type <em>Getting started</em> → <strong>Make</strong>. You land on its empty Connect page; everything below happens in it.</p>
+</li>
+</ul>
+<h2 id="1-switch-the-assistant-on-then-connect-two-files">1. Switch the assistant on, then connect two files<a class="headerlink" href="#1-switch-the-assistant-on-then-connect-two-files" title="Permanent link">&para;</a></h2>
+<p><strong>Settings → Assistant → Prepare drafts without being asked.</strong> It is off in a new domain. With it on, the assistant prepares as soon as what it needs is there, and the side menu says how many drafts wait on each step.</p>
+<p><img alt="Settings → Assistant: Prepare drafts without being asked, switched on." src="../assets/screenshots/start-00-switch-on.webp" width="1600" height="1000" decoding="async" /></p>
+<p><strong>Connect → + Add source → CSV files</strong>, named <em>Bakehouse files</em>.</p>
+<p><img alt="Add source: CSV files, named Bakehouse files." src="../assets/screenshots/start-01-add-the-files.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p>Drop both files on the source's card. Each file becomes a table: <code>franchises</code> (48 rows, 5 columns) and <code>reviews</code> (204 rows, 4 columns). Nothing is read into the record yet (<a href="../guides/connect-csv/">CSV files</a>).</p>
+<p><img alt="The Bakehouse files source with its two files: franchises, 48 rows; reviews, 204 rows." src="../assets/screenshots/start-02-the-files.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<h2 id="2-map-what-a-row-is-and-how-the-tables-connect">2. Map: what a row is, and how the tables connect<a class="headerlink" href="#2-map-what-a-row-is-and-how-the-tables-connect" title="Permanent link">&para;</a></h2>
+<p>The <strong>Map</strong> is a tree: the core record on the left, and a node for each source. On an empty map <strong>Add tables</strong> opens at the side by itself, with ✦ <em>Where to start</em> on top: <code>franchises</code> comes first, since the reviews point at it. <strong>+ Add</strong> <code>franchises</code>; it appears on its source, and its panel says what a row of it is, prepared: ✦ <em>a franchise, told apart by franchise_id, known by name</em>. In this domain the franchises are the customers, so press <strong>Change</strong>, make the kind <code>account</code> (the type of the customer in this domain; the form says which word to use), and <strong>Save</strong>. That is all the customers' own table needs.</p>
+<p><img alt="The franchises table on the Map: what a row is, prepared, changed to one account, told apart by franchise_id, known by name." src="../assets/screenshots/start-03-what-a-row-is.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p>The list at the side is now ✦ <em>Tables that would connect next</em>, and its first line is <code>reviews</code>: <em>48 of 48 values of franchise_id are found in franchises.franchise_id</em>. <strong>+ Add</strong> it. The Map compares the new table with what is already there and suggests how they connect; the table is marked <strong>Suggested</strong> and names where it leads: <code>reviews → franchises</code>.</p>
+<p><img alt="The Map with both tables on their source: reviews is marked Suggested and leads to franchises." src="../assets/screenshots/start-04-map-suggested.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p>Click <code>reviews</code> for the evidence of <code>reviews.franchise_id → franchises.franchise_id</code>: every value of the reviews' column is a franchise's id. The panel also shows how a row of reviews reaches the customer through it.</p>
+<p><img alt="The evidence for the relation: the names agree and 100% of the values are found." src="../assets/screenshots/start-05-map-evidence.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p><strong>Confirm</strong> it. The path at the top of the panel leads back to the table (<code>reviews</code>): what a row of it is was prepared (✦ <em>a review, told apart by review_id</em>), so <strong>Save</strong> is the one press. Because the confirmed relation leads to the customers' table, it becomes how a review finds its customer, without anything more to fill in. The panel also has <strong>Check this table</strong> (is it ready to be read?) and <strong>Stop reading it as records</strong>.</p>
+<p><img alt="The reviews table: each row is one review; its rows find their customer by reviews.franchise_id → franchises.franchise_id." src="../assets/screenshots/start-06-map-confirmed.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p>More on each part: <a href="../guides/map/">the Map</a>.</p>
+<h2 id="3-facts-what-an-agent-should-know">3. Facts: what an agent should know<a class="headerlink" href="#3-facts-what-an-agent-should-know" title="Permanent link">&para;</a></h2>
+<p>Once both tables said what they hold, the assistant read them, every column of both in one model call, and <strong>Facts</strong> opens with ✦ <em>Facts you could define</em>: the size of the shop from <code>franchises.size</code> (one of a list: S, M, L, XL, XXL), its city and country, a count of reviews worked out by code, the date of the latest review. Each says where it comes from, sample values, who confirms it and why. Tick the size of the shop and press <strong>Define the ticked</strong>. (Nothing you do not tick is defined; <strong>Not this one</strong> sets a proposal aside for good. <strong>Define a fact</strong> is still there for one of your own.)</p>
+<p><img alt="Facts you could define, prepared by the assistant: the size of the shop from franchises.size, ticked." src="../assets/screenshots/start-07-define-a-fact.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p>The fact is on the list, and where it comes from is a <strong>draft</strong> of the source's rule until a person puts it in force: follow <em>preview and activate</em> in the note at the top and press <strong>Activate</strong>.</p>
+<p><img alt="The Facts page: the size of the shop, from Bakehouse files · account, column size (draft)." src="../assets/screenshots/start-08-facts.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p>More: <a href="../guides/facts/">Facts</a> and <a href="../guides/facts/#facts-the-assistant-proposes">facts the assistant proposes</a>.</p>
+<h2 id="4-verify-one-customer-before-anything-is-read">4. Verify: one customer, before anything is read<a class="headerlink" href="#4-verify-one-customer-before-anything-is-read" title="Permanent link">&para;</a></h2>
+<p>Nothing has been read yet. On <strong>Verify</strong>, choose <strong>One customer, across every table</strong>, type a franchise's id (<code>3000001</code>) and press <strong>Show what it would bring</strong>. Both tables answer: its own row, with the fact it would make (the size of the shop: <em>M</em>), and its six reviews, found by the relation you confirmed. Nothing is written.</p>
+<p><img alt="Verify, one customer: Tokyo Treats, not loaded yet; one row of franchises that would make the size M, six rows of reviews." src="../assets/screenshots/start-09-one-customer.webp" width="1600" height="1877" loading="lazy" decoding="async" /></p>
+<p>If a table shows the wrong rows, <strong>Wrong: open it on the Map</strong> takes you to its relation. They are right, so press <strong>Load this one now</strong>: exactly this customer's rows are read.</p>
+<p><img alt="Loaded: 1 row of franchises, 6 rows of reviews." src="../assets/screenshots/start-10-one-customer-loaded.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p><strong>Open its brief</strong> shows what an agent would be told about it now.</p>
+<p><img alt="Tokyo Treats' Brief after loading one customer: the size of the shop, M." src="../assets/screenshots/start-11-its-brief.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p>More: <a href="../guides/verify/#one-core-record-across-every-table">Verify</a>.</p>
+<h2 id="5-run-every-customer-every-review">5. Run: every customer, every review<a class="headerlink" href="#5-run-every-customer-every-review" title="Permanent link">&para;</a></h2>
+<p>The customers' own table is read by a sync: on <strong>Connect</strong>, press <strong>Sync</strong> on <em>Bakehouse files</em>. All 48 franchises are customers now.</p>
+<p><img alt="The Bakehouse files source after a sync." src="../assets/screenshots/start-12-synced.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p>The reviews are read on <strong>Run</strong>. A <strong>Dry run</strong> counts what every row would find, writing nothing, and the page reads it for you: <em>✦ 204 rows: all find a customer</em>, with <strong>Load all 204 rows</strong>. (A batch can also stop after the first N rows and be resumed; the franchises' own table is first on Run too, with <strong>Read every row</strong>: a sync already read it.)</p>
+<p><img alt="The dry run of reviews: 204 rows, each finds exactly one customer, read for you." src="../assets/screenshots/start-13-dry-run.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p><strong>Load all 204 rows</strong>: the batch reads every review.</p>
+<p><img alt="The batch completed: 204 reviews read." src="../assets/screenshots/start-14-every-review.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p>More: <a href="../guides/run/">Run</a>.</p>
+<h2 id="6-a-second-system-the-support-desk">6. A second system: the support desk<a class="headerlink" href="#6-a-second-system-the-support-desk" title="Permanent link">&para;</a></h2>
+<p><strong>Connect → + Add source → PostgreSQL</strong>, named <em>Support desk</em>: host <code>postgres</code>, port <code>5432</code>, database <code>support_desk</code>, user <code>support_reader</code>, password <code>support-demo</code>. <strong>Test</strong> signs in.</p>
+<p><img alt="Add source: PostgreSQL, the support desk." src="../assets/screenshots/start-16-add-the-support-desk.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p>On the <strong>Map</strong>, the new source is a node that says <em>not read yet</em>: click it and press <strong>Read what it holds</strong>. ✦ <em>Tables that would connect next</em> now lists the support desk's tables: <strong>+ Add</strong> <code>tickets</code>. The Map suggests that a ticket's <code>franchise_id</code> is a franchise's id in the files, across the two systems, and the table's panel says what a row is, prepared: ✦ <em>a ticket, told apart by id, known by subject</em>, with <code>updated_at</code> as the date that changes when a row does. <strong>Save</strong>.</p>
+<p><img alt="The Map with two systems: tickets of the support desk suggested to connect to franchises of the files." src="../assets/screenshots/start-17-two-systems-on-the-map.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p>Open the suggestion (it is under <strong>Its relations</strong> on the table's panel) and <strong>Confirm</strong> it.</p>
+<p><img alt="The evidence for tickets.franchise_id → franchises.franchise_id." src="../assets/screenshots/start-18-across-the-systems.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p><strong>+ Add</strong> <code>account_managers</code> (one row a franchise: who looks after it) and <strong>Save</strong> what a row is (✦ <em>an account_manager, told apart by franchise_id</em>). <strong>How does it find the customer?</strong> shows what the Map found when the table was added: its <code>franchise_id</code> is the customer's id. Open it and <strong>Confirm</strong>.</p>
+<p><img alt="How account_managers connects to the customer: franchise_id is the customer's id, already suggested on the map." src="../assets/screenshots/start-19-how-it-finds-its-customer.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<h2 id="7-facts-from-text-a-count-and-one-fact-by-hand">7. Facts from text, a count, and one fact by hand<a class="headerlink" href="#7-facts-from-text-a-count-and-one-fact-by-hand" title="Permanent link">&para;</a></h2>
+<p>A ticket's free text says things no column does. When the tickets said what they hold, the assistant read a sample of their text, and <strong>Facts</strong> now proposes more, from the support desk:</p>
+<ul>
+<li><strong>knowledge only the store has</strong> (<code>tribal</code>, one of the three kinds of statement every domain has), <em>a model reads body</em>, with the quotes it found and instructions for the model that the assistant wrote from them;</li>
+<li><strong>open tickets</strong>, <em>worked out</em>: a count of the customer's tickets whose <code>status</code> is <code>open</code>.</li>
+</ul>
+<p>It proposes more (open tickets of high severity, the latest ticket update, what three or more tickets say that no fact covers); tick these two and <strong>Define the ticked</strong>.</p>
+<p><img alt="Facts proposed from the tickets: what only the store knows, read from their text, and a count of open tickets." src="../assets/screenshots/start-20-proposed-from-text.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p>The payment terms a franchise says were agreed are in only two of the sample tickets, too few for the assistant to propose them, so define that one yourself: <strong>Define a fact</strong>, the name <code>payment_terms</code>, what it means, <strong>Its owner confirms it first</strong> (an agent is not told it until then), and where it comes from: <em>Support desk · ticket</em>, <strong>Text a model reads</strong>, the column <code>body</code>. There are no instructions to type: the model reads the tickets with the ones the assistant wrote for this kind of record.</p>
+<p><img alt="The fact form: payment terms, from Support desk · ticket, text read by a model in the column body." src="../assets/screenshots/start-21-a-fact-by-hand.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p>Each fact made a draft of the tickets' rule. Follow <em>preview and activate</em> in the note at the top: <strong>Preview on sample rows</strong> shows what it would make before anything is written: each fact quotes the ticket it came from, and payment terms (high stakes) wait for the owner. <strong>Activate</strong> the newest version.</p>
+<p><img alt="The preview: facts read from ticket text, each with its quote." src="../assets/screenshots/start-22-preview.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p>More: <a href="../guides/facts/#facts-worked-out-across-the-record">Facts worked out across the record</a>.</p>
+<h2 id="8-verify-the-tickets-link-then-run-them">8. Verify the tickets' link, then run them<a class="headerlink" href="#8-verify-the-tickets-link-then-run-them" title="Permanent link">&para;</a></h2>
+<p>On <strong>Verify</strong>, <em>One relation, on a few rows</em>: pick <code>tickets.franchise_id</code> and press <strong>Show real rows</strong>. Real tickets, each with the customer it finds through the franchises' table; a ticket of a store that closed finds no one, which is right.</p>
+<p><img alt="Verify: real tickets and the customer each finds." src="../assets/screenshots/start-23-verify-rows.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p>The rows come <strong>picked for doubt</strong>: the ones worth a look first, each saying why it was picked, with the assistant's read of each (✦ <em>looks right</em>, <em>looks off</em> or <em>cannot tell</em>, and why); the ones read as right are folded. A read confirms nothing: mark the first ones yourself, press <strong>Mark these N right</strong> for the folded ones, and <strong>Generalize</strong>.</p>
+<p><img alt="The relation, verified on real rows." src="../assets/screenshots/start-24-verified.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p>On <strong>Run</strong>, the <code>tickets</code> table: the <strong>Dry run</strong> finds 116 of 120 tickets a customer and 4 none (the closed store).</p>
+<p><img alt="The dry run of tickets: 116 find exactly one customer, 4 none." src="../assets/screenshots/start-25-tickets-dry-run.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p>4 of 120 is under the 5% a person must accept, and the page says so (<em>✦ 120 rows: 116 find exactly one customer, 4 do not (3%) and will be held</em>), so <strong>Load all 120 rows</strong> reads them in: links, facts (the model reads each ticket's text, a few minutes) and the 4 held tickets listed with the reason. Then the same for <code>account_managers</code>.</p>
+<p><img alt="Run: tickets and account managers read." src="../assets/screenshots/start-26-every-ticket.webp" width="1600" height="1630" loading="lazy" decoding="async" /></p>
+<h2 id="9-ownership-who-answers-for-each-customer">9. Ownership: who answers for each customer<a class="headerlink" href="#9-ownership-who-answers-for-each-customer" title="Permanent link">&para;</a></h2>
+<p>The files do not say who looks after a franchise; the support desk does. A new domain has no ownership rule, so <strong>Ownership</strong> first lists every customer as waiting for an owner. Below them the rules card shows a suggested rule, prepared as the page opens: code looked at the records that were read and found that the <code>email</code> of an account_manager record is a person, and that each such record is tied to a customer. The suggestion says what it would do (48 customers would get an owner) before anything changes.</p>
+<p><img alt="Ownership: a suggested rule, a person from email on account_managers, the owner of the customer each is tied to; it would give 48 customers an owner." src="../assets/screenshots/start-27-a-rule-is-suggested.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p><strong>Use this rule</strong> keeps it in the domain's configuration and reads the owners again at once: every customer has an owner, each by the rule (<a href="../guides/ownership/#owners-from-a-record-tied-to-the-customer">Ownership</a>). <strong>Remove</strong> beside the rule takes it back.</p>
+<p><img alt="Ownership: every customer has an owner, read by the rule." src="../assets/screenshots/start-28-every-customer-has-an-owner.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<h2 id="10-an-account-manager-confirms-and-reads-a-brief">10. An account manager confirms, and reads a Brief<a class="headerlink" href="#10-an-account-manager-confirms-and-reads-a-brief" title="Permanent link">&para;</a></h2>
+<p><strong>Settings → Users → Invite user</strong> <code>marco.bianchi@bakehouse.example</code>. Send Marco the link: it opens a page to choose a password, and signs Marco in.</p>
+<p><img alt="The invite for Marco, with its link." src="../assets/screenshots/start-29-invite-marco.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p>Marco sees only the franchises Marco owns.</p>
+<p><img alt="Knowledge as Marco sees it: only Marco's franchises." src="../assets/screenshots/start-30-marcos-briefs.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p><strong>Review</strong> shows what waits for Marco's answer: payment terms the franchises say were agreed, each quoting the ticket.</p>
+<p><img alt="Marco's Review: payment terms, each quoting its ticket." src="../assets/screenshots/start-31-marcos-questions.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p>Marco confirms Tokyo Treats' (<code>y</code>).</p>
+<p><img alt="Confirmed." src="../assets/screenshots/start-32-confirmed.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p>Its Brief: payment terms <strong>ratified</strong>, from a support desk ticket, for a customer read from a file; the size of the shop from a column; the count of open tickets, worked out.</p>
+<p><img alt="Tokyo Treats' Brief: payment terms ratified, shop size, and open tickets worked out." src="../assets/screenshots/start-33-brief.webp" width="1600" height="1681" loading="lazy" decoding="async" /></p>
+<h2 id="11-an-agent-asks">11. An agent asks<a class="headerlink" href="#11-an-agent-asks" title="Permanent link">&para;</a></h2>
+<p><strong>Integrate → API keys → Create key</strong> <code>franchise-support-agent</code>, reaching every customer that has an owner.</p>
+<p><img alt="The API keys: franchise-support-agent." src="../assets/screenshots/start-34-agent-key.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<p>Point an MCP client at <code>http://localhost:16003/mcp</code> with the key in <code>X-API-Key</code> (<a href="../guides/integrate-mcp/">Integrate MCP</a>). The agent's <code>list_facts</code> for Tokyo Treats returns each fact with its tier, its source (the ticket, with the quote) and <strong>how its record was tied to the customer</strong>:</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span><span class="w"> </span><span class="nt">&quot;attribute&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;payment_terms&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;display&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;net-45&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;tier&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ratified&quot;</span><span class="p">,</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">&quot;sources&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">&quot;system&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;postgres&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;ref&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;SD-1001&quot;</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">                </span><span class="nt">&quot;span&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;we agreed net-45 with our account manager at the spring review&quot;</span><span class="w"> </span><span class="p">}],</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">&quot;linked_via&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">&quot;relation&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;public.tickets.franchise_id → franchises.franchise_id&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">                   </span><span class="nt">&quot;confirmed_by&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;admin@example.com&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;confirmed_at&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;2026-12-07T17:07:11+00:00&quot;</span><span class="p">,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">                   </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;public.tickets.franchise_id → franchises.franchise_id&quot;</span><span class="p">,</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">                            </span><span class="s2">&quot;franchises.franchise_id → account.id&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}]</span><span class="w"> </span><span class="p">}</span>
+</span></code></pre></div>
+<p>The ticket is in the support desk and the customer came from a file: <code>path</code> says how the one reached the other, through the franchises' table, by relations a person confirmed. The same answer has the count of open tickets (3, <em>worked out</em>, with the tickets it counted) and the size of the shop (M), under the names the assistant proposed for them.</p>
+<p><strong>Activity</strong> logs every call: when, which agent, which customer, and what it was handed.</p>
+<p><img alt="Agent activity: the franchise-support-agent's search_customers and list_facts calls." src="../assets/screenshots/start-35-activity.webp" width="1600" height="1000" loading="lazy" decoding="async" /></p>
+<h2 id="start-again-from-nothing">Start again from nothing<a class="headerlink" href="#start-again-from-nothing" title="Permanent link">&para;</a></h2>
+<p><strong>Remove the domain and make it again</strong>: <strong>Settings → Domain → Remove this domain</strong> (typing its slug), then <strong>Domain → Make</strong> in the side pane. Everything of the walk-through goes with it (sources and their files, relations, runs, records, facts, owners, its API keys); other domains are not touched.</p>
+<p>To empty a domain but keep some of its sources, <code>scripts/wipe.sh --domain getting_started --keep-source "Bakehouse files"</code> (it backs the database up first into <code>backups/</code>, git-ignored, and asks you to type <code>WIPE</code>; <code>--yes</code> skips the question, <code>--no-backup</code> the backup). Without <code>--domain</code> it empties the Default domain. <code>./scripts/reseed.sh</code> puts the NovaCRM demo back in the Default domain, which the browser test suite reads; with the walk-through in its own domain you do not need it. <code>./scripts/reseed.sh --walkthrough</code> does both: NovaCRM back in the Default domain, then this walk-through built again in its own.</p>
+<p>To run this whole walk-through as a test (its domain made again, the support desk, then every step in the browser, taking these pictures): <code>E2E_EMAIL=… E2E_PASSWORD=… scripts/walkthrough/run.sh</code>. The same six steps over the API, without a browser: <a href="../guides/example-setup-flow/">Example: the six steps over the API</a> (<code>examples/setup-flow</code> in the repository). To learn it one step at a time, with each step over the API too, an exercise and a check, take <a href="../tutorial/">the tutorial</a>: the same story in fourteen lessons.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  
+  <footer class="md-footer">
+    <nav class="md-footer__inner md-grid" aria-label="Footer" >
+      
+        
+        <a href="../quickstart/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Quickstart">
+          <div class="md-footer__button md-icon">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+          </div>
+          <div class="md-footer__title">
+            <span class="md-footer__direction">Previous</span>
+            <div class="md-ellipsis">Quickstart</div>
+          </div>
+        </a>
+      
+      
+        
+        <a href="../try-the-assistant/" class="md-footer__link md-footer__link--next" aria-label="Next: Try the assistant">
+          <div class="md-footer__title">
+            <span class="md-footer__direction">Next</span>
+            <div class="md-ellipsis">Try the assistant</div>
+          </div>
+          <div class="md-footer__button md-icon">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+          </div>
+        </a>
+      
+    </nav>
+  </footer>
+
+<div class="fac-site" style="background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased">
+
+<footer style="padding: 28px 24px; margin-top: 104px; border-top: 1px solid var(--rule); background: var(--bg)">
+<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 28px; font-size: 14.5px; line-height: 1.5; color: var(--muted)">
+<span style="color: var(--ink); font-weight: 500">FastAIContext is part of <a href="https://fastaifoundry.com">FastAIFoundry</a></span>
+<span>Contact: <a href="mailto:support@fastaifoundry.com">support@fastaifoundry.com</a></span>
+<span>© 2026 FastAIFoundry</span>
+</div>
+</footer>
+
+</div>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.tracking", "navigation.indexes", "navigation.footer", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

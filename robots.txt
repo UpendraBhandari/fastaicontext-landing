@@ -3,3 +3,4 @@ Disallow: /partials/
 Disallow: /tools/
 
 Sitemap: https://fastaicontext.com/sitemap.xml
+Sitemap: https://fastaicontext.com/docs/sitemap.xml

@@ -26,8 +26,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const PARTIALS = join(ROOT, 'partials');
-// Folders that never hold pages.
-const SKIP = new Set(['.git', '.github', '.claude', 'node_modules', 'assets', 'partials', 'tools']);
+// Folders that never hold pages. docs/ is written by tools/build-docs.py.
+const SKIP = new Set(['.git', '.github', '.claude', 'node_modules', 'assets', 'partials', 'tools', 'docs']);
 const MARKER = /<!-- partial:([a-z0-9-]+) -->[\s\S]*?<!-- \/partial:\1 -->/g;
 
 const check = process.argv.includes('--check');

@@ -44,6 +44,54 @@ meant to leave the page looking the same. Reading the HTML is not enough.
   base href those references can break in some browsers.
 - The share image is `assets/img/og.png`. `og:image` must be an absolute URL.
 
+## Docs (/docs/)
+
+- **This repository is public; the code repository is private and must stay protected.** Never write its
+  name, address or code into this repository. `tools/build-docs.py` reads the address and name from the
+  code repository's git remote at build time, so they are not in any file here; keep it that way (no
+  default path, no hard-coded patterns). The local path is passed with `--docs-repo` or
+  `FASTAICONTEXT_DOCS_REPO`.
+- `docs/` is generated from the Markdown in the code repository; edit the Markdown there, never the HTML here.
+  The build copies the docs to a temporary folder and rewrites the copy for the website: links to the code
+  repository become plain text, its name becomes "fastaicontext", `site:hide` passages are dropped and
+  `site:only` comments are revealed. It refuses `--8<--` snippet lines (they embed repository files),
+  scans the whole output for the repository's address and name, and only then replaces `docs/`.
+- The website never names a source file of the code repository. The build reads that repository's file list
+  from git and stops on any page naming a file outside `READER_FOLDERS` (docs, examples, scripts) and the
+  top folder: by path from the second folder up, by a code file's name, or as a Python module three levels
+  deep. Folder names are not checked, so the quickstart's install command passes. Class
+  and function names are not checked either; the response classes on the resolution engine page are the
+  API's shape.
+- It writes a temporary config next to the code repository's `mkdocs.yml` (`INHERIT`, plus `docs_dir` set to
+  the temporary copy) so that file's relative paths (hooks, snippets) keep working, and deletes it afterwards.
+- The changelog is private and stays off the website (founder's decision). `PRIVATE_PAGES` in
+  `build-docs.py` lists it: the page is deleted from the copy and from the page list, a page that still links
+  to it stops the build (hide the link with `site:hide`), and so does any trace of it in the output (page,
+  search index, sitemap). If the page is renamed in the code repository, the build stops until
+  `PRIVATE_PAGES` is updated. Its text is the repository's CHANGELOG.md, put in by that repository's build
+  hook, so never publish it some other way.
+- Images: PNG and JPEG become WebP (quality 86) at most 1600px wide, each `<img>` gets its width and height,
+  and all but the first on a page load lazily. Pillow is needed. Unused images are left out.
+- MkDocs Material is used from the code repository's .venv. Material warns that MkDocs 2.0 drops theme
+  overrides, which this build depends on; that repository caps mkdocs below 2 in requirements-docs.txt.
+- Theme files: `tools/docs/overrides/` (Material `custom_dir`). `[[head]]`, `[[header]]`, `[[footer]]`
+  are filled from `partials/` with root-absolute paths, and the header's Docs link gets
+  `aria-current="page"`. The site header scrolls away; Material's bar (search, section tabs) stays sticky.
+- Until the software is released, every docs page carries a launch notice above the site header: "FastAIContext
+  is launching soon. These docs describe it ahead of release." It is Material's `announce` block in
+  `tools/docs/overrides/main.html`, styled in `docs.css` with site colours and the home page stamp's red
+  (founder's decision). When the software ships, delete the block and its rules in `docs.css`, then rebuild.
+- Material's scheme follows the site theme: an inline script at the top of `<body>` sets
+  `data-md-color-scheme` from `html[data-theme]` and watches it, so the site's switch drives the docs.
+  The palette in `tools/docs/mkdocs.site.yml` has no switch of its own on purpose.
+- Material resets every `a` to `color:inherit; text-decoration:none`. `docs.css` restores the site's
+  link look inside `.fac-site` (the wrapper around the site header and footer) with `:where()` so
+  `.site-nav a` still wins.
+- Still to decide before the docs go live: pages that mention Enterprise, pricing, "OSS" or the Apache 2.0
+  licence (topics the site does not discuss yet), and how readers get FastAIContext: the quickstart says
+  "In the FastAIContext folder: `pip install -e packages/core`", and 30 pages name scripts and examples
+  from that folder (mostly the tutorial's `tutorial.py`).
+
 ## Publishing
 
 GitHub Pages serves `main` (repository root) at fastaicontext.com, with no build step on GitHub's side.
