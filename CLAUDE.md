@@ -25,6 +25,11 @@ meant to leave the page looking the same. Reading the HTML is not enough.
   stays on, as it was before the move. Changing the order changes behaviour.
 - Drawings share one frame: 960px wide from 1024px up (`--fig`). The hero, graph and app stages are built in
   pixels and scaled with CSS `zoom` (`--figz`). Build any new drawing to that frame.
+- The header has room for one button at every width. "Try the demo" (`.site-cta`, the hosted demo at
+  demo.fastaicontext.com/try) shows everywhere. "Book a demo" (`.site-book`) shows only where both fit on
+  one row with the nav centred: 621-860px and from 1200px (rule in `base.css`). Those limits were measured;
+  measure again if a header label, link or gap changes. At 861-890px the button label wraps and the nav sits
+  off centre; it did so before the demo button was added.
 
 ## JavaScript and theme
 
@@ -37,8 +42,9 @@ meant to leave the page looking the same. Reading the HTML is not enough.
 - `assets/js/analytics.js` (Google Analytics 4) is loaded by the head partial, so every page and the docs have it.
   It does nothing unless the page is served from fastaicontext.com, so local previews and the pixel checks send
   nothing. The measurement ID in it is public by design; never put a secret there. Mailto clicks (Book a demo,
-  the contact address) are sent as events `book_demo_click` and `contact_click`. Changing the head partial means
-  rebuilding the docs too. The home page's "No calls home ... no analytics" card is about the self-hosted product,
+  the contact address) are sent as events `book_demo_click` and `contact_click`, and clicks to the hosted demo
+  (demo.fastaicontext.com, the "Try the demo" buttons) as `try_demo_click`. Changing the head or header partial
+  means rebuilding the docs too. The home page's "No calls home ... no analytics" card is about the self-hosted product,
   not this website.
 
 ## Pages and paths
@@ -83,6 +89,11 @@ meant to leave the page looking the same. Reading the HTML is not enough.
 - Theme files: `tools/docs/overrides/` (Material `custom_dir`). `[[head]]`, `[[header]]`, `[[footer]]`
   are filled from `partials/` with root-absolute paths, and the header's Docs link gets
   `aria-current="page"`. The site header scrolls away; Material's bar (search, section tabs) stays sticky.
+- The build reads the code repository's working tree. To change only the site's frame (head, header, footer)
+  without publishing newer docs, build from the commit the live docs came from (the build prints it):
+  `git worktree add --detach` that commit in a temporary folder, link the repository's `.venv` into it, pass
+  that folder as `--docs-repo`, then remove the worktree. A plain clone does not work: its git remote is the
+  local path, so the build would not know the repository's real name and address to scan for.
 - Until the software is released, every docs page carries a launch notice above the site header: "FastAIContext
   is launching soon. These docs describe it ahead of release." It is Material's `announce` block in
   `tools/docs/overrides/main.html`, styled in `docs.css` with site colours and the home page stamp's red
