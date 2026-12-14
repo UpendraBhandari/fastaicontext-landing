@@ -4123,6 +4123,18 @@ FastAIContext</a>
 <td><code>127.0.0.1</code></td>
 <td>Host address Postgres is published on. Leave it on loopback unless the network is trusted.</td>
 </tr>
+<tr>
+<td><code>API_BIND</code></td>
+<td>string</td>
+<td><em>(every interface)</em></td>
+<td>Host address the API is published on. Set <code>127.0.0.1</code> when a proxy on the same host (Caddy, below) is the only way in: Docker's published ports go around the host's firewall.</td>
+</tr>
+<tr>
+<td><code>UI_BIND</code></td>
+<td>string</td>
+<td><em>(every interface)</em></td>
+<td>The same for the UI.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="auth-sessions">Auth &amp; sessions<a class="headerlink" href="#auth-sessions" title="Permanent link">&para;</a></h2>
@@ -4159,6 +4171,12 @@ FastAIContext</a>
 <td>string</td>
 <td><code>5/minute</code></td>
 <td>Per-IP limit on <code>POST /auth/accept-invite</code>.</td>
+</tr>
+<tr>
+<td><code>MODEL_CALL_RATE_LIMIT</code></td>
+<td>string</td>
+<td><code>120/minute</code></td>
+<td>Per-IP limit on the requests that call the model each time: Ask (<code>POST /ask</code>) and the with/without comparison (<code>POST /sandbox/compare</code>), counted together. A public install sets it lower, for example <code>20/hour</code>. A refusal is a <code>429</code> that says why.</td>
 </tr>
 <tr>
 <td><code>JWT_ALGORITHM</code></td>
