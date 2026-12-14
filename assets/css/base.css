@@ -45,6 +45,8 @@ main>section.off *{animation-play-state:paused!important}
 .site-nav a{color:var(--muted)}.site-nav a:hover{color:var(--ink)}.site-nav a[aria-current="page"]{color:var(--ink)}
 @media (max-width:860px){.site-nav{display:none!important}}
 .tt[hidden]{display:none!important}
+/* "Book a demo" sits beside "Try the demo" only where both fit on one row (not on phones, nor beside the full nav at 861-1199px) */
+@media (max-width:620px),(min-width:861px) and (max-width:1199px){.site-book{display:none!important}}
 @media (max-width:520px){.site-header nav{gap:6px!important}.site-logo{gap:8px!important;font-size:18px!important}.site-logo svg{width:28px;height:28px}.site-actions{gap:6px!important}.site-cta{min-height:40px!important;padding:0 12px!important;font-size:14px!important}.tt{width:38px!important;height:40px!important}}
 @media (max-width:380px){.site-logo{font-size:17px!important}.site-cta{padding:0 10px!important}}
 @media (max-width:350px){.site-header{padding:0 14px!important}.site-logo{gap:6px!important;font-size:16px!important}.site-logo svg{width:26px;height:26px}.site-cta{font-size:13.5px!important}.tt{width:36px!important}}
