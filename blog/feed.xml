@@ -6,7 +6,14 @@
   <atom:link href="https://fastaicontext.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Why AI agents get customers wrong, what teams try, and how a curated context layer fixes it.</description>
   <language>en</language>
-  <lastBuildDate>Sun, 13 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Wed, 16 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+   <title>Knowledge graph vs context layer vs semantic layer: what AI agents need</title>
+   <link>https://fastaicontext.com/blog/knowledge-graph-vs-context-layer/</link>
+   <guid isPermaLink="true">https://fastaicontext.com/blog/knowledge-graph-vs-context-layer/</guid>
+   <pubDate>Wed, 16 Dec 2026 09:00:00 +0000</pubDate>
+   <description>Knowledge graph vs context layer vs semantic layer: what each gives AI agents, where each stops, and which one decides when your sources disagree.</description>
+  </item>
   <item>
    <title>Conflicting customer data: why AI agents contradict what you told your customers</title>
    <link>https://fastaicontext.com/blog/conflicting-customer-data-ai-agents/</link>
