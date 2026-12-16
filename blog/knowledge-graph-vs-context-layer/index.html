@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en" data-default-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge graph vs context layer: what AI agents need</title>
+<meta name="description" content="Knowledge graph vs context layer vs semantic layer: what each gives AI agents, where each stops, and which one decides when your sources disagree.">
+<link rel="canonical" href="https://fastaicontext.com/blog/knowledge-graph-vs-context-layer/">
+<link rel="alternate" type="application/rss+xml" title="FastAIContext blog" href="https://fastaicontext.com/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fastaicontext.com/blog/knowledge-graph-vs-context-layer/">
+<meta property="og:title" content="Knowledge graph vs context layer: what AI agents need">
+<meta property="og:description" content="Knowledge graph vs context layer vs semantic layer: what each gives AI agents, where each stops, and which one decides when your sources disagree.">
+<meta property="og:site_name" content="FastAIContext">
+<meta property="og:image" content="https://fastaicontext.com/assets/img/blog/knowledge-graph-vs-context-layer.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Knowledge graph vs context layer vs semantic layer: what AI agents need">
+<meta property="article:published_time" content="2026-12-16">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fastaicontext.com/assets/img/blog/knowledge-graph-vs-context-layer.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "@id": "https://fastaicontext.com/blog/knowledge-graph-vs-context-layer/#post",
+   "headline": "Knowledge graph vs context layer vs semantic layer: what AI agents need",
+   "description": "Knowledge graph vs context layer vs semantic layer: what each gives AI agents, where each stops, and which one decides when your sources disagree.",
+   "url": "https://fastaicontext.com/blog/knowledge-graph-vs-context-layer/",
+   "mainEntityOfPage": "https://fastaicontext.com/blog/knowledge-graph-vs-context-layer/",
+   "datePublished": "2026-12-16",
+   "dateModified": "2026-12-16",
+   "inLanguage": "en",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://fastaicontext.com/assets/img/blog/knowledge-graph-vs-context-layer.jpg",
+    "width": 1200,
+    "height": 630
+   },
+   "wordCount": 1423,
+   "keywords": "knowledge graph vs context layer, context layer vs semantic layer, knowledge graph vs semantic layer, what is a context layer for AI agents, do AI agents need a knowledge graph, context graph, data catalog for AI agents, when sources disagree, confidence score vs status",
+   "author": {
+    "@type": "Organization",
+    "name": "The FastAIContext team",
+    "url": "https://fastaicontext.com/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://fastaicontext.com/#fastaifoundry",
+    "name": "FastAIFoundry",
+    "url": "https://fastaifoundry.com"
+   },
+   "isPartOf": [
+    {
+     "@type": "Blog",
+     "@id": "https://fastaicontext.com/blog/#blog",
+     "name": "FastAIContext blog",
+     "url": "https://fastaicontext.com/blog/"
+    },
+    {
+     "@type": "CreativeWorkSeries",
+     "@id": "https://fastaicontext.com/blog/#context-layer",
+     "name": "The context layer",
+     "url": "https://fastaicontext.com/blog/#context-layer"
+    }
+   ],
+   "position": 2
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "FastAIContext",
+     "item": "https://fastaicontext.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://fastaicontext.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Knowledge graph vs context layer vs semantic layer: what AI agents need"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- partial:head -->
+<meta name="theme-color" content="#0c0e17">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-opsz-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/instrument-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("fac-theme")}catch(e){}if(t!=="light"&&t!=="dark"){var s=d.getAttribute("data-default-theme");t=s==="light"||s==="dark"?s:(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}d.setAttribute("data-theme",t)})();</script>
+<link rel="stylesheet" href="../../assets/css/base.css">
+<script src="../../assets/js/site.js" defer></script>
+<script src="../../assets/js/analytics.js" async></script>
+<!-- /partial:head -->
+<link rel="stylesheet" href="../../assets/css/blog.css">
+</head>
+<body>
+<div style="background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased">
+
+<!-- partial:header -->
+<header class="site-header" style="padding: 0 clamp(24px, 4vw, 56px); border-bottom: 1px solid var(--rule); background: var(--bg)">
+<nav aria-label="Main" style="min-height: 68px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px; padding: 10px 0; box-sizing: border-box">
+<a class="site-logo" href="../../#top" style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 21px; letter-spacing: -0.025em">
+<svg width="38" height="38" viewBox="0 0 64 64" fill="none" role="img" aria-label="FastAIContext" style="flex: none"><defs><linearGradient id="fg-1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#7a4ee8"></stop><stop offset="1" stop-color="#3cc3b8"></stop></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#fg-1)"></rect><path d="M16 41l16 9 16-9" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"></path><path d="M16 33l16 9 16-9" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"></path><path d="M32 15 16 24l16 9 16-9-16-9Z" fill="#fff"></path></svg>
+FastAIContext</a>
+<div class="site-nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 30px; font-size: 15px; font-weight: 500">
+<a href="../../#how" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">How it works</a>
+<a href="../../#agents" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">Agents</a>
+<a href="../../#deploy" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">Self-hosted</a>
+<a href="../../docs/" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">Docs</a>
+<a href="../../blog/" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">Blog</a>
+</div>
+<div class="site-actions" style="display: flex; align-items: center; gap: 10px">
+<button id="theme-toggle" class="tt" type="button" hidden aria-label="Switch theme" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border-radius: 8px; border: 1px solid var(--rule-3); background: none; color: var(--ink); cursor: pointer"><svg class="i-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"></path></svg><svg class="i-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></button>
+<a class="site-book" href="mailto:support@fastaifoundry.com?subject=FastAIContext%20demo" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid var(--rule-3); box-sizing: border-box; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px">Book a demo</a>
+<a class="site-cta cta" href="https://demo.fastaicontext.com/try" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 8px; background: var(--btn); color: var(--on-btn); text-decoration: none; font-weight: 600; font-size: 15px">Try the demo</a>
+</div>
+</nav>
+</header>
+<!-- /partial:header -->
+
+<main id="top">
+<article>
+<header class="bl-hero"><div class="bl-col">
+<p class="bl-back"><a href="../">← All posts</a></p>
+<p class="bl-ser"><span>Part 2 of 3 · <a href="../#context-layer">The context layer</a></span><span class="bl-ser-t">— start at <a href="../conflicting-customer-data-ai-agents/">part 1</a></span></p>
+<h1>Knowledge graph vs context layer vs semantic layer: what AI agents need</h1>
+<p class="bl-dek">Four ways teams give AI agents business context, what each one gives, and where each one stops.</p>
+<div class="bl-by"><svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="bl-lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#7a4ee8"/><stop offset="1" stop-color="#3cc3b8"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#bl-lg)"/><path d="M16 41l16 9 16-9" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/><path d="M16 33l16 9 16-9" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/><path d="M32 15 16 24l16 9 16-9-16-9Z" fill="#fff"/></svg><p><strong>The FastAIContext team</strong><span class="bl-meta"><span><time datetime="2026-12-16">16 Dec 2026</time></span> · <span>7 min read</span></span></p></div>
+</div></header>
+<div class="bl-body"><div class="bl-col">
+<p>In part 1, on <a href="../../blog/conflicting-customer-data-ai-agents/">conflicting customer data</a>, an agent wrote to a customer, Northwind, with the wrong contact, the wrong price and a missing refund. Every line came from a real system. The systems disagreed, and nothing told the agent which one was right.</p>
+<p>Teams usually try one of four fixes, and the debate tends to become knowledge graph vs context layer. The four are not rivals, and most companies end up with several. But only one of them is built for the question an agent actually asks about a customer.</p>
+<h2 id="three-layers-that-get-confused">Three layers that get confused</h2>
+<ol><li><strong>The data.</strong> Your CRM, warehouse, inbox, chat and call notes. You have the data.</li><li><strong>What it means.</strong> What a column holds, how tables join, how a metric is calculated. This is what data catalogs, semantic layers and most knowledge graphs describe.</li><li><strong>The context.</strong> What is true about this customer, right now, for this task, and how sure we are.</li></ol>
+<p>An agent writing to Northwind needs layer 3. Most of what gets built for agents is layer 2. The gap between the two is where agent projects quietly fail.</p>
+<figure class="bl-fig"><img src="../../assets/img/blog/p2-three-layers.webp" width="1600" height="960" alt="Three layers. Layer 1, the data: CRM, warehouse, email, Slack, call notes. Layer 2, what it means: data catalog, semantic layer, knowledge graph. Layer 3, the context: what is true about this customer, right now, for this task, and how sure we are." loading="lazy" decoding="async"><figcaption>The data, what it means, and the context for one customer, now.</figcaption></figure>
+<h2 id="option-1-point-the-agent-at-your-systems">Option 1: point the agent at your systems</h2>
+<p>Give the agent API access, SQL, or search over your documents (RAG).</p>
+<p><strong>What it gives:</strong> fresh data, and it is quick to start.</p>
+<p><strong>Where it stops:</strong> the agent does not know that Northwind Ltd in the CRM, cust_id 77213 in the warehouse and ap@northwind.co in the inbox are one customer. When the CRM says $49 and an email says $42, it gets both and picks one.</p>
+<h2 id="option-2-a-data-catalog-or-a-semantic-layer">Option 2: a data catalog or a semantic layer</h2>
+<p>A data catalog says what <code>dim_customers.health_score</code> means, who owns it and where it comes from. A semantic layer defines churn and revenue once, so every tool calculates them the same way.</p>
+<p><strong>What it gives:</strong> an agent that understands your data, and answers about metrics that agree with your dashboards.</p>
+<p><strong>Where it stops:</strong> both answer questions about your data, not about your customer. A catalog can tell an agent what the price column means. It cannot tell it the price Northwind agreed last week in an email. You catalogued the toolbox. The agent needs a blueprint.</p>
+<h2 id="option-3-a-knowledge-graph">Option 3: a knowledge graph</h2>
+<p>A knowledge graph links records into entities and relationships: account, contracts, contacts, tickets.</p>
+<p><strong>What it gives:</strong> entity resolution (five names, one customer), traversal (everything connected to this account) and shared meaning across systems.</p>
+<p><strong>Where it stops:</strong> look at most knowledge graphs in production. The nodes are named after tables and the edges after foreign keys. It is a glorified schema diagram: you have recreated your entity-relationship diagram in a graph database. What it usually lacks:</p>
+<ul><li><strong>Time.</strong> When was this true, and what replaced it?</li><li><strong>Policy.</strong> What may be said to a customer, and by whom?</li><li><strong>Situation.</strong> A renewal in 45 days, a promise overdue, a customer at risk.</li><li><strong>Trace.</strong> Where each claim came from, and who approved it.</li></ul>
+<p>And it copies disagreements faithfully. The CRM's $49 and the email's $42 both end up in the graph. A knowledge graph is necessary. It is not sufficient.</p>
+<h2 id="option-4-a-context-layer">Option 4: a context layer</h2>
+<p>A context layer for AI agents sits on top of the graph instead of replacing it. The question changes. Instead of “give me everything within two hops of Northwind”, the agent asks “tell me what I need to know about Northwind to prepare a renewal”. What comes back is a package:</p>
+<ul><li>a profile, with a source on every field</li><li>the relationships that matter for this task</li><li>the situation: what is due, what is at risk, what is disputed</li><li>the policies that apply, such as “only confirmed facts in a reply to the customer”</li><li>every fact with its source</li><li>a trace of how the answer was put together</li></ul>
+<p>One gives you nodes and edges. The other gives you a briefing. And a context layer is <a href="../../#not">not a CRM, a search index or a semantic layer</a>: it reads from them and sits next to them.</p>
+<p>You will also see the term “context graph”. Today it mostly means a record of an agent's own past decisions, which is useful, but a different thing from the facts about your customer.</p>
+<h2 id="when-sources-disagree-a-status-not-a-confidence-score">When sources disagree: a status, not a confidence score</h2>
+<p>This is the step most designs skip: deciding. When we first sketched a context layer, in March, that list ended with a confidence score. That was the mistake. Assembling context is not enough when the sources disagree, and a score does not settle anything. A model that is 82% sure Northwind pays $42 cannot tell your agent whether it may say $42 to Northwind. Only the person who owns the account can.</p>
+<figure class="bl-fig"><img src="../../assets/img/blog/p2-score-vs-status.webp" width="1600" height="900" alt="Left: a confidence score, 82% sure that Northwind pays $42 per seat; may the agent say $42 to Northwind? It cannot tell. Right: a status, $42 per seat confirmed by the account owner, agreed by email on 14 March; safe to state." loading="lazy" decoding="async"><figcaption>A score says how sure a model is. A status says who decided.</figcaption></figure>
+<p>So every fact needs a status, not a score:</p>
+<div class="bl-table"><table><thead><tr><th scope="col">Status</th><th scope="col">Means</th><th scope="col">The agent may</th></tr></thead><tbody><tr><th scope="row"><span class="bl-tier bl-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>confirmed</span></th><td>A person settled it</td><td>State it to the customer</td></tr><tr><th scope="row"><span class="bl-tier"><b aria-hidden="true">~</b>unconfirmed</span></th><td>Found in a source, nobody confirmed it</td><td>Use it internally; it is withheld from the customer</td></tr><tr><th scope="row"><span class="bl-tier bl-dis"><b aria-hidden="true">!</b>disputed</span></th><td>Two sources disagree</td><td>Not pick a side</td></tr><tr><th scope="row"><span class="bl-tier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6.2 17.8L17.8 6.2"/></svg>retracted</span></th><td>Replaced by a newer value</td><td>Nothing; it is kept for history</td></tr></tbody></table></div>
+<p>When there is nothing on record, the honest answer is “nobody has told us”, not a guess.</p>
+<p>This means a context layer has to ask people. It should ask only what needs a person: a disagreement, a promise, a change to a confirmed value. Ask about everything and nobody answers.</p>
+<h2 id="knowledge-graph-vs-context-layer-vs-semantic-layer-side-by-side">Knowledge graph vs context layer vs semantic layer, side by side</h2>
+<p>Here are the four options against part 1's three questions.</p>
+<div class="bl-table"><table><thead><tr><th scope="col"><span class="bl-sr">Approach</span></th><th scope="col">When sources disagree, which wins?</th><th scope="col">Where did each claim come from?</th><th scope="col">Confirmed, or only mentioned?</th></tr></thead><tbody><tr><th scope="row">Systems and search</th><td>Whichever is found first</td><td>Sometimes the document</td><td>Cannot tell</td></tr><tr><th scope="row">Catalog or semantic layer</th><td>Not its question</td><td>Where a column comes from, not a claim</td><td>Cannot tell</td></tr><tr><th scope="row">Knowledge graph</th><td>Both are stored, neither is chosen</td><td>Usually the source system</td><td>Cannot tell</td></tr><tr><th scope="row">Context layer with statuses</th><td>The one a person confirmed; otherwise withheld or flagged</td><td>Every fact: system, author, date, quoted words</td><td>Every fact says</td></tr></tbody></table></div>
+<h2 id="which-stage-are-you-at">Which stage are you at?</h2>
+<ul><li><strong>Stage 1:</strong> agents query your systems directly. Quick to build, and wrong as soon as two systems disagree.</li><li><strong>Stage 2:</strong> a catalog, a semantic layer or a knowledge graph. Agents understand your data. They still guess about your customers.</li><li><strong>Stage 3:</strong> a context layer. Agents get a briefing on each customer: every fact with its source, disagreements settled by the account owner, and a record of what each agent was handed.</li></ul>
+<p>Most teams building agents today are at stage 2, and think the next step is a better graph. It is not.</p>
+<h2 id="questions-and-answers">Questions and answers</h2>
+<h3 id="knowledge-graph-vs-context-layer-what-is-the-difference">Knowledge graph vs context layer: what is the difference?</h3>
+<p>A knowledge graph links records into entities and relationships. A context layer sits on top of it and hands an agent what it needs for one customer and one task: each fact with its source and status, the situation, the policies that apply, and a trace.</p>
+<h3 id="what-is-a-context-layer-for-ai-agents">What is a context layer for AI agents?</h3>
+<p>A context layer sits between your systems and your AI agents. For one customer and one task it hands the agent a briefing: a profile with a source on every field, the situation, the policies that apply, and each fact with its source and status. It reads from your CRM, warehouse and messages, and does not replace them.</p>
+<h3 id="is-a-semantic-layer-the-same-as-a-context-layer">Is a semantic layer the same as a context layer?</h3>
+<p>No. A semantic layer defines metrics over your tables, such as how churn is calculated. A context layer holds facts about each customer, and whether a person has confirmed them.</p>
+<h3 id="do-ai-agents-need-a-knowledge-graph">Do AI agents need a knowledge graph?</h3>
+<p>Usually, as plumbing. A knowledge graph turns five names into one customer and links its records. It is not enough on its own: it stores the CRM's $49 and the email's $42 side by side and chooses neither.</p>
+<h3 id="what-is-a-context-graph">What is a context graph?</h3>
+<p>The term is used loosely. Today it mostly means a record of an AI agent's own past decisions and the reasons for them. That is useful, but it is a different thing from verified facts about your customers.</p>
+<h2 id="the-filing-system-and-the-diagnosis">The filing system and the diagnosis</h2>
+<p>Giving an agent your catalog and your knowledge graph is like giving a doctor the hospital's filing system and calling it a diagnosis. The filing system is necessary. The diagnosis needs something else: what is true about this patient today, and who says so.</p>
+<p>In part 3 we show how FastAIContext builds that as a curated context layer, with Northwind.</p>
+</div></div>
+</article>
+<nav class="bl-series" aria-label="The context layer, in three parts"><div class="bl-col"><p class="bl-label"><span class="bl-sl">//</span> The context layer, in three parts</p><ol><li><a href="../conflicting-customer-data-ai-agents/"><span class="bl-n">Part 1</span><span class="bl-t">Why AI agents contradict what you told your customers</span></a></li><li><span aria-current="page"><span class="bl-n">Part 2</span><span class="bl-t">Knowledge graph, semantic layer or context layer</span></span></li><li><span class="bl-soon"><span class="bl-n">Part 3 · coming 20 Dec 2026</span><span class="bl-t">How a curated context layer works</span></span></li></ol></div></nav>
+<div class="bl-end"><div class="bl-col"><aside class="bl-cta" aria-label="FastAIContext">
+<p class="bl-cta-t">FastAIContext is launching soon.</p>
+<p class="bl-cta-d">A curated context layer for AI agents: facts about every customer, confirmed by the person who owns the account, each with its source. Self-hosted. The docs describe it ahead of release.</p>
+<div class="bl-acts"><a class="bl-btn cta" href="mailto:support@fastaifoundry.com?subject=FastAIContext%20demo">Book a demo</a><a class="bl-btn2" href="../../docs/">Read the docs</a></div>
+</aside></div></div>
+
+</main>
+
+<!-- partial:footer -->
+<footer style="padding: 28px 24px; margin-top: 104px; border-top: 1px solid var(--rule); background: var(--bg)">
+<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 28px; font-size: 14.5px; line-height: 1.5; color: var(--muted)">
+<span style="color: var(--ink); font-weight: 500">FastAIContext is part of <a href="https://fastaifoundry.com">FastAIFoundry</a></span>
+<span>Contact: <a href="mailto:support@fastaifoundry.com">support@fastaifoundry.com</a></span>
+<span>© 2026 FastAIFoundry</span>
+</div>
+</footer>
+<!-- /partial:footer -->
+
+</div>
+</body>
+</html>
