@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-default-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is a curated context layer, and how does it work?</title>
+<meta name="description" content="A curated context layer gives AI agents verified business context: AI drafts an evidence graph, a steward approves each link, an owner settles conflicts.">
+<link rel="canonical" href="https://fastaicontext.com/blog/how-a-curated-context-layer-works/">
+<link rel="alternate" type="application/rss+xml" title="FastAIContext blog" href="https://fastaicontext.com/blog/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fastaicontext.com/blog/how-a-curated-context-layer-works/">
+<meta property="og:title" content="What is a curated context layer, and how does it work?">
+<meta property="og:description" content="A curated context layer gives AI agents verified business context: AI drafts an evidence graph, a steward approves each link, an owner settles conflicts.">
+<meta property="og:site_name" content="FastAIContext">
+<meta property="og:image" content="https://fastaicontext.com/assets/img/blog/how-a-curated-context-layer-works.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Confirmed, not guessed: how a curated context layer works">
+<meta property="article:published_time" content="2026-12-20">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fastaicontext.com/assets/img/blog/how-a-curated-context-layer-works.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "@id": "https://fastaicontext.com/blog/how-a-curated-context-layer-works/#post",
+   "headline": "Confirmed, not guessed: how a curated context layer works",
+   "description": "A curated context layer gives AI agents verified business context: AI drafts an evidence graph, a steward approves each link, an owner settles conflicts.",
+   "url": "https://fastaicontext.com/blog/how-a-curated-context-layer-works/",
+   "mainEntityOfPage": "https://fastaicontext.com/blog/how-a-curated-context-layer-works/",
+   "datePublished": "2026-12-20",
+   "dateModified": "2026-12-20",
+   "inLanguage": "en",
+   "image": {
+    "@type": "ImageObject",
+    "url": "https://fastaicontext.com/assets/img/blog/how-a-curated-context-layer-works.jpg",
+    "width": 1200,
+    "height": 630
+   },
+   "wordCount": 1237,
+   "keywords": "curated context layer, what is a curated context layer, how a curated context layer works, what is verified business context, what is an evidence graph, verified business context for AI agents, evidence graph, steward-approved context, confirmed customer facts over MCP, self-hosted context layer",
+   "author": {
+    "@type": "Organization",
+    "name": "The FastAIContext team",
+    "url": "https://fastaicontext.com/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "@id": "https://fastaicontext.com/#fastaifoundry",
+    "name": "FastAIFoundry",
+    "url": "https://fastaifoundry.com"
+   },
+   "isPartOf": [
+    {
+     "@type": "Blog",
+     "@id": "https://fastaicontext.com/blog/#blog",
+     "name": "FastAIContext blog",
+     "url": "https://fastaicontext.com/blog/"
+    },
+    {
+     "@type": "CreativeWorkSeries",
+     "@id": "https://fastaicontext.com/blog/#context-layer",
+     "name": "The context layer",
+     "url": "https://fastaicontext.com/blog/#context-layer"
+    }
+   ],
+   "position": 3,
+   "about": {
+    "@id": "https://fastaicontext.com/#software"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "FastAIContext",
+     "item": "https://fastaicontext.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://fastaicontext.com/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Confirmed, not guessed: how a curated context layer works"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- partial:head -->
+<meta name="theme-color" content="#0c0e17">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-latin-opsz-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/instrument-sans-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("fac-theme")}catch(e){}if(t!=="light"&&t!=="dark"){var s=d.getAttribute("data-default-theme");t=s==="light"||s==="dark"?s:(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}d.setAttribute("data-theme",t)})();</script>
+<link rel="stylesheet" href="../../assets/css/base.css">
+<script src="../../assets/js/site.js" defer></script>
+<script src="../../assets/js/analytics.js" async></script>
+<!-- /partial:head -->
+<link rel="stylesheet" href="../../assets/css/blog.css">
+</head>
+<body>
+<div style="background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased">
+
+<!-- partial:header -->
+<header class="site-header" style="padding: 0 clamp(24px, 4vw, 56px); border-bottom: 1px solid var(--rule); background: var(--bg)">
+<nav aria-label="Main" style="min-height: 68px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px; padding: 10px 0; box-sizing: border-box">
+<a class="site-logo" href="../../#top" style="display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--ink); text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 21px; letter-spacing: -0.025em">
+<svg width="38" height="38" viewBox="0 0 64 64" fill="none" role="img" aria-label="FastAIContext" style="flex: none"><defs><linearGradient id="fg-1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#7a4ee8"></stop><stop offset="1" stop-color="#3cc3b8"></stop></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#fg-1)"></rect><path d="M16 41l16 9 16-9" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"></path><path d="M16 33l16 9 16-9" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"></path><path d="M32 15 16 24l16 9 16-9-16-9Z" fill="#fff"></path></svg>
+FastAIContext</a>
+<div class="site-nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 30px; font-size: 15px; font-weight: 500">
+<a href="../../#how" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">How it works</a>
+<a href="../../#agents" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">Agents</a>
+<a href="../../#deploy" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">Self-hosted</a>
+<a href="../../docs/" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">Docs</a>
+<a href="../../blog/" aria-current="page" style="display: inline-flex; align-items: center; min-height: 44px; text-decoration: none">Blog</a>
+</div>
+<div class="site-actions" style="display: flex; align-items: center; gap: 10px">
+<button id="theme-toggle" class="tt" type="button" hidden aria-label="Switch theme" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border-radius: 8px; border: 1px solid var(--rule-3); background: none; color: var(--ink); cursor: pointer"><svg class="i-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"></path></svg><svg class="i-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"></path></svg></button>
+<a class="site-book" href="mailto:support@fastaifoundry.com?subject=FastAIContext%20demo" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 8px; border: 1px solid var(--rule-3); box-sizing: border-box; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px">Book a demo</a>
+<a class="site-cta cta" href="https://demo.fastaicontext.com/try" style="display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 8px; background: var(--btn); color: var(--on-btn); text-decoration: none; font-weight: 600; font-size: 15px">Try the demo</a>
+</div>
+</nav>
+</header>
+<!-- /partial:header -->
+
+<main id="top">
+<article>
+<header class="bl-hero"><div class="bl-col">
+<p class="bl-back"><a href="../">← All posts</a></p>
+<p class="bl-ser"><span>Part 3 of 3 · <a href="../#context-layer">The context layer</a></span><span class="bl-ser-t">— start at <a href="../conflicting-customer-data-ai-agents/">part 1</a></span></p>
+<h1>Confirmed, not guessed: how a curated context layer works</h1>
+<p class="bl-dek">How FastAIContext gives AI agents verified business context, shown on the same customer, Northwind.</p>
+<div class="bl-by"><svg width="34" height="34" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="bl-lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#7a4ee8"/><stop offset="1" stop-color="#3cc3b8"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#bl-lg)"/><path d="M16 41l16 9 16-9" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/><path d="M16 33l16 9 16-9" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/><path d="M32 15 16 24l16 9 16-9-16-9Z" fill="#fff"/></svg><p><strong>The FastAIContext team</strong><span class="bl-meta"><span><time datetime="2026-12-20">20 Dec 2026</time></span> · <span>6 min read</span></span></p></div>
+</div></header>
+<div class="bl-body"><div class="bl-col">
+<p>In part 1, on <a href="../../blog/conflicting-customer-data-ai-agents/">conflicting customer data</a>, an agent wrote to Northwind with the wrong contact, the wrong price and a missing refund, because Northwind's systems disagree. In part 2, <a href="../../blog/knowledge-graph-vs-context-layer/">knowledge graph vs context layer</a>, we looked at why catalogs and knowledge graphs do not settle that, and why a context layer needs a status on every fact.</p>
+<p>This part shows how FastAIContext does it. FastAIContext is a curated context layer: AI drafts, and people decide. It is launching soon, and everything below is described in its <a href="../../docs/what-is-it/">documentation</a>.</p>
+<h2 id="one-call-one-briefing-what-a-curated-context-layer-returns">One call, one briefing: what a curated context layer returns</h2>
+<p>In March the wish list was a context layer that treats the knowledge graph as plumbing: an agent asks once, for a task, and gets back a briefing instead of a list of nodes.</p>
+<p>That is now one call. An agent asks about Northwind with a role (a customer success manager) and an intent (preparing a renewal), and gets back:</p>
+<ul><li>a profile, with the source of every field</li><li>the relationships that matter</li><li>the situation: how urgent it is, and signals such as an overdue renewal, a risk of churn, or two sources that contradict each other</li><li>the policies that apply</li><li>what was said in emails, Slack and calls, ranked for the task</li><li>a trace of how the answer was put together</li></ul>
+<p>Even the model's own summary of those messages is labelled as unverified, and it never reaches an answer meant for the customer. The <a href="../../docs/concepts/resolution-engine/">resolution engine</a> page has the details.</p>
+<p>Two things changed from the March list. The confidence score became a status on every fact, for the reasons in part 2. And we dropped the idea that the system “gets smarter over time” by itself. What it keeps is each person's answer: a confirmed fact that every agent reads, with who confirmed it and when.</p>
+<h2 id="from-five-systems-to-one-evidence-graph">From five systems to one evidence graph</h2>
+<figure class="bl-fig"><img src="../../assets/img/blog/p3-four-steps.webp" width="1600" height="900" alt="Four steps. Read every source: 13 connectors, read only. Link the same customer: AI suggests, a steward confirms each link. Settle what disagrees: the account owner answers one question in Slack. Serve confirmed facts to agents over MCP; the rest is withheld." loading="lazy" decoding="async"><figcaption>Read every source, link the same customer, settle what disagrees, serve what is confirmed.</figcaption></figure>
+<p><strong>1. Read every source.</strong> Thirteen connectors: Salesforce, Dynamics 365, Zendesk, Stripe, PostgreSQL, Databricks Unity Catalog, any REST API, Gmail, Outlook, Slack, Microsoft Teams, CSV files and meeting transcripts. FastAIContext reads them and never writes back.</p>
+<p><strong>2. Link the same customer.</strong> AI suggests which records belong to Northwind and shows why: the same company name in the CRM and the warehouse, the email domain northwind.co, a Slack channel named after the account. A data steward checks each suggestion on a few real rows, then confirms or rejects it. A look-alike, Northwind Trading LLC, stays out. Nothing joins the graph until a person says yes, and nobody models the graph by hand.</p>
+<p><strong>3. Settle what disagrees.</strong> The CRM says the renewal is on 1 March. An email says “renewal moves to 15 Apr, as agreed.” The account owner gets one question in Slack, “Renewal date: which is right?”, and one tap settles it. Only what needs a person becomes a question: a disagreement, a promise, a change to a confirmed value.</p>
+<p><strong>4. One <a href="../../docs/concepts/evidence-graph/">evidence graph</a> per customer.</strong> Every fact lists its sources: the system, the author, the date, the quoted words, and who confirmed it and when. Every connection in the graph has a source too.</p>
+<h2 id="what-the-agent-receives-over-mcp">What the agent receives over MCP</h2>
+<p>Agents read this verified business context over MCP, with <a href="../../docs/reference/mcp-tools/">six tools</a> and one install command (<code>fac install claude-code</code> or <code>fac install cursor</code>). The same record is also served over a REST API, as read-only SQL views and as exported files. Requests that will reach a customer get confirmed facts only, and everything else is listed as withheld.</p>
+<p>Here is part 1's note to Northwind again, with the agent checking each line before it sends:</p>
+<figure class="bl-note" aria-label="The same note, checked line by line"><figcaption class="bl-note-h"><span>Reply to Northwind Ltd · checked line by line</span><span>ready to send</span></figcaption><p>Hi Priya,</p><div class="bl-line"><p class="bl-said">Your renewal price is $42 per seat, as agreed.</p><p class="bl-why"><span class="bl-tier bl-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>safe to state</span><span><code>check_fact</code> It matches a confirmed fact, agreed by email on 14 March.</span></p></div><div class="bl-line"><p class="bl-said">The refund for the March invoice is on its way. You will have it by 28 March.</p><p class="bl-why"><span class="bl-tier bl-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>confirmed</span><span><code>list_commitments</code> Promised on a call, due 28 March.</span></p></div><div class="bl-line"><p class="bl-said">Your renewal date is 15 April.</p><p class="bl-why"><span class="bl-tier bl-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>confirmed</span><span>Confirmed by the account owner.</span></p></div><div class="bl-line bl-cut"><p class="bl-said">A 10% loyalty discount applies this year.</p><p class="bl-why"><span class="bl-tier bl-bad"><b aria-hidden="true">!</b>left out</span><span><code>check_fact</code> Not safe to state: found once in Slack, and nobody has confirmed it.</span></p></div><p class="bl-note-f">Three lines backed by the record. One left out.</p></figure>
+<p>Three lines backed by the record, one left out, and the note goes to the right person. When the record is silent, the agent is told “nobody has told us”, not handed a guess.</p>
+<p>Two more things keep it honest. Every call is logged: when, which agent, what it asked, and the full data it was handed, kept for 90 days. And <code>fac test</code> scores an agent's answers against the confirmed facts and lists every contradiction with its source.</p>
+<h2 id="who-does-what">Who does what</h2>
+<ul><li><strong>Engineers building customer-facing agents</strong> get one install command, MCP, logs and tests.</li><li><strong>Account owners</strong> (account managers, customer success managers, relationship managers) answer a question in one tap and get a brief before each call.</li><li><strong>Data stewards</strong> (RevOps and data teams) connect sources and tie records to the right customer, without building a graph by hand.</li></ul>
+<p>It fits best where a person owns each customer relationship: B2B SaaS, private banking, insurance brokers, care teams. Customers are the example here. A domain can just as well be franchises, suppliers or patients, each kept apart.</p>
+<h2 id="self-hosted-it-runs-on-your-infrastructure">Self-hosted: it runs on your infrastructure</h2>
+<p><code>docker compose up</code> starts Postgres, the API and, if you want it, the UI. There are no calls home: the only outbound calls go to your sources and to the model you choose (Anthropic, OpenAI, Azure OpenAI, Ollama, vLLM or any OpenAI-compatible endpoint). Nothing is sent to us. The <a href="../../docs/deployment/docker-compose/">Docker Compose guide</a> has the steps.</p>
+<h2 id="questions-and-answers">Questions and answers</h2>
+<h3 id="what-is-a-curated-context-layer">What is a curated context layer?</h3>
+<p>A curated context layer is a context layer for AI agents in which AI drafts and people decide. A steward confirms how records connect to each customer, the account owner settles what the sources disagree on, and every fact keeps its source, its status and who confirmed it.</p>
+<h3 id="what-is-verified-business-context">What is verified business context?</h3>
+<p>Facts about your customers that a person has confirmed, each with its source: the system, the author, the date and the quoted words. In FastAIContext, a request that will reach a customer gets only these, and anything unconfirmed is listed as withheld.</p>
+<h3 id="what-is-an-evidence-graph">What is an evidence graph?</h3>
+<p>It shows where each customer's facts came from: the customer, its contacts, opportunities and tickets, and the emails, Slack messages and call transcripts connected to them, with a source on every connection. Whether a fact is true is decided by a person, elsewhere. The graph shows the evidence.</p>
+<h3 id="how-do-ai-agents-read-fastaicontext">How do AI agents read FastAIContext?</h3>
+<p>Over MCP, with six tools, or over a REST API, read-only SQL views or exported files. A request that will reach a customer gets confirmed facts only, and everything else is listed as withheld.</p>
+<h3 id="does-fastaicontext-send-our-data-anywhere">Does FastAIContext send our data anywhere?</h3>
+<p>No. You run it on your own infrastructure. Its only outbound calls go to your own sources and to the model you choose, which can also run inside your network.</p>
+<h2 id="where-it-is-today">Where it is today</h2>
+<p>FastAIContext is launching soon. The documentation describes it ahead of release: start with <a href="../../docs/what-is-it/">What FastAIContext is</a>, or see the <a href="../../docs/reference/mcp-tools/">six MCP tools</a>. To see it on your own customers, book a demo at <a href="mailto:support@fastaifoundry.com?subject=FastAIContext%20demo">support@fastaifoundry.com</a>.</p>
+</div></div>
+</article>
+<nav class="bl-series" aria-label="The context layer, in three parts"><div class="bl-col"><p class="bl-label"><span class="bl-sl">//</span> The context layer, in three parts</p><ol><li><a href="../conflicting-customer-data-ai-agents/"><span class="bl-n">Part 1</span><span class="bl-t">Why AI agents contradict what you told your customers</span></a></li><li><a href="../knowledge-graph-vs-context-layer/"><span class="bl-n">Part 2</span><span class="bl-t">Knowledge graph, semantic layer or context layer</span></a></li><li><span aria-current="page"><span class="bl-n">Part 3</span><span class="bl-t">How a curated context layer works</span></span></li></ol></div></nav>
+<div class="bl-end"><div class="bl-col"><aside class="bl-cta" aria-label="FastAIContext">
+<p class="bl-cta-t">FastAIContext is launching soon.</p>
+<p class="bl-cta-d">A curated context layer for AI agents: facts about every customer, confirmed by the person who owns the account, each with its source. Self-hosted. The docs describe it ahead of release.</p>
+<div class="bl-acts"><a class="bl-btn cta" href="mailto:support@fastaifoundry.com?subject=FastAIContext%20demo">Book a demo</a><a class="bl-btn2" href="../../docs/">Read the docs</a></div>
+</aside></div></div>
+
+</main>
+
+<!-- partial:footer -->
+<footer style="padding: 28px 24px; margin-top: 104px; border-top: 1px solid var(--rule); background: var(--bg)">
+<div style="max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 28px; font-size: 14.5px; line-height: 1.5; color: var(--muted)">
+<span style="color: var(--ink); font-weight: 500">FastAIContext is part of <a href="https://fastaifoundry.com">FastAIFoundry</a></span>
+<span>Contact: <a href="mailto:support@fastaifoundry.com">support@fastaifoundry.com</a></span>
+<span>© 2026 FastAIFoundry</span>
+</div>
+</footer>
+<!-- /partial:footer -->
+
+</div>
+</body>
+</html>
