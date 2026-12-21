@@ -6,7 +6,14 @@
   <atom:link href="https://fastaicontext.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Why AI agents get customers wrong, what teams try, and how a curated context layer fixes it.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 16 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sun, 20 Dec 2026 09:00:00 +0000</lastBuildDate>
+  <item>
+   <title>Confirmed, not guessed: how a curated context layer works</title>
+   <link>https://fastaicontext.com/blog/how-a-curated-context-layer-works/</link>
+   <guid isPermaLink="true">https://fastaicontext.com/blog/how-a-curated-context-layer-works/</guid>
+   <pubDate>Sun, 20 Dec 2026 09:00:00 +0000</pubDate>
+   <description>A curated context layer gives AI agents verified business context: AI drafts an evidence graph, a steward approves each link, an owner settles conflicts.</description>
+  </item>
   <item>
    <title>Knowledge graph vs context layer vs semantic layer: what AI agents need</title>
    <link>https://fastaicontext.com/blog/knowledge-graph-vs-context-layer/</link>
